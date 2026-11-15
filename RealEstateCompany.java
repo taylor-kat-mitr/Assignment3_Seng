@@ -20,30 +20,81 @@ public class RealEstateCompany{
     public String getCompanyName(){
         return this.companyName;
     }
+
+
+
+
+
     //register owner
     public boolean registerOwner(PropertyOwner owner){
         if(owner == null || owners.comtains(owner)){return false;}
         owners.add(owner);
-        return false;
+        return true;
     }
-    //add owner (already included in registerOwner, however keft as a back up)
+    //add owner (already included in registerOwner, however keft as a back up, if owner changes or addes (for example a spouse, a child. ec.))
     public void addOwner(PropertyOwner owner){
         this.owners.add(owner); //slides 19.6
         }
+    //removes owner from the list of owners
+    public void removeOwner(PropertyOwner owner){
+        this.owners.remove(owner);
+    }
     
+
+
+
     //register tenant
-    public boolean regi
-
+    public boolean registerTenant(Tenant tenant){
+        if (tenant == null || tenants.contains(tenant)){return false;}
+        tenants.add(tenant);
+        return true;
+    }
+    //add tenant is already a part of register tenant, however left as a back up, so if tenant moves out from one appartment and moves in another in the system - they could be easily added
     public void addTenant(Tenant tenant){
-        this.tenant.add(tenant);
+        this.tenants.add(tenant);
+    }
+    //removes tenant from tenant list
+    public void removeTenant (Tenant tenant){
+        this.tenants.remove(tenant);
     }
 
+
+
+
+
+    public boolean registerBuilding(Building building){
+        if(building == null || buildings.contains(building)){return false;}
+        buildings.add(building);
+        return true;
+    }
+
+    public void addBuilding(Building building){
+        this.buildings = building;
+    }
+
+    public void removeBuilding(Building building){
+        this.buildings.remove(building);
+    }
+
+
+
+
+    //finds property by the giving ID;
     public void findProperty(String id){
-        return this.
+        if(id == null){ return null;}
+        for(Property property : properties){
+            if (id.equals(property.propertyId)){return property;}
+        }
+        return null;
     }
-    public --- generateReport(){
 
-    }
+
+
+    public void generateReport(){}
+
+
+
+
 
     public double calculateOwnerPayout(RentalAgreement agreement, TaxCalculator taxCalc){
         double rawFee = agreement.getMontlyRent();
@@ -51,9 +102,18 @@ public class RealEstateCompany{
         TaxReport report = taxCalc.generate(rawFee);
         return report.getNewPayout();
     }
+
+
+    public List<SaleTransaction> getSales(){
+        return new ArrayList<>(sales);
+    }
 //Setters
     public String setCompanyName(String name){
         this.companyName = name;
+    }
+
+    public void setSales(List<SaleTransaction> sale){
+        this.sales = sales == null ? new ArrayList<>() : new ArrayList<>(sales);
     }
 
 
