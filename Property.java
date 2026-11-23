@@ -1,20 +1,34 @@
 package Model;
 
-enum RecordStatus{
-    ACTIVE,
-    INACTIVE
-}
-
 public static class Property{
     protected String propertyId;
     protected String streetAddress;
 
-    protected String city; //? or to combine with a cityZone?
+    protected String squareMetersArea;
+    protected int totalRooms;
+    protected int totalBathrooms;
+    protected PropertyStatus status;
+    protected String zone;
 
     protected String postalCode;
     protected String propertyType;
 
     protected RecordStatus recordStatus = RecordStatus.ACTIVE // for now, because I am not sure if setRecordStatus operates correctly
+
+    private List<OwnershipRecord> ownershipRecords = new ArrayList<>();
+
+    protected Property(String propertyId, String streetAddress, String squareMetersArea, int totalRooms, int totalBathrooms, PropertyStatus status, String zone, String postalCode, String propertyType){
+        this.propertyId = propertyId;
+        this.streetAddress = streetAddress;
+        this.squareMetersArea = squareMetersArea;
+        this.totalRooms = totalRooms;
+        this.totalBathrooms = totalBathrooms;
+        this.status = status;
+        this.zone = zone;
+        this.postalCode = postalCode;
+//!!! Check the propetryType implementation
+        this.propertyType = propertyType;
+        }
 
     //getters
     public String getPropertyId(){
@@ -65,5 +79,9 @@ public static class Property{
 
     public void setPropertyType(String propertyType){
         this.propertyType = propertyType;
+    }
+
+    public boolean validate(){
+        return ;
     }
 }

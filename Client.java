@@ -4,6 +4,7 @@ public static class Client{
     protected String personId;
     protected String firstName;
     protected String lastName;
+    //NOT SURE IF NEEDED
     protected String name = firstName + " " + lastName;
     protected String primaryAddress;
     protected String phoneNumber;
@@ -42,7 +43,9 @@ public static class Client{
         return emailAddress;
     }
 
-    public void validate(){}
+    public void validate(){
+        return personId != null && firstName != null && lastName != null && primaryAddress != null && phoneNumber != null && emailAddress != null;
+    }
 
     public void setPersonId(String personId){
         this.personId = personId;

@@ -5,24 +5,29 @@ public class RealEstateCompany{
     private String companyName;
     private float standardFeePercentage;
 
-    public List<PropertyOwner> owners = new ArrayList<>();
-    public List<Tenant> tenants = new ArrayList<>();
-    public List<Property> properties = new ArrayList<>();
-    public List<Building> buildings = new ArrayList<>();
-    public List<SaleTransaction> sales = new ArrayList<>();
+    private List<PropertyOwner> owners = new ArrayList<>();
+    private List<Tenant> tenants = new ArrayList<>();
+    private List<Property> properties = new ArrayList<>();
+    private List<Building> buildings = new ArrayList<>();
+    private List<SaleTransaction> sales = new ArrayList<>();
 
 //Consturctor
     public class RealEstateCompany(String name){
         this.companyName = name;
     }
 
+    public RealEstateCompany(){
+        owners = new ArrayList<>();
+        tenants = new ArrayList<>();
+        properties = new ArrayList<>();
+        buildings = new ArrayList<>();
+        sales = new ArrayList<>();
+    }
+
 //Getters
     public String getCompanyName(){
         return this.companyName;
     }
-
-
-
 
 
     //register owner
