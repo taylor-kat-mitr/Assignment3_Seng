@@ -28,6 +28,26 @@ public class RealEstateCompany{
     public String getCompanyName(){
         return this.companyName;
     }
+//register client
+    public boolean registerClient(Client client){
+        if(client == null){
+            System.out.println("Invalid input. Client can not be null. please try again");
+            return false;
+        }
+//check if client is already registered
+
+        //i was thinking of checking the persons ID but I am not sure if I am thinking in the right direction.
+
+        if(client instanceof PropertyOwner){
+            owners.add((PropertyOwner) client);
+        }else if(client instanceof Tenant){
+            tenants.add((Tenant) client);
+        }else{
+            System.out.println("Invalid input. Please try again");
+            return false;}
+     }
+
+
 
 
     //register owner
@@ -82,7 +102,16 @@ public class RealEstateCompany{
     }
 
 
+    public boolean registerProperty(Property property){
+        if(property == null || properties.contains(property)){return false;}
+        properties.add(property);
+        System.out.println("Property registered successfully");
+        return true;
+    }
 
+    public void removeProperty(Property property){
+        this.properties.remove(property);
+     }
 
     //finds property by the giving ID;
     public void findProperty(String id){
@@ -108,10 +137,11 @@ public class RealEstateCompany{
         return report.getNewPayout();
     }
 
-
     public List<SaleTransaction> getSales(){
         return new ArrayList<>(sales);
     }
+
+    
 //Setters
     public String setCompanyName(String name){
         this.companyName = name;
