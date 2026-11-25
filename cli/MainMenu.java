@@ -136,7 +136,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Owner Registration? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("confirm owner registration?");
+        option = readInteger("Select an option: ");
         
         switch(option){
             case 1:
@@ -146,11 +146,12 @@ public class MainMenu {
         }
 
         company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-        System.out.println("=====> Client registered successfully");
+        System.out.println("=====> Owner registered successfully");
     }
     private static void registerTenantInputForm(InputHelper input, RealEstateCompany EstateCompany){
         //Scanner scanner = new Scanner(System.in);
         EmploymentStatus status = null;
+        int option;
         
         System.out.println("\n--- Register Tenant ---");
         String personID = input.readNonBlank("Person ID: ");
@@ -166,18 +167,35 @@ public class MainMenu {
             System.out.println("Invalid entry for Employment Status - Could not register successfully");
             return;
         }
-        
         Integer creditRatingScore = input.readInt("Credit Rating Score: ", 0, 100);
         String emergencyContact = input.readNonBlank("Emergency Contact: ");
         
        
-
         try {
-            company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
-            System.out.println("=====> Tenant registered successfully.");
+            //calls verifyFields withing the EstateCompanyClass
+            company.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
+            company.verifyPersonID(personID);
+            System.out.println("=====> Fields entered successfully");
+            System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
-            System.out.println("Could not register Tenant: " + ex.getMessage());
+            System.out.println("Could not register tenant: " + ex.getMessage());
         }
+        //register client after fields verified
+        
+        System.out.println("\n--- Confirm Tenant Registration? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+
+        company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
+        System.out.println("=====> Tenant registered successfully");
     }
 
     private static int readInteger(String message) {
