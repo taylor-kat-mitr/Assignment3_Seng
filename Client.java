@@ -44,7 +44,7 @@ public static class Client{
     }
 
     public void validate(){
-        return personId != null && firstName != null && lastName != null && primaryAddress != null && phoneNumber != null && emailAddress != null;
+        return personId != null && firstName != null && lastName != null && primaryAddress != null && phoneNumber != null && emailAddress != null && emailAddress.comtains("@");
     }
 
     public void setPersonId(String personId){

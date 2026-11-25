@@ -1,0 +1,74 @@
+done:
+ApartmentStatus
+AvailabilityStatus
+EmploymentStatus
+PaymentFrequency
+PropertyStatus
+RecordStatus
+TenancyStatus
+
+done, to check:
+PropertyOwner
+SaleTransaction
+Tenancy
+Tenant
+
+
+
+
+
+
+
+RentEstimate:
+    //calculateEstimate(){}
+what rate do we take? I could took from google, bbut I am not sure that we are supposed to do that
+
+
+
+
+
+
+
+
+   calculateEstimate {
+   if (property == null || !property.validate()) {
+            throw new IllegalStateException("bla")
+   }
+    double ratePerSqMeter = getZoneBaseRate(property.getZone());
+
+    double baseRent = (property.getSquareMetersArea() * ratePerSqMeter)
+                        + (property.getTotalRooms() * 150.0)
+                        + (property.getTotalBathrooms() * 100.0);
+
+    double typeMultiplier = getPropertyTypeMultiplier(property.getPropertyType());
+    double estimatedRent = baseRent * typeMultiplier;
+
+    this.minimumRent = Math.round((estimatedRent * 0.90) * 100.0) / 100.0;
+    this.maximumRent = Math.round((estimatedRent * 1.10) * 100.0) / 100.0;
+    this.createdAt = Instant.now();
+    }
+
+    private double getZoneBaseRate(String zone) {
+        if (zone == null) return 15.0;
+        return switch (zone.trim().toUpperCase()) {
+            case "DOWNTOWN", "CENTRAL", "ZONE_A" -> 25.0;
+            case "SUBURB", "MIDTOWN", "ZONE_B" -> 18.0;
+            case "RURAL", "OUTSKIRTS", "ZONE_C" -> 12.0;
+            default -> 15.0;
+        };
+    }
+
+    private double getPropertyTypeMultiplier(String propertyType) {
+        if (propertyType == null) return 1.0;
+
+        return switch (propertyType.trim().toUpperCase()) {
+            case "HOUSE", "DETACHED" -> 1.20;
+            case "TOWNHOUSE" -> 1.10; 
+            case "APARTMENT", "CONDO" -> 1.00;
+            case "STUDIO" -> 0.85;              
+            default -> 1.00;
+        };
+    }
+
+
+

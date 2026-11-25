@@ -28,13 +28,17 @@ public class RealEstateCompany{
     public String getCompanyName(){
         return this.companyName;
     }
-//register client
-    public boolean registerClient(Client client){
+//if i understood correctly, instanceof is used to check if an object is an instance of a class or subclass
+    public boolean registerClient(CLient client){
+        System.out.println("Are you are propertyOwner or a Tenant?");
         if(client == null){
-            System.out.println("Invalid input. Client can not be null. please try again");
-            return false;
+            return "Invalid input. Please try again. Client can not be null";
         }
-//check if client is already registered
+        if(client instanceof PropertyOwner){
+            return registerOwner((PropertyOwner) client);
+        }else if (client instanceof Tenant){}
+        }
+    }
 
         //i was thinking of checking the persons ID but I am not sure if I am thinking in the right direction.
 
@@ -109,9 +113,26 @@ public class RealEstateCompany{
         return true;
     }
 
+<<<<<<< HEAD
+    public boolean registerApartment(Apartment apartment){
+        if(apartment == null || apartments.contains(apartment)){return false;}
+        apartments.add(apartment);
+        return true;
+    }
+=======
     public void removeProperty(Property property){
         this.properties.remove(property);
      }
+>>>>>>> 4e3e90571ebf19a8616cf58b15bd953280925261
+
+    public void addApartment(Building building){
+        this.buildings = building;
+    }
+
+    public void removeBuilding(Building building){
+        this.buildings.remove(building);
+    }
+
 
     //finds property by the giving ID;
     public void findProperty(String id){

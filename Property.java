@@ -54,6 +54,16 @@ public static class Property{
     public RecordStatus getRecordStatus(){
         return recordStatus;//was this.
     }
+    public String getZone(){
+        return zone;
+    }
+
+    public String getPostalCode(){
+        return postalCode;
+    }
+    public String getPropertyType(){
+        return propertyType;
+    }
     //setters
     //sets a record status by an administrator
     //requireNonNull might help not use try-catch, but not sure 
@@ -80,8 +90,22 @@ public static class Property{
     public void setPropertyType(String propertyType){
         this.propertyType = propertyType;
     }
+    public void setZone(String zone){
+        this.zone = zone;
+    }
+    public void postalCode(String postalCode){
+        this.postalCode =postalCode;
+    }
+    public void setpropertyType(String propertyType){
+        this.propertyType = propertyType;
+    }
 
     public boolean validate(){
-        return ;
+        return propertyId != null && !propertyId.isBlank()
+        && streetAddress != null && !streetAddress.isBlank()
+        && squareMetersArea > 0
+        && totalRooms >= 0
+        && totalBathrooms >= 0;
     }
 }
+ 

@@ -31,10 +31,10 @@ public class Main{
             int choice = Input.getInt("Enter your choice: ");
             switch(choice){
                 case 1:
-                    register();
+                    registerClient();
                     break;
                 case 2:
-                    login();
+                    loginClient();
                     break;
                 case 3:
                     searchApartments();

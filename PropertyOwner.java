@@ -1,5 +1,9 @@
 package Model;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class PropertyOwner extends Client{
     private String taxId;
     private String bankAccountNo;
@@ -7,8 +11,8 @@ public class PropertyOwner extends Client{
     private double commissionAgreementRate;
 
 //I was considering of making this final, but WHAT IF a new property will be added?
-    private String List<Property> ownedProperties = new ArrayList<>();
-    private String List<OwnershipRecord> ownershipRecords = new ArrayList<>();
+    private final List<Property> ownedProperties = new ArrayList<>();
+    private final List<OwnershipRecord> ownershipRecords = new ArrayList<>();
 
     // CONSIDER 'name' 
     public PropertyOwner(String personId, String firstname, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String tax, String bankAccountNo, String preferredPaymentMethod, double commissionAgreementRate) {
@@ -33,8 +37,22 @@ public class PropertyOwner extends Client{
     }
 //check this later, can be errors in printing values;
     public List<Property> getOwnedProperties(){
-        return ownedProperties;
+        return Collections.unmodifiableList(ownedProperties);;
     }
+
+    public List<OwnershipRecord> getOwnershipRecords(){
+        return Collections.unmodifiableList(ownershipRecords);
+    }
+    pubcic List<Apartment> getOwnedApartments(){
+        List<Apartment> apartments = new ArrayList<>();
+        for (Property property : ownedProperties){
+            if(property instanceof Apartment){
+                apartments.add((Apartment)property);
+            }
+        }
+        return apartments;
+        }
+
     public void addOwnedProperty(Property property){
         if(property == null){
            throw new IllegalArgumentException("Property can not be null"); 
@@ -53,7 +71,9 @@ public class PropertyOwner extends Client{
         if(ownershipRecord == null){
             throw new IllegalArgumentException("Ownership record can not be null");
         }
-        ownershipRecords.add(ownershipRecord);
+        if(!ownershipRecords.contains(ownershipRecord)){
+            ownershipRecords.add(ownershipRecord);
+        }
     }
     public void removeOwnershipRecord(OwnershipRecord ownershipRecord){
         if(ownershipRecord == null){
@@ -80,4 +100,10 @@ public class PropertyOwner extends Client{
 
         this.commissionAgreementRate = commissionAgreementRate;
     }
+    
+    public void updateDetails(String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String preferredPaymentMethod){
+        this.bacnkAccountNo = bankAccountNo;
+        this.preferredPaymentMethod = preferredPaymentMethod;
+    }
+
 }

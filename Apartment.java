@@ -1,6 +1,6 @@
 package Model;
 
-public class Apartment extends ---{
+public class Apartment extends LivingSpacesAtributes{
 
 
     availableCount
