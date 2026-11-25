@@ -87,7 +87,7 @@ public class MainMenu {
         System.out.println("0. Exit");
 
         InputHelper inputHelper = new InputHelper();
-        int option;
+        int option = -1;
         do{
             option = readInteger("select an option: ");
             
@@ -102,12 +102,13 @@ public class MainMenu {
                     System.out.println("Goodbye!");
                     break;
             }
-        }while (option !=0 );
-        input.close();
+        }while (option <=0 );
     }
 
     private static void registerOwnerInputForm(InputHelper input, RealEstateCompany EstateCompany){
         //prints out requests for values user needs to enter to be able to register owner
+        int option;
+
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
         String firstName = input.readNonBlank("First Name: ");
@@ -121,34 +122,51 @@ public class MainMenu {
         String commissionAgreementRate = input.readNonBlank("Commission Agreement Rate: ");
 
         try {
-            //calls registerClient withing the EstateCompanyClass
-            company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
+            //calls verifyFields withing the EstateCompanyClass
+            company.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, 
                 emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-            System.out.println("=====> Owner registered successfully.");
+            company.verifyPersonID(personID);
+            System.out.println("=====> Fields entered successfully");
+            System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register owner: " + ex.getMessage());
         }
+        //register client after fields verified
+        
+        System.out.println("\n--- Confirm Owner Registration? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("confirm owner registration?");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+
+        company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+        System.out.println("=====> Client registered successfully");
     }
     private static void registerTenantInputForm(InputHelper input, RealEstateCompany EstateCompany){
-        Scanner scanner = new Scanner(System.in);
+        //Scanner scanner = new Scanner(System.in);
         EmploymentStatus status = null;
         
-        System.out.println("\n--- Register Owner ---");
+        System.out.println("\n--- Register Tenant ---");
         String personID = input.readNonBlank("Person ID: ");
         String firstName = input.readNonBlank("First Name: ");
         String lastName = input.readNonBlank("Last Name: ");
         String primaryAddress = input.readNonBlank("Primary Address: ");
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
-        System.out.print("Employment Status: ");
-        String employmentStatus = scanner.nextLine().trim().toUpperCase();
+        String employmentStatus = input.readNonBlank("Employment Status: ");
         try {
             status = EmploymentStatus.valueOf(employmentStatus);
         }catch (IllegalArgumentException e){
             System.out.println("Invalid entry for Employment Status - Could not register successfully");
             return;
         }
-        scanner.close();
+        
         Integer creditRatingScore = input.readInt("Credit Rating Score: ", 0, 100);
         String emergencyContact = input.readNonBlank("Emergency Contact: ");
         
