@@ -1,68 +1,84 @@
-package Model;
+package model;
 
-enum RecordStatus{
-    ACTIVE,
-    INACTIVE
-}
-
-public static class Property{
-    protected String propertyId;
+public class Property{
+    protected String propertyID;
     protected String streetAddress;
-
-    protected String city; //? or to combine with a cityZone?
-
+    protected String city;
     protected String postalCode;
     protected String propertyType;
+    protected RecordStatus recordStatus;
 
-    protected RecordStatus recordStatus = RecordStatus.ACTIVE // for now, because I am not sure if setRecordStatus operates correctly
+    public Property(String streetAddress){
+        if(streetAddress == null){
+            throw new IllegalArgumentException("Street address cannot be empty");
+        }
+        this.streetAddress = streetAddress;
+    }
 
+    public Property(String propertyID, String streetAddress, String city, String postalCode, String propertyType, RecordStatus recordStatus){
+        if(propertyID == null || propertyID.isEmpty()){
+            throw new IllegalArgumentException("Property ID cannot be empty");
+        }
+        if(streetAddress == null || streetAddress.isEmpty()){
+            throw new IllegalArgumentException("Street Address cannot be empty");
+        }
+        if(city == null || city.isEmpty()){
+            throw new IllegalArgumentException("City cannot be empty");
+        }
+        if(postalCode == null || postalCode.isEmpty()){
+            throw new IllegalArgumentException("Postal Code cannot be empty");
+        }
+        if(propertyType == null || propertyType.isEmpty()){
+            throw new IllegalArgumentException("Property type cannot be empty");
+        }
+        if(recordStatus == null){
+            throw new IllegalArgumentException("Record status cannot be empty");
+        }
+        this.propertyID = propertyID;
+        this.streetAddress = streetAddress;
+        this.city = city;
+        this.postalCode = postalCode;
+        this.propertyType = propertyType;
+        this.recordStatus = recordStatus;
+    }
     //getters
     public String getPropertyId(){
-        return propertyId;
+        return this.propertyID;
     }
-
     public String getStreetAddress(){
-        return streetAddress;
+        return this.streetAddress;
     }
-
     public String getCity(){
-        return city;
+        return this.city;
     }
-
     public String getPostalCode(){
-        return postalCode;
+        return this.postalCode;
     }
-
     public String getPropertyType(){
-        return propertyType;
+        return this.propertyType;
+    }
+    public RecordStatus getRecordStatus(){
+        return this.recordStatus;//was this.
     }
 
-    public RecordStatus getRecordStatus(){
-        return recordStatus;//was this.
-    }
     //setters
     //sets a record status by an administrator
     //requireNonNull might help not use try-catch, but not sure 
     public void setRecordStatus(RecordStatus status){
-        this.recordStatus = Objects.requireNonNull(status);
+        this.recordStatus = status;
     }
-
-    public void setPropertyId(String propertyId){
-        this.propertyId = propertyId;
+    public void setPropertyId(String propertyID){
+        this.propertyID = propertyID;
     }
-
     public void setStreetAddress(String streetAddress){
         this.streetAddress = streetAddress;
     }
-
     public void setCity(String city){
         this.city = city;
     }
-
-    public setPostalCode(String postalCode){
+    public void setPostalCode(String postalCode){
         this.postalCode = postalCode;
     }
-
     public void setPropertyType(String propertyType){
         this.propertyType = propertyType;
     }
