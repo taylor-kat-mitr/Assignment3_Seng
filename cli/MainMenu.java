@@ -5,15 +5,17 @@ import java.util.concurrent.ThreadLocalRandom;
 import model.RealEstateCompany;
 import model.PropertyOwner;
 import model.Tenant;
+import model.EmploymentStatus;
 
 public class MainMenu {
 
+    public static RealEstateCompany company;
     private static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
         InputHelper inputHelper = new InputHelper();
-        RealEstateCompany company = new RealEstateCompany("RealEstateCompany");
-        initializeOwners(company);
+        company = new RealEstateCompany("RealEstateCompany");
+        //initializeOwners(company);
 
         int option;
 
@@ -71,10 +73,10 @@ public class MainMenu {
     private static void displayMenu() {
         clearScreen();
         System.out.println("\n=== FUEL STATION ===");
-        System.out.println("1. Register vehicle");
-        System.out.println("2. Refuel vehicle");
-        System.out.println("3. Diagnose vehicle");
-        System.out.println("4. Display vehicles");
+        System.out.println("1. Register Client");
+        System.out.println("2. Register Property");
+        System.out.println("3. Property Rental");
+        System.out.println("4. Property Sale");
         System.out.println("0. Exit");
     }
 
@@ -105,6 +107,7 @@ public class MainMenu {
     }
 
     private static void registerOwnerInputForm(InputHelper input, RealEstateCompany EstateCompany){
+        //prints out requests for values user needs to enter to be able to register owner
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
         String firstName = input.readNonBlank("First Name: ");
@@ -112,13 +115,14 @@ public class MainMenu {
         String primaryAddress = input.readNonBlank("Primary Address: ");
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
-        String  bankAccountNo = input.readNonBlank("Bank Account No.: ");
+        String bankAccountNo = input.readNonBlank("Bank Account No.: ");
         String taxID = input.readNonBlank("Tax ID: ");
         String preferredPayoutMethod = input.readNonBlank("Preferred Payout Method: ");
         String commissionAgreementRate = input.readNonBlank("Commission Agreement Rate: ");
 
         try {
-            EstateCompany.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
+            //calls registerClient withing the EstateCompanyClass
+            company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
                 emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
             System.out.println("=====> Owner registered successfully.");
         } catch (IllegalArgumentException ex) {
@@ -126,6 +130,9 @@ public class MainMenu {
         }
     }
     private static void registerTenantInputForm(InputHelper input, RealEstateCompany EstateCompany){
+        Scanner scanner = new Scanner(System.in);
+        EmploymentStatus status = null;
+        
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
         String firstName = input.readNonBlank("First Name: ");
@@ -133,13 +140,22 @@ public class MainMenu {
         String primaryAddress = input.readNonBlank("Primary Address: ");
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
-        String employmentStatus = input.readNonBlank("Employment Status: ");
-        String creditRatingScore = input.readNonBlank("Credit Rating Score: ");
-        String emergencyContract = input.readNonBlank("Emergency Contact: ");
+        System.out.print("Employment Status: ");
+        String employmentStatus = scanner.nextLine().trim().toUpperCase();
+        try {
+            status = EmploymentStatus.valueOf(employmentStatus);
+        }catch (IllegalArgumentException e){
+            System.out.println("Invalid entry for Employment Status - Could not register successfully");
+            return;
+        }
+        scanner.close();
+        Integer creditRatingScore = input.readInt("Credit Rating Score: ", 0, 100);
+        String emergencyContact = input.readNonBlank("Emergency Contact: ");
+        
+       
 
         try {
-            station.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
-                emailAddress, employmentStatus, creditRatingScore, emergencyContract);
+            company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
             System.out.println("=====> Tenant registered successfully.");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register Tenant: " + ex.getMessage());
