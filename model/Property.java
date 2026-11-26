@@ -6,16 +6,20 @@ public class Property{
     protected String city;
     protected String postalCode;
     protected String propertyType;
-    protected RecordStatus recordStatus;
+    protected PropertyStatus propertyStatus;
 
-    public Property(String streetAddress){
+    public Property(String streetAddress, PropertyStatus propertyStatus){
         if(streetAddress == null || streetAddress.isEmpty()){
             throw new IllegalArgumentException("Street address cannot be empty");
         }
+        if(propertyStatus == null){
+            throw new IllegalArgumentException("Property status cannot be blank");
+        }
         this.streetAddress = streetAddress;
+        this.propertyStatus = propertyStatus;
     }
 
-    public Property(String propertyID, String streetAddress, String city, String postalCode, String propertyType, RecordStatus recordStatus){
+    public Property(String propertyID, String streetAddress, String city, String postalCode, String propertyType, PropertyStatus propertyStatus){
         if(propertyID == null || propertyID.isEmpty()){
             throw new IllegalArgumentException("Property ID cannot be empty");
         }
@@ -31,7 +35,7 @@ public class Property{
         if(propertyType == null || propertyType.isEmpty()){
             throw new IllegalArgumentException("Property type cannot be empty");
         }
-        if(recordStatus == null){
+        if(propertyStatus == null){
             throw new IllegalArgumentException("Record status cannot be empty");
         }
         this.propertyID = propertyID;
@@ -39,7 +43,7 @@ public class Property{
         this.city = city;
         this.postalCode = postalCode;
         this.propertyType = propertyType;
-        this.recordStatus = recordStatus;
+        this.propertyStatus = propertyStatus;
     }
     //getters
     public String getPropertyId(){
@@ -57,15 +61,15 @@ public class Property{
     public String getPropertyType(){
         return this.propertyType;
     }
-    public RecordStatus getRecordStatus(){
-        return this.recordStatus;//was this.
+    public PropertyStatus getPropertyStatus(){
+        return this.propertyStatus;//was this.
     }
 
     //setters
     //sets a record status by an administrator
     //requireNonNull might help not use try-catch, but not sure 
-    public void setRecordStatus(RecordStatus status){
-        this.recordStatus = status;
+    public void setRecordStatus(PropertyStatus status){
+        this.propertyStatus = status;
     }
     public void setPropertyId(String propertyID){
         this.propertyID = propertyID;

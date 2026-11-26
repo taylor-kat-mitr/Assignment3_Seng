@@ -1,6 +1,4 @@
 package model;
-import java.util.List;
-import java.util.ArrayList;
 import java.util.Map;
 
 //Building extends property
@@ -14,8 +12,8 @@ public class Building extends Property{
     //constructors
     
 
-    public Building(Map<String, Apartment> apartments, String streetAddress, String buildingID, CityZone zone, String buildingName){
-        super(streetAddress);
+    public Building(Map<String, Apartment> apartments, String streetAddress, PropertyStatus propertyStatus, String buildingID, CityZone zone, String buildingName){
+        super(streetAddress, propertyStatus);
         if(buildingName == null || buildingName.isEmpty()){
             throw new IllegalArgumentException("Building name cannot be empty");
         }
@@ -30,25 +28,12 @@ public class Building extends Property{
         this.zone = zone;
         this.buildingName = buildingName;
     }
-    public Building(String buildingName, String streetAddress){
-        super(streetAddress);
+    public Building(String buildingName, String streetAddress, PropertyStatus propertyStatus){
+        super(streetAddress, propertyStatus);
         if(buildingName == null || buildingName.isEmpty()){
             throw new IllegalArgumentException("Building name cannot be empty");
         }
         this.buildingName = buildingName;
-    }
-    
-    //adds Apartment to buildings apartment list
-    public void addApartment(Apartment apartment){
-        if (apartments.contains(apartment)){
-           throw new IllegalArgumentException("This apartment is already registered");
-        }
-        apartments.add(apartment);
-    }
-    
-    //removes an apartment from the buildings apartment list
-    public void removeApartment(Apartment apartment){
-        apartments.remove(apartment);
     }
     
     //getters
@@ -63,9 +48,6 @@ public class Building extends Property{
     }
     public CityZone getCityZone(){
         return this.zone;
-    }
-    public List<Apartment> getApartments(){
-        return this.apartments;
     }
     public String getBuildingName(){
         return this.buildingName;

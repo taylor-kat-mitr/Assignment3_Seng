@@ -1,6 +1,4 @@
 package model;
-import java.util.List;
-import java.util.ArrayList;
 
 //Building extends property
 public class House extends Property{
@@ -14,8 +12,8 @@ public class House extends Property{
     private Integer baseRentPrice;
     
     //constructors
-    public House(String streetAddress, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
-        super(streetAddress);
+    public House(String streetAddress, PropertyStatus propertyStatus, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
+        super(streetAddress, propertyStatus);
         if(zoneID == null){
             throw new IllegalArgumentException("Zone ID cannot be empty");
         }

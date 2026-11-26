@@ -16,6 +16,7 @@ public class RealEstateCompany{
     public Map<String, Building> buildings = new HashMap<>();
     public Map<String, House> houses = new HashMap<>();
     public Map<String, Property> properties = new HashMap<>();
+    public Map<String, CityZone> zoneIDs = new HashMap<>();
     //public List<SaleTransaction> sales = new ArrayList<>();
 
     //Constructor
@@ -42,6 +43,16 @@ public class RealEstateCompany{
     public Map<String, Property> getProperties(){
         return this.properties;
     }
+    public Map<String, CityZone> getZoneIDs(){
+        return this.zoneIDs;
+    }
+    public String getOwnerIDs(){
+        StringBuilder ownerList = new StringBuilder();
+        this.owners.forEach((ownerID, owner) ->{
+            ownerList.append(ownerID).append("\n");
+        });
+        return ownerList.toString();
+    }
     //Setters
     public void setCompanyName(String companyName){
         this.companyName = companyName;
@@ -60,6 +71,10 @@ public class RealEstateCompany{
     }
     public void setProperties(Map<String, Property> properties){
         this.properties = properties;
+    }
+    public void setZoneIDs(Map<String, CityZone> zoneIDs){
+        this.zoneIDs = zoneIDs;
+        System.out.println("set zoneIDS in company");
     }
 
     //registerClient for tenant -first part before confirmation from user
@@ -89,38 +104,39 @@ public class RealEstateCompany{
     }
 
 //-------calls for register property begin here------
+    //verify zoneID exists within current city
+    public void verifyZoneID(Map<String, CityZone> zoneIDs, String zoneID){
+        registerProperty curRegisterProperty = new registerProperty(zoneID);
+        curRegisterProperty.verifyZoneID(zoneIDs, zoneID);
+        
+    }
 
     //register property for house - 1st part before ownerID entered/verified
-    public registerProperty registerProperty(String streetAddress, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
-        registerProperty curRegisterProperty = new registerProperty(this.houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+    public registerProperty registerProperty(String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
+        registerProperty curRegisterProperty = new registerProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
         curRegisterProperty.verifyFields(streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+        return curRegisterProperty;
+    }
+    //register property for house and apartment - 2nd part before confirm registration
+    public void verifyPersonID(registerProperty curRegisterProperty, String personID){
+        curRegisterProperty.verifyOwnerID(personID, this.owners);
+    }
+    //register property for house - 3rd part that actually registers house
+    public void registerProperty(registerProperty curRegisterProperty, String personID, String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer basePrice){
+        this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+    }
+
+    //register property for apartment - 1st part before ownerID entered/verified
+    public registerProperty registerProperty(String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+        registerProperty curRegisterProperty = new registerProperty(this.buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+        curRegisterProperty.verifyFields(buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
         
         return curRegisterProperty;
     }
-    //register property for house - 2nd part before confirm registration
-    public void verifyPersonID(registerProperty curRegisterProperty, String personID){
-        curRegisterProperty.verifyOwnerID(personID);
+    //register property for apartment - 3rd part that actually registers apartment
+    public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String buildingAddress, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+        this.buildings = curRegisterProperty.registerTheProperty(buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
     }
-    //register property for house - 3rd part that actually registers house
-    public void registerProperty(registerProperty curRegisterProperty, String personID, String streetAddress, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
-        this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, baseRentPrice);
-    }
-
-    // //register property for apartment - 1st part before ownerID entered/verified
-    // public registerProperty registerProperty(String buildingName, String streetAddress, CityZone zoneID, String buildingAddress, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
-    //     registerProperty curRegisterProperty = new registerProperty(this.apartments, buildingName, streetAddress, PropertyStatus.AVAILABLE, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
-    //     curRegisterProperty.verifyFields(streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
-        
-    //     return curRegisterProperty;
-    // }
-    // //register property for apartment - 2nd part before confirm registration
-    // public void verifyPersonID(registerProperty curRegisterProperty, String personID){
-    //     curRegisterProperty.verifyOwnerID(personID);
-    // }
-    // //register property for apartment - 3rd part that actually registers apartment
-    // public void registerProperty(registerProperty curRegisterProperty, String personID, String streetAddress, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
-    //     this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, baseRentPrice);
-    // }
 
 
 

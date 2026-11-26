@@ -2,20 +2,28 @@ package cli;
 
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.Map;
+import java.util.HashMap;
 import model.RealEstateCompany;
 import model.PropertyOwner;
 import model.Tenant;
 import model.EmploymentStatus;
 import model.registerClient;
+import model.registerProperty;
+import model.CityZone;
 
 public class MainMenu {
 
     public static RealEstateCompany company;
     private static Scanner input = new Scanner(System.in);
+    
 
     public static void main(String[] args) {
         InputHelper inputHelper = new InputHelper();
         company = new RealEstateCompany("RealEstateCompany");
+        System.out.println("initialized");
+        initializeZoneIDs(company);
+        initializeOwners(company);
         //initializeOwners(company);
 
         int option;
@@ -31,7 +39,7 @@ public class MainMenu {
                     registerClientInputForm(inputHelper, company);
                     break;
                 case 2:
-                    System.out.println("call method here");
+                    registerPropertyInputForm(inputHelper, company);
                     break;
 
                 case 3:
@@ -73,7 +81,7 @@ public class MainMenu {
 
     private static void displayMenu() {
         clearScreen();
-        System.out.println("\n=== FUEL STATION ===");
+        System.out.println("\n=== Realestate Company ===");
         System.out.println("1. Register Client");
         System.out.println("2. Register Property");
         System.out.println("3. Property Rental");
@@ -84,7 +92,7 @@ public class MainMenu {
     private static void registerClientInputForm(InputHelper input, RealEstateCompany company) {
         System.out.println("\n--- Select Stakeholder Role ---");
         System.out.println("1. Register owner");
-        System.out.println("2. Refuel tenant");
+        System.out.println("2. Register tenant");
         System.out.println("0. Exit");
 
         InputHelper inputHelper = new InputHelper();
@@ -110,6 +118,7 @@ public class MainMenu {
         //prints out requests for values user needs to enter to be able to register owner
         int option;
         registerClient currentRegisterClient = null;
+        
 
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
@@ -197,6 +206,173 @@ public class MainMenu {
 
         company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
         System.out.println("=====> Tenant registered successfully");
+    }
+
+    public static void registerPropertyInputForm(InputHelper input, RealEstateCompany company){
+        
+        System.out.println("\n--- Select Property Tyep to Register ---");
+        System.out.println("1. Register House");
+        System.out.println("2. Register Apartment");
+        System.out.println("0. Exit");
+
+        InputHelper inputHelper = new InputHelper();
+        int option = -1;
+        do{
+            option = readInteger("select an option: ");
+            
+            switch (option){
+                case 1: 
+                    registerHouseInputForm(inputHelper, company);
+                    break;
+                case 2:
+                    registerApartmentInputForm(inputHelper, company);
+                    break;
+                case 0:
+                    System.out.println("Goodbye!");
+                    break;
+            }
+        }while (option <=0 );
+    }
+
+    private static void registerHouseInputForm(InputHelper input, RealEstateCompany company){
+        //Scanner scanner = new Scanner(System.in);
+        registerProperty currentRegisterProperty = null;
+        int option;
+        
+        System.out.println("\n--- Register House ---");
+        String zoneID = input.readNonBlank("City Zone: ");
+        try{
+            company.verifyZoneID(company.zoneIDs, zoneID);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not register House: " + e.getMessage());
+            return;
+        }
+        System.out.print("=====> Zone ID entered successfully\n");
+        
+        String houseID = input.readNonBlank("House ID: ");
+        String streetAddress = input.readNonBlank("Street Address: ");
+        Integer constructionYear = input.readInt("Construction Year: ", 0, 2026);
+        Integer squareMetersArea = input.readInt("Square Meters Area: ", 0, 100000);
+        Integer totalFloors = input.readInt("Total Floors: ", 1, 5);
+        Integer totalRooms = input.readInt("Total Rooms: ", 1, 10);
+        Integer totalBathrooms = input.readInt("Total Bathrooms: ", 1, 5);
+        Integer basePrice = input.readInt("Base Price: ", 1, 100000000);
+        
+       
+        try {
+            //calls verifyFields withing the EstateCompanyClass
+            currentRegisterProperty = company.registerProperty(streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+            System.out.println("=====> Fields entered successfully");
+            
+            
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Could not register House: " + ex.getMessage());
+            return;
+        }
+        System.out.println("\n--- Pick Owner ID from list ---");
+        System.out.println(company.getOwnerIDs());
+        String ownerID = input.readNonBlank("Owner ID: ");
+        try{
+            company.verifyPersonID(currentRegisterProperty, ownerID);
+        }catch(IllegalArgumentException ex){
+            System.out.println("Could not register House: " + ex.getMessage());
+            return;
+        }
+        System.out.println("=====> personID verified as unique");
+        //register client after fields verified
+        
+        System.out.println("\n--- Confirm House Registration? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+
+        company.registerProperty(currentRegisterProperty, ownerID, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
+        System.out.println("=====> House registered successfully");
+    }
+
+    private static void registerApartmentInputForm(InputHelper input, RealEstateCompany company){
+        //Scanner scanner = new Scanner(System.in);
+        registerProperty currentRegisterProperty = null;
+        int option;
+        
+        System.out.println("\n--- Register Apartment ---");
+        String zoneID = input.readNonBlank("City Zone: ");
+        try{
+            company.verifyZoneID(company.zoneIDs, zoneID);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not register Apartment: " + e.getMessage());
+            return;
+        }
+        System.out.print("=====> Zone ID entered successfully\n");
+        
+        String buildingName = input.readNonBlank("Building Name: ");
+        String streetAddress = input.readNonBlank("Street Address: ");
+        String unitNumber = input.readNonBlank("Unit Number: ");
+        Integer floorNumber  = input.readInt("Floor Number: ", 0, 2026);
+        Integer squareMetersArea = input.readInt("Square Meters Area: ", 0, 100000);
+        Integer totalRooms = input.readInt("Total Rooms: ", 1, 10);
+        Integer totalBathrooms = input.readInt("Total Bathrooms: ", 1, 5);
+        Integer baseRentPrice = input.readInt("Base Rent Price: ", 1, 100000000);
+        
+       
+        try {
+            //calls verifyFields within the EstateCompanyClass
+            currentRegisterProperty = company.registerProperty(buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+            System.out.println("=====> Fields entered successfully"); 
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Could not register Apartment: " + ex.getMessage());
+            return;
+        }
+        System.out.println("\n--- Pick Owner ID from list ---");
+        System.out.println(company.getOwnerIDs());
+        String ownerID = input.readNonBlank("Owner ID: ");
+        try{
+            company.verifyPersonID(currentRegisterProperty, ownerID);
+        }catch(IllegalArgumentException ex){
+            System.out.println("Could not register apartment: " + ex.getMessage());
+            return;
+        }
+        System.out.println("=====> personID verified as unique");
+        //register client after fields verified
+        
+        System.out.println("\n--- Confirm Apartment Registration? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+
+        company.registerProperty(buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+        System.out.println("=====> Apartment registered successfully");
+    }
+
+    public static void initializeZoneIDs(RealEstateCompany company){
+        System.out.println("got to initialize");
+        Map<String, CityZone> zones = new HashMap<>();
+        zones.put("1", new CityZone("1", 1000));
+        zones.put("2", new CityZone("2", 1000));
+        zones.put("3", new CityZone("3", 1000));
+
+        company.setZoneIDs(zones);
+    }
+    public static void initializeOwners(RealEstateCompany company){
+        Map<String, PropertyOwner> owners = new HashMap<>();
+        owners.put("123", new PropertyOwner("123", "Diego", "Pozos", "Address", "9719901528", "diegorpozos@gmail.com","555", "111", "bank", "1000"));
+        owners.put("456", new PropertyOwner("456", "Evie", "Grimm", "Address2", "1230912821", "eclairgrimm@gmail.com","222", "333", "bank", "100"));
+
+        company.setOwners(owners);
     }
 
     private static int readInteger(String message) {

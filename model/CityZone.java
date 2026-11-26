@@ -10,6 +10,10 @@ public class CityZone {
         this.rentRatePerSquareMeter = rentRatePerSquareMeter;
     }
 
+    public CityZone(String zoneID){
+        this.zoneID = zoneID;
+    }
+
     //getters
     public String getZoneID(){
         return this.zoneID;

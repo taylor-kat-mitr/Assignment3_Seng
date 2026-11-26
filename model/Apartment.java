@@ -8,8 +8,8 @@ public class Apartment extends Building{
     Integer totalBathrooms;
     Integer baseRentPrice;
 
-    public Apartment(String buildingName, String streetAddress, CityZone cityZone, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
-        super(buildingName, streetAddress);
+    public Apartment(String buildingName, String streetAddress, PropertyStatus propertyStatus, CityZone cityZone, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+        super(buildingName, streetAddress, propertyStatus);
         
         if(cityZone == null){
             throw new IllegalArgumentException("City zone cannot be empty");
