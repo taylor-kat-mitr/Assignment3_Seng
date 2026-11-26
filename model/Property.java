@@ -9,7 +9,7 @@ public class Property{
     protected RecordStatus recordStatus;
 
     public Property(String streetAddress){
-        if(streetAddress == null){
+        if(streetAddress == null || streetAddress.isEmpty()){
             throw new IllegalArgumentException("Street address cannot be empty");
         }
         this.streetAddress = streetAddress;

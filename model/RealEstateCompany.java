@@ -17,44 +17,70 @@ public class RealEstateCompany{
     public List<Building> buildings = new ArrayList<>();
     //public List<SaleTransaction> sales = new ArrayList<>();
 
-//Consturctor
+    //Constructor
     public RealEstateCompany(String name){
         this.companyName = name;
     }
 
-//Getters
+    //Getters
     public String getCompanyName(){
         return this.companyName;
     }
+    public Map<String, PropertyOwner> getOwners(){
+        return this.owners;
+    }
+    public Map<String, Tenant> getTenants(){
+        return this.tenants;
+    }
+    public List<Property> getProperties(){
+        return this.properties;
+    }
+    public List<Building> getBuildings(){
+        return this.buildings;
+    }
+    //Setters
+    public void setCompanyName(String companyName){
+        this.companyName = companyName;
+    }
+    public void setOwners (Map<String, PropertyOwner> owners){
+        this.owners = owners;
+    }
+    public void setTenants(Map<String, Tenant> tenants){
+        this.tenants = tenants;
+    }
+    public void setProperties(List<Property> properties){
+        this.properties = properties;
+    }
+    public void setBuildings(List<Building> buildings){
+        this.buildings = buildings;
+    }
+    //registerClient for tenant -first part before confirmation from user
+    public registerClient registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus status, int creditScore, String contact){
+        registerClient currentRegisterClient = new registerClient(tenants, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditScore, contact);
+        currentRegisterClient.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditScore, contact);
+        currentRegisterClient.verifyPersonID(personID, false, true);
+        
+        return currentRegisterClient;
+    }
+    //registerClient for tenant -second part after confirmation from user
+    public void registerClient(registerClient currentRegisterClient, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus status, int creditScore, String contact){
+        currentRegisterClient.registerTheClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditScore, contact);
+    }
+
+     //registerClient for owner -first part before confirmation from user
+    public registerClient registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+        registerClient currentRegisterClient = new registerClient(owners, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+        currentRegisterClient.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+        currentRegisterClient.verifyPersonID(personID, true, false);
+        
+        return currentRegisterClient;
+    }
+    //registerClient for owner -second part after confirmation from user
+    public void registerClient(registerClient currentRegisterClient, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+        currentRegisterClient.registerTheClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+    }
+
     
-    //verifys fields for owner registration
-    public boolean verifyFields(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
-        PropertyOwner curClient = new PropertyOwner(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-        return true;
-    }
-    //verify fields for tenant registration
-    public boolean verifyFields(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus status, int creditScore, String contact){
-        Tenant curClient = new Tenant(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditScore, contact);
-        return true;
-    }
-    //verifys personID for client registration
-    public void verifyPersonID(String personID){
-        if (owners.containsKey(personID)){
-            throw new IllegalArgumentException("An Owner with that personID is already reigstered");
-        }
-    }
-
-    //this is register client for the tenant
-    public void registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus status, int creditScore, String contact){
-        Tenant curClient = new Tenant(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditScore, contact);
-        tenants.put(personID, curClient);
-    }
-
-    //this is register client for the owner
-    public void registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
-        PropertyOwner curClient = new PropertyOwner(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-        owners.put(personID, curClient);
-    }
    
 
 
@@ -139,10 +165,6 @@ public class RealEstateCompany{
     // public List<SaleTransaction> getSales(){
     //     return new ArrayList<>(sales);
     // }
-//Setters
-    public void setCompanyName(String name){
-        this.companyName = name;
-    }
 
 
 

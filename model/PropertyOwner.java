@@ -7,7 +7,7 @@ public class PropertyOwner extends Client{
     private String commissionAgreementRate;
 
     public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
-        super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress); //check if connects to the constuctor
+        super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress);
         if(bankAccountNo == null || bankAccountNo.isBlank()){
             throw new IllegalArgumentException("Bank Account Number cannot be empty");
         }
@@ -23,6 +23,34 @@ public class PropertyOwner extends Client{
         this.bankAccountNo = bankAccountNo;
         this.taxID = taxID;
         this.preferredPayoutMethod = preferredPayoutMethod;
+        this.commissionAgreementRate = commissionAgreementRate;
+    }
+
+    //getters
+    public String getBankAccountNo(){
+        return this.bankAccountNo;
+    }
+    public String getTaxID(){
+        return this.taxID;
+    }
+    public String getPreferredPayoutMethod(){
+        return this.preferredPayoutMethod;
+    }
+    public String getCommissionAgreementRate(){
+        return this.commissionAgreementRate;
+    }
+
+    //setters
+    public void setBankAccountNo(String bankAccountNo){
+        this.bankAccountNo = bankAccountNo;
+    }
+    public void setTaxID(String taxID){
+        this.taxID = taxID;
+    }
+    public void setPreferredPayoutMethod(String preferredPayoutMethod){
+        this.preferredPayoutMethod = preferredPayoutMethod;
+    }
+    public void setCommissionAgreementRate(String commissionAgreementRate){
         this.commissionAgreementRate = commissionAgreementRate;
     }
 }

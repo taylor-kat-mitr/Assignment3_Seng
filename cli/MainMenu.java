@@ -6,6 +6,7 @@ import model.RealEstateCompany;
 import model.PropertyOwner;
 import model.Tenant;
 import model.EmploymentStatus;
+import model.registerClient;
 
 public class MainMenu {
 
@@ -108,6 +109,7 @@ public class MainMenu {
     private static void registerOwnerInputForm(InputHelper input, RealEstateCompany EstateCompany){
         //prints out requests for values user needs to enter to be able to register owner
         int option;
+        registerClient currentRegisterClient = null;
 
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
@@ -123,9 +125,8 @@ public class MainMenu {
 
         try {
             //calls verifyFields withing the EstateCompanyClass
-            company.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, 
+            currentRegisterClient = company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
                 emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-            company.verifyPersonID(personID);
             System.out.println("=====> Fields entered successfully");
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
@@ -145,11 +146,12 @@ public class MainMenu {
                 return;
         }
 
-        company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+        company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         System.out.println("=====> Owner registered successfully");
     }
     private static void registerTenantInputForm(InputHelper input, RealEstateCompany EstateCompany){
         //Scanner scanner = new Scanner(System.in);
+        registerClient currentRegisterClient = null;
         EmploymentStatus status = null;
         int option;
         
@@ -173,8 +175,7 @@ public class MainMenu {
        
         try {
             //calls verifyFields withing the EstateCompanyClass
-            company.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
-            company.verifyPersonID(personID);
+            currentRegisterClient = company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
             System.out.println("=====> Fields entered successfully");
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
@@ -194,7 +195,7 @@ public class MainMenu {
                 return;
         }
 
-        company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
+        company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
         System.out.println("=====> Tenant registered successfully");
     }
 

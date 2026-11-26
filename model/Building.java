@@ -4,15 +4,20 @@ import java.util.ArrayList;
 
 //Building extends property
 public class Building extends Property{
-    private String buildingId;
-    private CityZone zone;
-    private String buildingName;
+    protected String buildingId;
+    protected CityZone zone;
+    protected String buildingName;
     //see multiplicity at slides 19
-    private List<Apartment> apartments = new ArrayList<>();
+    protected List<Apartment> apartments = new ArrayList<>();
 
-    //constructor
-    public Building(String buildingID, CityZone zone){
+    //constructors
+    
+
+    public Building(String streetAddress, String buildingID, CityZone zone, String buildingName){
         super(streetAddress);
+        if(buildingName == null || buildingName.isEmpty()){
+            throw new IllegalArgumentException("Building name cannot be empty");
+        }
         if(buildingID == null || buildingID.isEmpty()){
             throw new IllegalArgumentException("buildingID cannot be blank");
         }
@@ -21,6 +26,14 @@ public class Building extends Property{
         }
         this.buildingId = buildingID;
         this.zone = zone;
+        this.buildingName = buildingName;
+    }
+    public Building(String buildingName, String streetAddress){
+        super(streetAddress);
+        if(buildingName == null || buildingName.isEmpty()){
+            throw new IllegalArgumentException("Building name cannot be empty");
+        }
+        this.buildingName = buildingName;
     }
     
     //adds Apartment to buildings apartment list
@@ -37,6 +50,9 @@ public class Building extends Property{
     }
     
     //getters
+    public String getStreetAddress(){
+        return this.streetAddress;
+    }
     public String getBuildingId(){
         return this.buildingId;
     }
@@ -46,13 +62,22 @@ public class Building extends Property{
     public List<Apartment> getApartments(){
         return this.apartments;
     }
+    public String getBuildingName(){
+        return this.buildingName;
+    }
 
     //setters
+    public void setStreetAddress(String streetAddress){
+        this.streetAddress = streetAddress;
+    }
     public void setBuildingId(String buildingId){
         this.buildingId = buildingId;
     }
     public void setCityZone(CityZone zone){
         this.zone = zone;
+    }
+    public void setBuildingName(String buildingName){
+        this.buildingName = buildingName;
     }
     
 }

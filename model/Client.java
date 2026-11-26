@@ -4,7 +4,6 @@ public class Client{
     protected String personId;
     protected String firstName;
     protected String lastName;
-    protected String name = firstName + " " + lastName;
     protected String primaryAddress;
     protected String phoneNumber;
     protected String emailAddress;
@@ -54,8 +53,7 @@ public class Client{
     public String getEmailAddress(){
         return emailAddress;
     }
-
-    public void validate(){}
+    
 
     public void setPersonId(String personId){
         this.personId = personId;

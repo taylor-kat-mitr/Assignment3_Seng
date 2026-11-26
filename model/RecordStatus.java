@@ -1,1 +1,6 @@
-ECHO is on.
+package model;
+
+public enum RecordStatus{
+    ACTIVE,
+    INACTIVE;
+}

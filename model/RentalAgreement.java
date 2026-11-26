@@ -1,8 +1,8 @@
-package Model;
+// package Model;
 
-public static class RentalAgreement{
+// public static class RentalAgreement{
 
-    private String agreementId;
-    private Date contractStartDate;
+//     private String agreementId;
+//     private Date contractStartDate;
 
-}
+// }
