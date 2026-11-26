@@ -1,8 +1,110 @@
-// package Model;
+package model;
 
-// public static class RentalAgreement{
+public class RentalAgreement{
+    private String tenantID;
+    private String ownerID;
+    private Date initialDate;
+    private PropertyType propertyType;
+    private Date contractStartDate;
+    private Date contractEndDate;
+    private Integer agreedMonthlyRent;
+    private Integer securityDepositAmount;
+    private PaymentFrequency paymentFrequency;
+    
+    public RentalAgreement(){
+        if(tenantID == null || tenantID.isBlank()){
+            throw new IllegalArgumentException("Tenant ID cannot be blank");
+        }
+        if(ownerID == null || ownerID.isBlank()){
+            throw new IllegalArgumentException("Owner ID cannot be blank");
+        }
+        if(initialDate == null){
+            throw new IllegalArgumentException("Initial date cannot be empty");
+        }
+        if(propertyType == null){
+            throw new IllegalArgumentException("Property type cannot be empty");
+        }
+        if(contractStartDate == null){
+            throw new IllegalArgumentException("Contract start date cannot be empty");
+        }
+        if(contractEndDate == null){
+            throw new IllegalArgumentException("Contract end date cannot be empty");
+        }
+        if(agreedMonthlyRent == null){
+            throw new IllegalArgumentException("Agreed monthly rent cannot be empty");
+        }
+        if(securityDepositAmount == null){
+            throw new IllegalArgumentException("Security deposit amount cannot be empty");
+        }
+        if(paymentFrequency == null){
+            throw new IllegalArgumentException("Payment frequency cannot be empty");
+        }
+        this.tenantID = tenantID;
+        this.ownerID = ownerID;
+        this.initialDate = initialDate;
+        this.propertyType = propertyType;
+        this.contractStartDate = contractStartDate;
+        this.contractEndDate = contractEndDate;
+        this.agreedMonthlyRent = agreedMonthlyRent;
+        this.securityDepositAmount = securityDepositAmount;
+        this.paymentFrequency = paymentFrequency;
+    }
 
-//     private String agreementId;
-//     private Date contractStartDate;
-
-// }
+    //getters
+    public String getTenantID(){
+        return this.tenantID;
+    }
+    public String getOwnerID(){
+        return this.ownerID;
+    }
+    public Date getInitialDate(){
+        return this.initialDate;
+    }
+    public PropertyType getPropertyType(){
+        return this.propertyType;
+    }
+    public Date getContractStartDate(){
+        return this.contractStartDate;
+    }
+    public Date getContractEndDate(){
+        return this.contractEndDate;
+    }
+    public Integer getAgreedMonthlyRent(){
+        return this.agreedMonthlyRent;
+    }
+    public Integer getSecurityDepositAmount(){
+        return this.securityDepositAmount;
+    }
+    public PaymentFrequency getPaymentFrequency(){
+        return this.paymentFrequency;
+    }
+    
+    //setters
+    public void setTenantID(String tenantID){
+        this.tenantID = tenantID;
+    }
+    public void setOwnerID(String ownerID){
+        this.ownerID = ownerID;
+    }
+    public void setInitialDate(Date initialDate){
+        this.initialDate = initialDate;
+    }
+    public void setPropertyType(PropertyType propertyType){
+        this.propertyType = propertyType;
+    }
+    public void setContractStartDate(Date contractStartDate){
+        this.contractStartDate = contractStartDate;
+    }
+    public void setContractEndDate(Date contractEndDate){
+        this.contractEndDate = contractEndDate;
+    }
+    public void setAgreedMonthlyRent(Integer agreedMonthlyRent){
+        this.agreedMonthlyRent = agreedMonthlyRent;
+    }
+    public void setSecurityDepositAmount(Integer securityDepositAmount){
+        this.securityDepositAmount = securityDepositAmount;
+    }
+    public void getPaymentFrequency(PaymentFrequency paymentFrequency){
+        this.paymentFrequency = paymentFrequency;
+    }
+}
