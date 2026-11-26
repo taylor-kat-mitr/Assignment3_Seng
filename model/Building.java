@@ -1,6 +1,7 @@
 package model;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Map;
 
 //Building extends property
 public class Building extends Property{
@@ -8,12 +9,12 @@ public class Building extends Property{
     protected CityZone zone;
     protected String buildingName;
     //see multiplicity at slides 19
-    protected List<Apartment> apartments = new ArrayList<>();
+    protected Map<String, Apartment> apartments;
 
     //constructors
     
 
-    public Building(String streetAddress, String buildingID, CityZone zone, String buildingName){
+    public Building(Map<String, Apartment> apartments, String streetAddress, String buildingID, CityZone zone, String buildingName){
         super(streetAddress);
         if(buildingName == null || buildingName.isEmpty()){
             throw new IllegalArgumentException("Building name cannot be empty");
@@ -24,6 +25,7 @@ public class Building extends Property{
         if(zone == null){
             throw new IllegalArgumentException("City zone cannot be empty");
         }
+        this.apartments = apartments;
         this.buildingId = buildingID;
         this.zone = zone;
         this.buildingName = buildingName;
@@ -50,6 +52,9 @@ public class Building extends Property{
     }
     
     //getters
+    public Map<String, Apartment> getApartments(){
+        return this.apartments;
+    }
     public String getStreetAddress(){
         return this.streetAddress;
     }
@@ -67,6 +72,9 @@ public class Building extends Property{
     }
 
     //setters
+    public void setApartments(Map<String, Apartment> apartments){
+        this.apartments = apartments;
+    }
     public void setStreetAddress(String streetAddress){
         this.streetAddress = streetAddress;
     }

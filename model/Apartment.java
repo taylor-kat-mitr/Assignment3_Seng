@@ -8,9 +8,12 @@ public class Apartment extends Building{
     Integer totalBathrooms;
     Integer baseRentPrice;
 
-    public Apartment(String buildingName, String streetAddress, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+    public Apartment(String buildingName, String streetAddress, CityZone cityZone, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         super(buildingName, streetAddress);
         
+        if(cityZone == null){
+            throw new IllegalArgumentException("City zone cannot be empty");
+        }
         if(unitNumber == null || unitNumber.isEmpty()){
             throw new IllegalArgumentException("Unit number cannot be empty");
         }
