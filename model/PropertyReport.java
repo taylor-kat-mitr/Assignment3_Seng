@@ -2,6 +2,8 @@ package model;
 
 //prevent login in empty variables.
 
+import cli.InputHelper; //got recomended as I was reading the Scanner library
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -14,29 +16,39 @@ public class PropertyReport{
         System.out.println("***Property Consultation and Reports***");
         System.out.println("");
 
-        System.out.println("Please input the property type (House/Apartment): ");
-        String type = scanner.nextLine();
+        //System.out.println("Please input the property type (House/Apartment): ");
+        String type = input.readNonBlank("Property type (House/Apartment/All): ").toUpperCase();
 
-        System.out.println("Please input the availability status (Available, Rented, Sold, Under Maintenance): ");
-        String status = scanner.nextLine();
+        if(!type.equals("HOUSE") && !type.equals("APARTMENT") && !type.equals("ALL")){
+            System.out.println("Invalid property type");
+            return;
+        }
 
-        System.out.println("CityZone");
-        String zone = scanner.nextLine();
+        //System.out.println("Please input the availability status (Available, Rented, Sold, Under Maintenance): ");
+        String status = input.readNonBlank("Please input the availability status (Available, Rented, Sold, Under Maintenance, All): ").toUpperCase();
 
-        System.out.println("minPrice");
-        double minPrice = scanner.nextDouble();
+        if(!status.equals("AVAILABLE") && !status.equals("RENTED") && !status.equals("SOLD") && !status.equals("UNDER MAINTANCE") && !status.equals("ALL")){
+            System.out.println("Invalid property status");
+            return;
+        }
 
-        System.out.println("maxPrice");
-        double maxPrice = scanner.nextDouble();
+        //System.out.println("CityZone");
+        String zone = input.readNonBlank("City zone ID or All").toUpperCase();
 
-        System.out.println("min Rooms");
-        int rooms = scanner.nextInt();
+        //System.out.println("minPrice");
+        double minPrice = input.readDouble("Minimum base rent price: ", 0, Double.MAX_VALUE);
 
-        System.out.println("min Bathrooms");
-        int bathrooms = scanner.nextInt();
+        //System.out.println("maxPrice");
+        double maxPrice = input.readDouble("Maximum base rent price: ", minPrice, Double.MAX_VALUE);;
+
+        //System.out.println("min Rooms");
+        int rooms = input.readInt("Minimum amount of rooms: ", 0, 1000);
+
+        //System.out.println("min Bathrooms");
+        int bathrooms = input.readInt("Minimum amount of bathrooms: ", 0, 1000);
 
         System.out.println("min Area (m2): ");
-        double area = scanner.nextDouble();
+        double area = input.readDouble("Minimum area in square meters: ", 0, Double.MAX_VALUE);
 
         //think if isEMpty any of the variables
         String appliedFilters = "Property type: " + type + "\n" 
@@ -49,11 +61,11 @@ public class PropertyReport{
         + "min Area (m2): " + area + "\n";
 
         System.out.println("Selected Filters: " + appliedFilters);
-        System.out.println("Confirm Search? (Y/N)");
-        String search = scanner.nextLine();
-        search.toUpperCase();
+        //System.out.println("Confirm Search? (Y/N)");
+        String confirmation = input.readNonBlank("Confirm Search? (Y/N)");
+        
         //maybe change to .equalsIgnoreCase("N")
-        if(!search.equalsIgnoreCase("Y")){
+        if(!confirmation.equalsIgnoreCase("Y")){
             System.out.println("Search cancelled");
             return;
         }
@@ -62,23 +74,32 @@ public class PropertyReport{
         System.out.println("Applied Filters: " + appliedFilters);
         System.out.println("-----------------------------------");
 
+        boolean foundAny = false;
+
         for(Property p : properties){
             String pType, id, pZone;
             int pRooms, pBathrooms, pArea, pPrice;
 
-            if(p instanceof House){
-                House h = (House)p;
+            if(p instanceof House h){
                 pType = "House";
                 id = h.getHouseID();
+
+                if(h.getZoneID() == null){continue;}
+
                 pZone = h.getZoneID().getZoneID();
                 pRooms = h.getTotalRooms();
                 pBathrooms = h.getTotalBathrooms();
                 pArea = h.getSquareMetersArea();
                 pPrice = h.getBaseRentPrice();
-            }else if(p instanceof Apartment){
-                Apartment a = (Apartment) p;
+
+            }else if(p instanceof Apartment a){
                 pType = "Apartment";
                 id = a.getBuildingName() + " #" + a.getUnitNumber();
+                
+                if(a.getCityZone() == null){
+                    continue;
+                }
+
                 pZone = a.getZoneID().getZoneID();
                 pRooms = a.getTotalRooms();
                 pBathrooms = a.getTotalBathrooms();
@@ -86,15 +107,18 @@ public class PropertyReport{
                 pPrice = a.getBaseRentPrice();
             }else{continue;}
 
-            if(!pType.equalsIgnoreCase(type)) continue;
+            if(!pType.equals("All") && !pType.equalsIgnoreCase(type)) continue;
+
+            if(!status.equals("ALL") && !p.getPropertyStatus().name().equals(status)){continue;}
 
             if(!zone.equalsIgnoreCase("All") && !pZone.equalsIgnoreCase(zone)) continue;
             if(pPrice < minPrice || pPrice > maxPrice) continue;
-            if(pRooms < rooms)continue;
-            if(pBathrooms < bathrooms) continue;
-            if(pArea < area) continue;
+            
+            if(pRooms < MinRooms)continue;
+            if(pBathrooms < minBathrooms) continue;
+            if(pArea < minArea) continue;
 
-            foundAny = false;
+            foundAny = true;
             System.out.println(pType + " | " + id + " | " 
             + p.getPropertyStatus() + " | " 
             + pZone + " | " + pRooms + " | " 
