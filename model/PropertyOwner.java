@@ -68,4 +68,13 @@ public class PropertyOwner extends Client{
     public void setBuildings(Map<String, Building> buildings){
         this.buildings = buildings;
     }
+
+    //remove propertys
+    public void removeHouse(String houseID){
+        this.houses.remove(houseID);
+    }
+
+    public void removeApartment(String buildingName, String unitNo){
+        this.buildings.get(buildingName).getApartments().remove(unitNo);
+    }
 }

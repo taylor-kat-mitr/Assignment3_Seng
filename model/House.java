@@ -4,6 +4,7 @@ package model;
 public class House extends Property{
     private CityZone zoneID;
     private String houseID;
+    private String ownerID;
     private Integer constructionYear;
     private Integer squareMetersArea;
     private Integer totalFloors;
@@ -12,13 +13,16 @@ public class House extends Property{
     private Integer baseRentPrice;
     
     //constructors
-    public House(String streetAddress, PropertyStatus propertyStatus, CityZone zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
+    public House(String streetAddress, PropertyStatus propertyStatus, CityZone zoneID, String houseID, String ownerID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer baseRentPrice){
         super(streetAddress, propertyStatus);
         if(zoneID == null){
             throw new IllegalArgumentException("Zone ID cannot be empty");
         }
         if(houseID == null || houseID.isEmpty()){
             throw new IllegalArgumentException("House ID cannot be empty");
+        }
+        if(ownerID == null || ownerID.isEmpty()){
+            throw new IllegalArgumentException("Owner ID cannot be empty");
         }
         if(constructionYear == null){
             throw new IllegalArgumentException("Construction year cannot be empty");
@@ -40,6 +44,7 @@ public class House extends Property{
         }
         this.zoneID = zoneID;
         this.houseID = houseID;
+        this.ownerID = ownerID;
         this.constructionYear = constructionYear;
         this.squareMetersArea = squareMetersArea;
         this.totalFloors = totalFloors;
@@ -54,6 +59,9 @@ public class House extends Property{
     }
     public String getHouseID(){
         return this.houseID;
+    }
+    public String getOwnerID(){
+        return this.ownerID;
     }
     public String getStreetAddress(){
         return this.streetAddress;
@@ -89,6 +97,9 @@ public class House extends Property{
             throw new IllegalArgumentException("House ID cannot be empty");
         }
         this.houseID = houseID;
+    }
+    public void setOwnerID(String ownerID){
+        this.ownerID = ownerID;
     }
     public void setStreetAddress(String streetAddress){
         if(streetAddress == null || streetAddress.isEmpty()){

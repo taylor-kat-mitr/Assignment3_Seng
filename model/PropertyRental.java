@@ -7,7 +7,9 @@ public class PropertyRental{
     private Map<String, House> houses;
     private Map<String, Building> buildings;
     private Map<String, Tenant> tenants;
+    private String propertyID;
     private String tenantID;
+    private String ownerID;
     private Date initialDate;
     private PropertyType propertyType;
     private Date contractStartDate;
@@ -18,11 +20,13 @@ public class PropertyRental{
     private double companyFeePercentage;
     private Map<String, RentalAgreement> rentalAgreements;
 
-    public PropertyRental(Map<String, House> houses, Map<String, Building> buildings, Map<String, Tenant> tenants, String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
+    public PropertyRental(Map<String, House> houses, Map<String, Building> buildings, Map<String, Tenant> tenants, String propertyID, String tenantID, String ownerID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
         this.houses = houses;
         this.buildings = buildings;
         this.tenants = tenants;
+        this.propertyID = propertyID;
         this.tenantID = tenantID;
+        this.ownerID = ownerID;
         this.initialDate = initialDate;
         this.propertyType = propertyType;
         this.contractStartDate = contractStartDate;
@@ -65,8 +69,8 @@ public class PropertyRental{
         }
     }
 
-    public void verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
-        RentalAgreement tempAgreement = new RentalAgreement(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
+    public void verifyInputFields(String ownerID, String tenantID, String propertyID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
+        RentalAgreement tempAgreement = new RentalAgreement(ownerID, tenantID, propertyID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
     }
 
     public double calculateCompanyFee(){
@@ -87,7 +91,7 @@ public class PropertyRental{
     }
 
     public void createRentalAgreement(Map<String, RentalAgreement> rentalAgreements){
-        rentalAgreements.put(tenantID, new RentalAgreement(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency));
+        rentalAgreements.put(tenantID, new RentalAgreement(propertyID, tenantID, ownerID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency));
     }
 
 

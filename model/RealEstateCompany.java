@@ -149,9 +149,9 @@ public class RealEstateCompany{
     }
 
     //register property for house - 1st part before ownerID entered/verified
-    public registerProperty registerProperty(String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
+    public registerProperty registerProperty(String streetAddress, String zoneID, String houseID, String ownerID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
         registerProperty curRegisterProperty = new registerProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
-        curRegisterProperty.verifyFields(streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+        curRegisterProperty.verifyFields(streetAddress, zoneID, houseID, ownerID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
         return curRegisterProperty;
     }
     //register property for house and apartment - 2nd part before confirm registration
@@ -160,8 +160,8 @@ public class RealEstateCompany{
     }
     //register property for house - 3rd part that actually registers house
     public void registerProperty(registerProperty curRegisterProperty, String personID, String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer basePrice){
-        this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
-        this.owners.get(personID).setHouses(curRegisterProperty.registerTheProperty(this.owners.get(personID).getHouses(), streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice));
+        this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, personID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+        this.owners.get(personID).setHouses(curRegisterProperty.registerTheProperty(this.owners.get(personID).getHouses(), streetAddress, zoneID, houseID, personID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice));
 
 
     }
@@ -189,8 +189,8 @@ public class RealEstateCompany{
     public void verifyApartmentID(String unitNo, String buildingName, Map<String, Building> buildings){
         PropertyRental.verifyApartmentID(unitNo, buildingName, buildings);
     }
-    public PropertyRental verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
-        PropertyRental curPropertyRental = new PropertyRental(this.houses, this.buildings, this.tenants, tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, companyFeePercentage);
+    public PropertyRental verifyInputFields(String propertyID, String tenantID, String ownerID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
+        PropertyRental curPropertyRental = new PropertyRental(this.houses, this.buildings, this.tenants, propertyID, tenantID, ownerID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, companyFeePercentage);
         curPropertyRental.verifyInputFields(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
         return curPropertyRental;
     }
