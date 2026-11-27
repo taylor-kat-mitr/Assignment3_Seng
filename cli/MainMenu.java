@@ -365,7 +365,7 @@ public class MainMenu {
                 return;
         }
 
-        company.registerProperty(currentRegisterProperty, company.buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+        company.registerProperty(currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
         System.out.println(company.getBuildings());
         System.out.println("=====> Apartment registered successfully");
     }
