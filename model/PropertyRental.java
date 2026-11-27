@@ -91,9 +91,20 @@ public class PropertyRental{
     }
 
     public void createRentalAgreement(Map<String, RentalAgreement> rentalAgreements){
+        
         rentalAgreements.put(tenantID, new RentalAgreement(propertyID, tenantID, ownerID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency));
     }
 
+    public void setRentalProperty(String propertyID, String ownerID){
+        if(propertyID == null || propertyID.isBlank()){
+            throw new IllegalArgumentException("Property ID can not be empty");
+        }
+        if(ownerID == null || ownerID.isBlank()){
+            throw new IllegalArgumentException("Owner ID can not be empty");
+        }
 
+        this.propertyID = propertyID;
+        this.ownerID = ownerID;
+    }
 
 }
