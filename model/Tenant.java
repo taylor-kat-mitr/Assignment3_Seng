@@ -1,11 +1,13 @@
 package model;
 
-
+import java.util.Map;
+import java.util.HashMap;
 
 public class Tenant extends Client{
     private EmploymentStatus employmentStatus;
     private int creditRatingScore;
     private String emergencyContact;
+    private Map<String, Property> properties = new HashMap<>();
 
     //constructor
     public Tenant(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, EmploymentStatus employment, Integer creditRatingScore, String emergencyContact){
@@ -34,6 +36,9 @@ public class Tenant extends Client{
     public String getEmergencyContact(){
         return this.emergencyContact;
     }
+    public Map<String, Property> getProperties(){
+        return properties;
+    }
 
     //setters
     public void setEmploymentStatus(EmploymentStatus status){
@@ -44,6 +49,9 @@ public class Tenant extends Client{
     }
     public void setEmergencyContact(String emergencyContact){
         this.emergencyContact = emergencyContact;
+    }
+    public void setProperties(Map<String, Property> properties){
+        this.properties = properties;
     }
     //public List<Tenancy> getTenancies(){
         //return new ArrayList<>();

@@ -1,10 +1,12 @@
 package model;
+import java.util.Map;
 
 public class PropertyOwner extends Client{
     private String bankAccountNo;
     private String taxID;
     private String preferredPayoutMethod;
     private String commissionAgreementRate;
+    private Map<String, Property> properties;
 
     public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
         super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress);
@@ -39,6 +41,9 @@ public class PropertyOwner extends Client{
     public String getCommissionAgreementRate(){
         return this.commissionAgreementRate;
     }
+    public Map<String, Property> getProperties(){
+        return this.properties;
+    }
 
     //setters
     public void setBankAccountNo(String bankAccountNo){
@@ -52,5 +57,8 @@ public class PropertyOwner extends Client{
     }
     public void setCommissionAgreementRate(String commissionAgreementRate){
         this.commissionAgreementRate = commissionAgreementRate;
+    }
+    public void setProperties(Map<String, Property> properties){
+        this.properties = properties;
     }
 }

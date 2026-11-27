@@ -86,4 +86,7 @@ public class Property{
     public void setPropertyType(String propertyType){
         this.propertyType = propertyType;
     }
+    public void setPropertyStatus(PropertyStatus propertyStatus){
+        this.propertyStatus = propertyStatus;
+    }
 }

@@ -11,6 +11,14 @@ import model.EmploymentStatus;
 import model.registerClient;
 import model.registerProperty;
 import model.CityZone;
+import model.PropertyRental;
+import model.RentalAgreement;
+import model.Date;
+import model.PaymentFrequency;
+import model.PropertyType;
+import model.House;
+import model.Apartment;
+
 
 public class MainMenu {
 
@@ -24,6 +32,9 @@ public class MainMenu {
         System.out.println("initialized");
         initializeZoneIDs(company);
         initializeOwners(company);
+        initializeTenants(company);
+        initializeProperties(company);
+        initializeRentalAgreements(company);
         //initializeOwners(company);
 
         int option;
@@ -43,7 +54,7 @@ public class MainMenu {
                     break;
 
                 case 3:
-                    System.out.println("call method here");
+                    propertyRentalInputForm(inputHelper, company);
                     break;
 
                 case 4:
@@ -357,6 +368,109 @@ public class MainMenu {
         company.registerProperty(buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
         System.out.println("=====> Apartment registered successfully");
     }
+    public static void propertyRentalInputForm(InputHelper input, RealEstateCompany company){
+        System.out.println("\n--- Select Property Type to Rent ---");
+        System.out.println("1. Rent House");
+        System.out.println("2. Rent Apartment");
+        System.out.println("0. Exit");
+
+        InputHelper inputHelper = new InputHelper();
+        int option = -1;
+        do{
+            option = readInteger("select an option: ");
+            
+            switch (option){
+                case 1: 
+                    houseRentalInputForm(inputHelper, company);
+                    break;
+                case 2:
+                    //apartmentRentalInputForm(inputHelper, company);
+                    break;
+                case 0:
+                    System.out.println("Goodbye!");
+                    break;
+            }
+        }while (option <=0 );
+    }
+    public static void houseRentalInputForm(InputHelper input, RealEstateCompany company){
+        //Scanner scanner = new Scanner(System.in);
+        String curHouseID = null;
+        PropertyRental curPropertyRental = null;
+        PaymentFrequency paymentFrequency = null;
+        int option;
+        
+        System.out.println("\n--- House Rental ---");
+        System.out.println(company.getTenantIDs());
+        String tenantID = input.readNonBlank("Select a Tenant ID: ");
+        try{
+            company.verifyTenantID(tenantID, company.tenants);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not rent property" + e.getMessage());
+            return;
+        }
+        System.out.print("=====> Tenant ID entered successfully\n");
+        System.out.println(company.getAvailableHousesAsString());
+        curHouseID = input.readNonBlank("Select a house: ");
+         try{
+            company.verifyHouseID(curHouseID, company.houses);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not rent property" + e.getMessage());
+            return;
+        }
+        System.out.print("=====> House ID entered successfully\n");
+        
+        Integer initialMonth = input.readInt("Month for today's date: ", 1, 12);
+        Integer initialDay = input.readInt("Day for today's date", 1, 31);
+        Integer initialYear = input.readInt("Year for today's date", 2026, 2026);
+        Date initialDate = new Date(initialMonth, initialDay, initialYear);
+        Integer startMonth = input.readInt("Month for start date: ", 1, 12);
+        Integer startDay = input.readInt("Day for start date", 1, 31);
+        Integer startYear = input.readInt("Year for start date", 2026, 3000);
+        Date startDate = new Date(startMonth, startDay, startYear);
+        Integer endMonth = input.readInt("Month for end date: ", 1, 12);
+        Integer endDay = input.readInt("Day for end date", 1, 31);
+        Integer endYear = input.readInt("Year for end date", 2026, 3000);
+        Date endDate = new Date(endMonth, endDay, endYear);
+        Integer agreedMonthlyRent = input.readInt("Agreed monthly rent: ", 1, 100000);
+        Integer securityDepositAmount = input.readInt("Security deposit amount: ", 1, 100000);
+        String tempPaymentFrequency = input.readNonBlank("Payment Frequency:");
+        try {
+            paymentFrequency = PaymentFrequency.valueOf(tempPaymentFrequency);
+        }catch (IllegalArgumentException e){
+            System.out.println("Invalid entry for payment frequency - Could not rent successfully");
+            return;
+        }
+        
+        
+       
+        try {
+            //calls verifyFields within the EstateCompanyClass
+            curPropertyRental = company.verifyInputFields(tenantID, initialDate, PropertyType.HOUSE, startDate, endDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, 0.10);
+            System.out.println("=====> Fields entered successfully"); 
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Could not rent house: " + ex.getMessage());
+            return;
+        }
+        System.out.println("\n ---House finances---");
+        System.out.println("Company fees: " + company.calculateCompanyFee(curPropertyRental));
+        System.out.println("Net Payout: " + company.calculateNetPayout(curPropertyRental));
+
+        System.out.println("\n--- Confirm House Rental? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+        company.updatePropertyStatus(curPropertyRental, company.houses.get(curHouseID));
+        company.updateTenantOwnership(curPropertyRental, tenantID, company.houses.get(curHouseID), curHouseID);
+        company.createRentalAgreement(curPropertyRental);
+        System.out.println("=====> House rented successfully");
+    }
 
     public static void initializeZoneIDs(RealEstateCompany company){
         System.out.println("got to initialize");
@@ -373,6 +487,21 @@ public class MainMenu {
         owners.put("456", new PropertyOwner("456", "Evie", "Grimm", "Address2", "1230912821", "eclairgrimm@gmail.com","222", "333", "bank", "100"));
 
         company.setOwners(owners);
+    }
+    public static void initializeTenants(RealEstateCompany company){
+        Map<String, Tenant> tenants = new HashMap<>();
+        tenants.put("123", new Tenant("123", "Diego", "Pozos", "Address", "9719901528", "diegorpozos@gmail.com", EmploymentStatus.EMPLOYED, 800, "Person"));
+        tenants.put("456", new Tenant("456", "Di", "P", "Aess", "97199", "diegorpoz", EmploymentStatus.EMPLOYED, 50, "Person2"));
+        
+        company.setTenants(tenants);
+    }
+    public static void initializeProperties(RealEstateCompany company){
+        company.setProperties(null);
+    }
+    public static void initializeRentalAgreements(RealEstateCompany company){
+        Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
+        rentalAgreements.put("000", new RentalAgreement("000", new Date(1, 1, 2026), PropertyType.HOUSE, new Date(2,2,2027), new Date(3,3,2028), 1000, 250, PaymentFrequency.MONTHLY));
+        company.setRentalAgreements(rentalAgreements);
     }
 
     private static int readInteger(String message) {

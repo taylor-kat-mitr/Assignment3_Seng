@@ -17,6 +17,7 @@ public class RealEstateCompany{
     public Map<String, House> houses = new HashMap<>();
     public Map<String, Property> properties = new HashMap<>();
     public Map<String, CityZone> zoneIDs = new HashMap<>();
+    public Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
     //public List<SaleTransaction> sales = new ArrayList<>();
 
     //Constructor
@@ -46,12 +47,43 @@ public class RealEstateCompany{
     public Map<String, CityZone> getZoneIDs(){
         return this.zoneIDs;
     }
+    public Map<String, RentalAgreement> getRentalAgreement(){
+        return this.rentalAgreements;
+    }
     public String getOwnerIDs(){
         StringBuilder ownerList = new StringBuilder();
         this.owners.forEach((ownerID, owner) ->{
             ownerList.append(ownerID).append("\n");
         });
         return ownerList.toString();
+    }
+    public String getTenantIDs(){
+        StringBuilder tenantList = new StringBuilder();
+        this.tenants.forEach((tenantID, tenant) ->{
+            tenantList.append(tenantID).append("\n");
+        });
+        return tenantList.toString();
+    }
+    public String getAvailableHousesAsString(){
+        StringBuilder houseList = new StringBuilder();
+        this.houses.forEach((HouseID, House) ->{
+            if(House.getPropertyStatus() == PropertyStatus.AVAILABLE){
+                houseList.append(HouseID).append("\n");
+            }
+            
+        });    
+
+        return houseList.toString();
+    }
+    public String getApartmentsAsString(){
+        StringBuilder apartmentList = new StringBuilder();
+        this.buildings.forEach((buildingName, building) ->{
+            building.getApartments().forEach((unitNo, apartment) ->{
+                apartmentList.append(buildingName + unitNo);
+            });
+        });    
+
+        return apartmentList.toString();
     }
     //Setters
     public void setCompanyName(String companyName){
@@ -74,7 +106,10 @@ public class RealEstateCompany{
     }
     public void setZoneIDs(Map<String, CityZone> zoneIDs){
         this.zoneIDs = zoneIDs;
-        System.out.println("set zoneIDS in company");
+        
+    }
+    public void setRentalAgreements(Map<String, RentalAgreement> rentalAgreements){
+        this.rentalAgreements = rentalAgreements;
     }
 
     //registerClient for tenant -first part before confirmation from user
@@ -137,7 +172,34 @@ public class RealEstateCompany{
     public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String buildingAddress, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         this.buildings = curRegisterProperty.registerTheProperty(buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
     }
-
+//-------calls for Property Rental begin here------
+    public void verifyTenantID(String tenantID, Map<String, Tenant> tenants){
+        PropertyRental curPropertyRental = new PropertyRental(tenantID, tenants);
+        curPropertyRental.verifyTenantID(tenantID, tenants);
+    }
+    public void verifyHouseID(String houseID, Map<String, House> houses){
+        PropertyRental.verifyHouseID(houseID, houses);
+    }
+    public PropertyRental verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
+        PropertyRental curPropertyRental = new PropertyRental(this.houses, this.buildings, this.tenants, tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, companyFeePercentage);
+        curPropertyRental.verifyInputFields(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
+        return curPropertyRental;
+    }
+    public double calculateCompanyFee(PropertyRental curPropertyRental){
+        return curPropertyRental.calculateCompanyFee();
+    }
+    public double calculateNetPayout(PropertyRental curPropertyRental){
+        return curPropertyRental.calculateNetPayout();
+    }
+    public void updatePropertyStatus(PropertyRental curPropertyRental, Property property){
+        curPropertyRental.updatePropertyStatus(property);
+    }
+    public void updateTenantOwnership(PropertyRental curPropertyRental, String tenantID, Property property, String propertyID){
+        curPropertyRental.updateTenantOwnership(tenantID, property, propertyID);
+    }
+    public void createRentalAgreement(PropertyRental curPropertyRental){
+        curPropertyRental.createRentalAgreement(this.rentalAgreements);
+    }
 
 
 

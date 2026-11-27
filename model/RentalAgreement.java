@@ -11,12 +11,9 @@ public class RentalAgreement{
     private Integer securityDepositAmount;
     private PaymentFrequency paymentFrequency;
     
-    public RentalAgreement(){
+    public RentalAgreement(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
         if(tenantID == null || tenantID.isBlank()){
             throw new IllegalArgumentException("Tenant ID cannot be blank");
-        }
-        if(ownerID == null || ownerID.isBlank()){
-            throw new IllegalArgumentException("Owner ID cannot be blank");
         }
         if(initialDate == null){
             throw new IllegalArgumentException("Initial date cannot be empty");
@@ -40,7 +37,6 @@ public class RentalAgreement{
             throw new IllegalArgumentException("Payment frequency cannot be empty");
         }
         this.tenantID = tenantID;
-        this.ownerID = ownerID;
         this.initialDate = initialDate;
         this.propertyType = propertyType;
         this.contractStartDate = contractStartDate;

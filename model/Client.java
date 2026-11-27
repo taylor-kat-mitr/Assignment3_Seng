@@ -1,4 +1,6 @@
 package model;
+import java.util.Map;
+import java.util.HashMap;
 // CONSIDER 'name'
 public class Client{
     protected String personId;
@@ -7,6 +9,7 @@ public class Client{
     protected String primaryAddress;
     protected String phoneNumber;
     protected String emailAddress;
+    protected Map<String, Property> properties = new HashMap<>();
 
     public Client(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress){
         if(personID == null || personID.isEmpty()){
@@ -53,8 +56,11 @@ public class Client{
     public String getEmailAddress(){
         return emailAddress;
     }
-    
+    public Map<String, Property> getProperties(){
+        return properties;
+    }
 
+    //setters
     public void setPersonId(String personId){
         this.personId = personId;
     }
@@ -72,5 +78,8 @@ public class Client{
     }
     public void setEmailAddress(String emailAddress){
         this.emailAddress = emailAddress;
+    }
+    public void setProperties(Map<String, Property> properties){
+        this.properties = properties;
     }
 }
