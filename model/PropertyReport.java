@@ -51,9 +51,9 @@ public class PropertyReport{
         System.out.println("Selected Filters: " + appliedFilters);
         System.out.println("Confirm Search? (Y/N)");
         String search = scanner.nextLine();
-        search.toUpperCase()
+        search.toUpperCase();
         //maybe change to .equalsIgnoreCase("N")
-        if(!scearch.equals("Y")){
+        if(!search.equalsIgnoreCase("Y")){
             System.out.println("Search cancelled");
             return;
         }
@@ -70,7 +70,7 @@ public class PropertyReport{
                 House h = (House)p;
                 pType = "House";
                 id = h.getHouseID();
-                pZone = h.getZoneID();
+                pZone = h.getZoneID().getZoneID();
                 pRooms = h.getTotalRooms();
                 pBathrooms = h.getTotalBathrooms();
                 pArea = h.getSquareMetersArea();
@@ -79,7 +79,7 @@ public class PropertyReport{
                 Apartment a = (Apartment) p;
                 pType = "Apartment";
                 id = a.getBuildingName() + " #" + a.getUnitNumber();
-                pZone = a.getZoneID();
+                pZone = a.getZoneID().getZoneID();
                 pRooms = a.getTotalRooms();
                 pBathrooms = a.getTotalBathrooms();
                 pArea = a.getSquareMetersArea();
@@ -94,8 +94,11 @@ public class PropertyReport{
             if(pBathrooms < bathrooms) continue;
             if(pArea < area) continue;
 
-            foundAny = true;
-            System.out.println(pType, id, p.getPropertyStatus(), pZone, pRooms, pBathrooms, pArea, pPrice);
+            foundAny = false;
+            System.out.println(pType + " | " + id + " | " 
+            + p.getPropertyStatus() + " | " 
+            + pZone + " | " + pRooms + " | " 
+            + pBathrooms + " | " + pArea + " | " pPrice);
         }
         if(!foundAny){
             System.out.println("No properties match your selected filters");

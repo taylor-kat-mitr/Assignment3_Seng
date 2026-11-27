@@ -1,6 +1,7 @@
 package model;
 
 public class RentalAgreement{
+    private String propertyID;
     private String tenantID;
     private String ownerID;
     private Date initialDate;
@@ -11,7 +12,13 @@ public class RentalAgreement{
     private Integer securityDepositAmount;
     private PaymentFrequency paymentFrequency;
     
-    public RentalAgreement(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
+    public RentalAgreement(String propertyID, String ownerID, String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
+        if(propertyID == null || propertyID.isBlacnk()){
+            throw new IllegalArgumentException("Property ID can not be blank");
+        }
+        if(ownerID == null || ownerID.isBlacnk()){
+            throw new IllegalArgumentException("Owner ID can not be blank");
+        }
         if(tenantID == null || tenantID.isBlank()){
             throw new IllegalArgumentException("Tenant ID cannot be blank");
         }
@@ -36,6 +43,8 @@ public class RentalAgreement{
         if(paymentFrequency == null){
             throw new IllegalArgumentException("Payment frequency cannot be empty");
         }
+        this.propertyID = propertyID;
+        this.ownerID = ownerID;
         this.tenantID = tenantID;
         this.initialDate = initialDate;
         this.propertyType = propertyType;
@@ -74,8 +83,16 @@ public class RentalAgreement{
     public PaymentFrequency getPaymentFrequency(){
         return this.paymentFrequency;
     }
+
+    public String getPropertyID(){
+        return propertyID;
+    }
     
     //setters
+    public void setPropertyID(String propertyID){
+        this.propertyID = propertyID;
+    }
+
     public void setTenantID(String tenantID){
         this.tenantID = tenantID;
     }

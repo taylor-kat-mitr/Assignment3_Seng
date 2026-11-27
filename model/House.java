@@ -79,31 +79,61 @@ public class House extends Property{
 
     //setters
      public void setZoneID(CityZone zoneID){
+        if(zoneID == null){
+            throw new IllegalArgumentException("Zone ID cannot be empty");
+        }
         this.zoneID = zoneID;
     }
     public void setHouseID(String houseID){
+        if(houseID == null || houseID.isEmpty()){
+            throw new IllegalArgumentException("House ID cannot be empty");
+        }
         this.houseID = houseID;
     }
     public void setStreetAddress(String streetAddress){
+        if(streetAddress == null || streetAddress.isEmpty()){
+            throw new IllegalArgumentException("Street Adrress can not be empty");
+        }
+        
         this.streetAddress = streetAddress;
     }
     public void setConstructionYear(Integer constructionYear){
+        if(constructionYear == null){
+            throw new IllegalArgumentException("Construction year cannot be empty");
+        }
         this.constructionYear = constructionYear;
     }
     public void setSquareMetersArea(Integer squareMetersArea){
+        if(squareMetersArea == null){
+            throw new IllegalArgumentException("Square meters area cannot be empty");
+        }
         this.squareMetersArea = squareMetersArea;
     }
     public void setTotalFloors(Integer totalFloors){
+        if(totalFloors == null){
+            throw new IllegalArgumentException("Total floors cannot be empty");
+        }
         this.totalFloors = totalFloors;
     }
     public void setTotalRooms(Integer totalRooms){
+        if(totalRooms == null){
+            throw new IllegalArgumentException("Total rooms cannot be empty");
+        }
         this.totalRooms = totalRooms;
     }
     public void setTotalBathrooms(Integer totalBathrooms){
+        if(totalBathrooms == null){
+            throw new IllegalArgumentException("Total bathrooms cannot be empty");
+        }
         this.totalBathrooms = totalBathrooms;
     } 
     public void setBaseRentPrice(Integer baseRentPrice){
+        if(baseRentPrice == null){
+            throw new IllegalArgumentException("Base rent price cannot be empty");
+        }
         this.baseRentPrice = baseRentPrice;
     }
+
+
     
 }
