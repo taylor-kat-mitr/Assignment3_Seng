@@ -75,11 +75,13 @@ public class RealEstateCompany{
 
         return houseList.toString();
     }
-    public String getApartmentsAsString(){
+    public String getAvailableApartmentsAsString(){
         StringBuilder apartmentList = new StringBuilder();
         this.buildings.forEach((buildingName, building) ->{
             building.getApartments().forEach((unitNo, apartment) ->{
-                apartmentList.append(buildingName + unitNo);
+                if(apartment.getPropertyStatus() == PropertyStatus.AVAILABLE){
+                    apartmentList.append("Building name: "+ buildingName + " unit number: " +  unitNo + "\n");
+                }
             });
         });    
 
@@ -169,7 +171,7 @@ public class RealEstateCompany{
         return curRegisterProperty;
     }
     //register property for apartment - 3rd part that actually registers apartment
-    public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String buildingAddress, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+    public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         this.buildings = curRegisterProperty.registerTheProperty(buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
     }
 //-------calls for Property Rental begin here------
@@ -179,6 +181,9 @@ public class RealEstateCompany{
     }
     public void verifyHouseID(String houseID, Map<String, House> houses){
         PropertyRental.verifyHouseID(houseID, houses);
+    }
+    public void verifyApartmentID(String unitNo, String buildingName, Map<String, Building> buildings){
+        PropertyRental.verifyApartmentID(unitNo, buildingName, buildings);
     }
     public PropertyRental verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency, double companyFeePercentage){
         PropertyRental curPropertyRental = new PropertyRental(this.houses, this.buildings, this.tenants, tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, companyFeePercentage);

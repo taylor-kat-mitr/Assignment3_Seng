@@ -53,6 +53,18 @@ public class PropertyRental{
         }
     }
 
+    public static void verifyApartmentID(String unitNo, String buildingName, Map<String, Building> buildings){
+        if(buildings.containsKey(buildingName)){
+            if(buildings.get(buildingName).getApartments().containsKey(unitNo)){
+                return;
+            }else{
+                throw new IllegalArgumentException("There is no apartment with this unit no");
+            }
+        }else{
+            throw new IllegalArgumentException("There is no building with this building ID");
+        }
+    }
+
     public void verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
         RentalAgreement tempAgreement = new RentalAgreement(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
     }
