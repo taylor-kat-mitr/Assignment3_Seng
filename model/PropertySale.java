@@ -1,0 +1,123 @@
+package model;
+import java.util.Map;
+import java.util.HashMap;
+
+public class PropertySale{
+    private Map<String, PropertyOwner> owners;
+    private Map<String, Building> buildings;
+    private String buildingName;
+    private String unitNo;
+    private Map<String, House> houses;
+    private String houseID;
+    private String ownerID;
+    private String buyerPersonID;
+    private Date saleDate;
+    private Integer agreedSalePrice;
+    private double companyCommissionPercentage;
+    private Integer deedTransferNumber;
+    private Integer calculatedSalesCommission;
+
+    //constructor for apartment ID verification
+    public PropertySale(Map<String, Building> buildings, String buildingName, String unitNo, String ownerID, String buyerPersonID){
+        this.buildingName = buildingName;
+        this.unitNo = unitNo;
+        this.ownerID = ownerID;
+        this.buyerPersonID = buyerPersonID;
+    }
+    //constructor for house ID verification
+    public PropertySale(Map<String, House> houses, String houseID, String ownerID, String buyerPersonID){
+        this.houseID = houseID;
+        this.ownerID = ownerID;
+        this.buyerPersonID = buyerPersonID;
+    }
+    //full constructor for house
+    public PropertySale(Map<String, PropertyOwner> owners, Map<String, House> houses, String houseID, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
+        if(houseID == null || houseID.isEmpty()){
+            throw new IllegalArgumentException("House ID cannot be null");
+        }
+        if(ownerID == null || ownerID.isEmpty()){
+            throw new IllegalArgumentException("Owner ID cannot be null");
+        }
+        if(buyerPersonID == null || buyerPersonID.isEmpty()){
+            throw new IllegalArgumentException("Buyer person ID cannot be null");
+        }
+        if(saleDate == null){
+            throw new IllegalArgumentException("Sale date cannot be null");
+        }
+        if(agreedSalePrice == null){
+            throw new IllegalArgumentException("Agreed sale price cannot be null");
+        }
+        if(deedTransferNumber == null){
+            throw new IllegalArgumentException("Deed transfer number cannot be empty");
+        }
+        this.houses = houses;
+        this.houseID = houseID;
+        this.ownerID = ownerID;
+        this.buyerPersonID = buyerPersonID;
+        this.saleDate = saleDate;
+        this.agreedSalePrice = agreedSalePrice;
+        this.companyCommissionPercentage = companyCommissionPercentage;
+        this.deedTransferNumber = deedTransferNumber; 
+    }
+    //constructor for apartment
+    public PropertySale(Map<String, PropertyOwner> owners, Map<String, Building> buildings, String buildingName, String unitNo, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
+        if(buildingName == null || buildingName.isEmpty()){
+            throw new IllegalArgumentException("Building name cannot be null");
+        }
+        if(unitNo == null || unitNo.isEmpty()){
+            throw new IllegalArgumentException("Unit number cannot be null");
+        }
+        if(ownerID == null || ownerID.isEmpty()){
+            throw new IllegalArgumentException("Owner ID cannot be null");
+        }
+        if(buyerPersonID == null || buyerPersonID.isEmpty()){
+            throw new IllegalArgumentException("Buyer person ID cannot be null");
+        }
+        if(saleDate == null){
+            throw new IllegalArgumentException("Sale date cannot be null");
+        }
+        if(agreedSalePrice == null){
+            throw new IllegalArgumentException("Agreed sale price cannot be null");
+        }
+        if(deedTransferNumber == null){
+            throw new IllegalArgumentException("Deed transfer number cannot be empty");
+        }
+        this.buildings = buildings;
+        this.buildingName = buildingName;
+        this.unitNo = unitNo;
+        this.ownerID = ownerID;
+        this.buyerPersonID = buyerPersonID;
+        this.saleDate = saleDate;
+        this.agreedSalePrice = agreedSalePrice;
+        this.companyCommissionPercentage = companyCommissionPercentage;
+        this.deedTransferNumber = deedTransferNumber; 
+    }
+
+    //verify apartment or house is for sale
+    public void verifyPropertyForSale(boolean isApartment){
+        if(isApartment){
+            if(this.buildings.get(this.buildingName).getApartments().get(this.unitNo).getPropertyStatus() == PropertyStatus.AVAILABLE){
+                return;
+            }else{
+                throw new IllegalArgumentException("The current apartment is not available");
+            }
+        }else{
+             if(this.houses.get(this.houseID).getPropertyStatus() == PropertyStatus.AVAILABLE){
+                return;
+            }else{
+                throw new IllegalArgumentException("The current house is not for sale");
+            }
+        }
+    }
+
+    public double calculateCommissionTotal(){
+        return (this.agreedSalePrice) * companyCommissionPercentage;
+    }
+
+    public void reassignPropertyOwnership(){
+        this.owners.get(ownerID);
+    }
+
+
+
+}
