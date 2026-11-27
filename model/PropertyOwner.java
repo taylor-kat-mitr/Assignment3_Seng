@@ -6,7 +6,8 @@ public class PropertyOwner extends Client{
     private String taxID;
     private String preferredPayoutMethod;
     private String commissionAgreementRate;
-    private Map<String, Property> properties;
+    private Map<String, House> houses;
+    private Map<String, Building> buildings;
 
     public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
         super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress);
@@ -41,8 +42,11 @@ public class PropertyOwner extends Client{
     public String getCommissionAgreementRate(){
         return this.commissionAgreementRate;
     }
-    public Map<String, Property> getProperties(){
-        return this.properties;
+    public Map<String, House> getHouses(){
+        return this.houses;
+    }
+    public Map<String, Building> getBuildings(){
+        return this.buildings;
     }
 
     //setters
@@ -58,7 +62,10 @@ public class PropertyOwner extends Client{
     public void setCommissionAgreementRate(String commissionAgreementRate){
         this.commissionAgreementRate = commissionAgreementRate;
     }
-    public void setProperties(Map<String, Property> properties){
-        this.properties = properties;
+    public void setHouses(Map<String, House> houses){
+        this.houses = houses;
+    }
+    public void setBuildings(Map<String, Building> buildings){
+        this.buildings = buildings;
     }
 }

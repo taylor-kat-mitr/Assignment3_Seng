@@ -161,6 +161,9 @@ public class RealEstateCompany{
     //register property for house - 3rd part that actually registers house
     public void registerProperty(registerProperty curRegisterProperty, String personID, String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms,Integer totalBathrooms, Integer basePrice){
         this.houses = curRegisterProperty.registerTheProperty(houses, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+        this.owners.get(personID).setHouses(curRegisterProperty.registerTheProperty(this.owners.get(personID).getHouses(), streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice));
+
+
     }
 
     //register property for apartment - 1st part before ownerID entered/verified
@@ -171,8 +174,9 @@ public class RealEstateCompany{
         return curRegisterProperty;
     }
     //register property for apartment - 3rd part that actually registers apartment
-    public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+    public void registerProperty(registerProperty curRegisterProperty, Map<String, Building> buildings, String personID, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         this.buildings = curRegisterProperty.registerTheProperty(buildings, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+        this.owners.get(personID).setBuildings(curRegisterProperty.registerTheProperty(this.owners.get(personID).getBuildings(), buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice));
     }
 //-------calls for Property Rental begin here------
     public void verifyTenantID(String tenantID, Map<String, Tenant> tenants){
