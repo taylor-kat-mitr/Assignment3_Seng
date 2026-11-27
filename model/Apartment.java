@@ -1,16 +1,21 @@
 package model;
 
 public class Apartment extends Building{
-    String unitNumber;
-    Integer floorNumber;
-    Integer squareMetersArea;
-    Integer totalRooms;
-    Integer totalBathrooms;
-    Integer baseRentPrice;
+    private PropertyOwner owner;
+    private String unitNumber;
+    private Integer floorNumber;
+    private Integer squareMetersArea;
+    private Integer totalRooms;
+    private Integer totalBathrooms;
+    private Integer baseRentPrice;
+    
 
-    public Apartment(String buildingName, String streetAddress, PropertyStatus propertyStatus, CityZone cityZone, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+    public Apartment(PropertyOwner owner, String buildingName, String streetAddress, PropertyStatus propertyStatus, CityZone cityZone, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         super(buildingName, streetAddress, propertyStatus);
         
+        if(owner == null){
+            throw new IllegalArgumentException("Owner cannot be empty");
+        }
         if(cityZone == null){
             throw new IllegalArgumentException("City zone cannot be empty");
         }
@@ -32,6 +37,7 @@ public class Apartment extends Building{
         if (baseRentPrice == null){
             throw new IllegalArgumentException("Base rent price cannot be empty");
         }
+        this.owner = owner;
         this.unitNumber = unitNumber;
         this.floorNumber = floorNumber;
         this.squareMetersArea = squareMetersArea;
@@ -41,6 +47,9 @@ public class Apartment extends Building{
     }
 
     //getters
+    public PropertyOwner getOwner(){
+        return this.owner;
+    }
     public String getBuildingName(){
         return this.buildingName;
     }
@@ -67,6 +76,9 @@ public class Apartment extends Building{
     }
 
     //setters
+    public void setPropertyOwner(PropertyOwner owner){
+        this.owner = owner;
+    }
     public void setBuildingName(String buildingName){
         this.buildingName = buildingName;
     }

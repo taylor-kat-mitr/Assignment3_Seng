@@ -304,7 +304,7 @@ public class MainMenu {
                 return;
         }
 
-        company.registerProperty(currentRegisterProperty, ownerID, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
+        company.registerProperty(currentRegisterProperty, ownerID, company.getOwners().get(ownerID), streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
         System.out.println("=====> House registered successfully");
     }
 
@@ -446,7 +446,7 @@ public class MainMenu {
        
         try {
             //calls verifyFields within the EstateCompanyClass
-            curPropertyRental = company.verifyInputFields(tenantID, initialDate, PropertyType.HOUSE, startDate, endDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, 0.10);
+            curPropertyRental = company.verifyInputFields(curHouseID, tenantID, "Placeholder", initialDate, PropertyType.HOUSE, startDate, endDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, 0.10);
             System.out.println("=====> Fields entered successfully"); 
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not rent house: " + ex.getMessage());
@@ -529,7 +529,7 @@ public class MainMenu {
        
         try {
             //calls verifyFields within the EstateCompanyClass
-            curPropertyRental = company.verifyInputFields(tenantID, initialDate, PropertyType.APARTMENT, startDate, endDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, 0.10);
+            curPropertyRental = company.verifyInputFields(curApartmentUnitNo, tenantID, "placeholder for verification", initialDate, PropertyType.APARTMENT, startDate, endDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency, 0.10);
             System.out.println("=====> Fields entered successfully"); 
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not rent apartment: " + ex.getMessage());

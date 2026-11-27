@@ -69,8 +69,8 @@ public class PropertyRental{
         }
     }
 
-    public void verifyInputFields(String ownerID, String tenantID, String propertyID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
-        RentalAgreement tempAgreement = new RentalAgreement(ownerID, tenantID, propertyID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
+    public void verifyInputFields(String tenantID, Date initialDate, PropertyType propertyType, Date contractStartDate, Date contractEndDate, Integer agreedMonthlyRent, Integer securityDepositAmount, PaymentFrequency paymentFrequency){
+        RentalAgreement tempAgreement = new RentalAgreement(tenantID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
     }
 
     public double calculateCompanyFee(){

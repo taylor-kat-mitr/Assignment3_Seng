@@ -62,24 +62,24 @@ public class registerProperty{
         }
     }
     //this is the register property for houses
-    public Map<String, House> registerTheProperty(Map<String, House> houses, String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
-        House curProperty = new House(streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+    public Map<String, House> registerTheProperty(Map<String, House> houses, String streetAddress, String zoneID, String houseID, PropertyOwner owner, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
+        House curProperty = new House(streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), houseID, owner, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
         this.houses.put(houseID, curProperty);
         return this.houses;
     }
     //this is the register property for apartments
-    public Map<String, Building> registerTheProperty(Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+    public Map<String, Building> registerTheProperty(PropertyOwner owner, Map<String, Building> buildings, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
         Building curBuilding;
         Map<String, Apartment> curApartments = new HashMap<>();
         if(this.buildings.containsKey(buildingName)){
             curBuilding = this.buildings.get(buildingName);
             curApartments = curBuilding.getApartments();
-            curApartments.put(unitNumber, new Apartment(buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice));
+            curApartments.put(unitNumber, new Apartment(owner, buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice));
             curBuilding.setApartments(curApartments);
             buildings.put(buildingName, curBuilding);
             return buildings;
         }else{
-            curApartments.put(unitNumber, new Apartment(buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice));
+            curApartments.put(unitNumber, new Apartment(owner, buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice));
             curBuilding = new Building(curApartments, streetAddress, PropertyStatus.AVAILABLE, buildingName, new CityZone(zoneID), buildingName);
             buildings.put(buildingName, curBuilding);
             return buildings;
@@ -87,13 +87,13 @@ public class registerProperty{
     }
     
     //verify fields for house
-    public void verifyFields(String streetAddress, String zoneID, String houseID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
-        House curProperty = new House(streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), houseID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
+    public void verifyFields(String streetAddress, String zoneID, String houseID, PropertyOwner owner, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer basePrice){
+        House curProperty = new House(streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), houseID, owner, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, basePrice);
     }
 
     //verify fields for apartment
-    public void verifyFields(String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
-        Apartment curProperty = new Apartment(buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+    public void verifyFields(PropertyOwner owner, String buildingName, String streetAddress, String zoneID, String unitNumber, Integer floorNumber, Integer squareMetersArea, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice){
+        Apartment curProperty = new Apartment(owner, buildingName, streetAddress, PropertyStatus.AVAILABLE, new CityZone(zoneID), unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
     }
 
     //verify OwnerID

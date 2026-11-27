@@ -115,8 +115,10 @@ public class PropertySale{
     }
 
     public void reassignPropertyOwnership(){
-        this.owners.get(ownerID);
+        this.owners.get(ownerID).getHouses().get(this.houseID);
     }
+
+    
 
 
 
