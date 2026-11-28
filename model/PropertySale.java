@@ -93,6 +93,14 @@ public class PropertySale{
         this.deedTransferNumber = deedTransferNumber; 
     }
 
+    public PropertySale(String buildingName, String unitNo){
+        this.buildingName = buildingName;
+        this.unitNo = unitNo;
+    }
+    public PropertySale(String houseID){
+        this.houseID = houseID;
+    }
+
     //verify apartment or house is for sale
     public void verifyPropertyForSale(boolean isApartment){
         if(isApartment){
@@ -117,19 +125,24 @@ public class PropertySale{
 
     //reassign property ownership for houses
     public void reassignHouseOwnership(){
-        Map<String, House> curOwnerHouses = this.owners.get(ownerID).getHouses()
+        Map<String, House> curOwnerHouses = this.owners.get(ownerID).getHouses();
         House curHouse = curOwnerHouses.get(this.houseID);
         curHouse.setPropertyStatus(PropertyStatus.SOLD);
         curOwnerHouses.remove(curHouse.getHouseID());
         Map<String, House> curBuyerHouses = this.owners.get(buyerPersonID).getHouses();
         curBuyerHouses.put(this.houseID, curHouse);
         this.owners.get(buyerPersonID).setHouses(curBuyerHouses);
-
     }
 
     //reassign property ownership for apartments
     public void reassignApartmentOwnership(){
-        this.owners.get(this.ownerID).getBuildings().get(this.buildingName).getApartments().get(unitNo);
+        Map<String, Apartment> curOwnerApartments = this.owners.get(this.ownerID).getBuildings().get(this.buildingName).getApartments();
+        Apartment curApartment = curOwnerApartments.get(this.unitNo);
+        curApartment.setPropertyStatus(PropertyStatus.SOLD);
+        curOwnerApartments.remove(unitNo);
+        Map<String, Apartment> curBuyerApartments = this.owners.get(buyerPersonID).getBuildings().get(this.buildingName).getApartments();
+        curBuyerApartments.put(this.unitNo, curApartment);
+        this.owners.get(buyerPersonID).getBuildings().get(buildingName).setApartments(curBuyerApartments);
     }
 
 
