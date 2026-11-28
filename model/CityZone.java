@@ -16,11 +16,11 @@ public class CityZone {
         this.zoneID = zoneID;
     }
 
-    public CityZone(String zoneID, double rentRatePerSquareMeter){
-        this.zoneID = zoneID;
-        this.rentRatePerSquareMeter = rentRatePerSquareMeter;
-        this.rateLastUpdated = LocalDate.now();
-    }
+    // public CityZone(String zoneID, double rentRatePerSquareMeter){
+    //     this.zoneID = zoneID;
+    //     this.rentRatePerSquareMeter = rentRatePerSquareMeter;
+    //     this.rateLastUpdated = LocalDate.now();
+    // }
     public CityZone(String zoneID, double rentRatePerSquareMeter, LocalDate rateLastUpdated){
         if(zoneID == null || zoneID.isBlank()){
             throw new IllegalArgumentException("Zone ID can not be empty");
@@ -35,9 +35,9 @@ public class CityZone {
         this.rentRatePerSquareMeter = rentRatePerSquareMeter;
         this.rateLastUpdated = rateLastUpdated;
     }
-    public CityZone(String zoneID){
-        this(zoneID, 0.0, LocalDate.now());
-    }
+    // public CityZone(String zoneID){
+    //     this(zoneID, 0.0, LocalDate.now());
+    // }
 
     //getters
     public String getZoneID(){
