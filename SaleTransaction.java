@@ -5,6 +5,7 @@ public class SaleTransaction{
     private String propertyID;
     private String ownerID;
     private String buyerID;
+
     private Date saleDate;
     private double salePrice;
     private double commission;
@@ -57,10 +58,10 @@ public class SaleTransaction{
     public String getPropertyID(){return propertyID;}
     public void setPropertyID(String propertyID){}
 
-    public String getOwnerID(){}
+    public String getOwnerID(){return ownerID;}
     public void setOwnerID(){}
 
-    public String getBuyerID(){}
+    public String getBuyerID(){return buyerID;}
     public void setBuyerID(){}
 
     public Date getSaleDate(){}

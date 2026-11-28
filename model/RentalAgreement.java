@@ -61,31 +61,31 @@ public class RentalAgreement{
 
     //getters
     public String getTenantID(){
-        return this.tenantID;
+        return tenantID;
     }
     public String getOwnerID(){
-        return this.ownerID;
+        return ownerID;
     }
     public Date getInitialDate(){
-        return this.initialDate;
+        return initialDate;
     }
     public PropertyType getPropertyType(){
-        return this.propertyType;
+        return propertyType;
     }
     public Date getContractStartDate(){
-        return this.contractStartDate;
+        return contractStartDate;
     }
     public Date getContractEndDate(){
-        return this.contractEndDate;
+        return contractEndDate;
     }
     public Integer getAgreedMonthlyRent(){
-        return this.agreedMonthlyRent;
+        return agreedMonthlyRent;
     }
     public Integer getSecurityDepositAmount(){
-        return this.securityDepositAmount;
+        return securityDepositAmount;
     }
     public PaymentFrequency getPaymentFrequency(){
-        return this.paymentFrequency;
+        return paymentFrequency;
     }
 
     public String getPropertyID(){
@@ -121,7 +121,7 @@ public class RentalAgreement{
     public void setSecurityDepositAmount(Integer securityDepositAmount){
         this.securityDepositAmount = securityDepositAmount;
     }
-    public void getPaymentFrequency(PaymentFrequency paymentFrequency){
+    public void setPaymentFrequency(PaymentFrequency paymentFrequency){
         this.paymentFrequency = paymentFrequency;
     }
 }

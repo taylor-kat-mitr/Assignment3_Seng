@@ -3,6 +3,8 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
 
+//check agreementID and check for the pre-existed agreement between property and tenant
+
 public class PropertyRental{
     private Map<String, House> houses;
     private Map<String, Building> buildings;
@@ -91,9 +93,32 @@ public class PropertyRental{
     }
 
     public void createRentalAgreement(Map<String, RentalAgreement> rentalAgreements){
-        rentalAgreements.put(tenantID, new RentalAgreement(propertyID, tenantID, ownerID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency));
+        if(propertyID == null){
+            throw new IllegalStateException("Property must be assigned a value before creating the agreement");
+        }
+        if(ownerID == null){
+            throw new IllegalStateException("Owner must be assigned a value before creating the agreement");
+        }
+
+        String agreementID = propertyID + "-" + tenantID;
+        if(rentalAgreements.containsKey(agreementID)){
+            throw new IllegalArgumentException("A rental agreement already exists for theis tenant and property");
+        }
+        
+        RentalAgreement agreement = new RentalAgreement(propertyID, tenantID, ownerID, initialDate, propertyType, contractStartDate, contractEndDate, agreedMonthlyRent, securityDepositAmount, paymentFrequency);
+        rentalAgreements.put(tenantID, agreement);
     }
 
+    public void setRentalProperty(String propertyID, String ownerID){
+        if(propertyID == null || propertyID.isBlank()){
+            throw new IllegalArgumentException("Property ID can not be empty");
+        }
+        if(ownerID == null || ownerID.isBlank()){
+            throw new IllegalArgumentException("Owner ID can not be empty");
+        }
 
+        this.propertyID = propertyID;
+        this.ownerID = ownerID;
+    }
 
 }
