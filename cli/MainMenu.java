@@ -555,6 +555,30 @@ public class MainMenu {
         company.createRentalAgreement(curPropertyRental);
         System.out.println("=====> Apartment rented successfully");
     }
+    public static void propertySaleInputForm(InputHelper input, RealEstateCompany company){
+        System.out.println("\n--- Select Property Type to Buy ---");
+        System.out.println("1. Buy House");
+        System.out.println("2. Buy Apartment");
+        System.out.println("0. Exit");
+
+        InputHelper inputHelper = new InputHelper();
+        int option = -1;
+        do{
+            option = readInteger("select an option: ");
+            
+            switch (option){
+                case 1: 
+                    //houseSaleInputForm(inputHelper, company);
+                    break;
+                case 2:
+                    //apartmentSaleInputForm(inputHelper, company);
+                    break;
+                case 0:
+                    System.out.println("Goodbye!");
+                    return;
+            }
+        }while (option <=0 );
+    }
 
     public static void initializeZoneIDs(RealEstateCompany company){
         System.out.println("got to initialize");
@@ -624,4 +648,5 @@ public class MainMenu {
         }
     }
 }
+
 }   
