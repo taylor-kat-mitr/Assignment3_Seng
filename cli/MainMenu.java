@@ -18,6 +18,9 @@ import model.PaymentFrequency;
 import model.PropertyType;
 import model.House;
 import model.Apartment;
+import model.Building;
+import model.PropertySale;
+import model.PropertyStatus;
 
 
 public class MainMenu {
@@ -35,6 +38,8 @@ public class MainMenu {
         initializeTenants(company);
         initializeProperties(company);
         initializeRentalAgreements(company);
+        initializeHouses(company);
+        initializeBuildingsAndApartments(company);
         //initializeOwners(company);
 
         int option;
@@ -58,7 +63,7 @@ public class MainMenu {
                     break;
 
                 case 4:
-                    System.out.println("call method here");
+                    propertySaleInputForm(inputHelper, company);
                     break;
                 case 5:
                     System.out.println("call method here");
@@ -221,7 +226,7 @@ public class MainMenu {
 
     public static void registerPropertyInputForm(InputHelper input, RealEstateCompany company){
         
-        System.out.println("\n--- Select Property Tyep to Register ---");
+        System.out.println("\n--- Select Property Type to Register ---");
         System.out.println("1. Register House");
         System.out.println("2. Register Apartment");
         System.out.println("0. Exit");
@@ -556,6 +561,8 @@ public class MainMenu {
         System.out.println("=====> Apartment rented successfully");
     }
     public static void propertySaleInputForm(InputHelper input, RealEstateCompany company){
+        
+        
         System.out.println("\n--- Select Property Type to Buy ---");
         System.out.println("1. Buy House");
         System.out.println("2. Buy Apartment");
@@ -568,16 +575,149 @@ public class MainMenu {
             
             switch (option){
                 case 1: 
-                    //houseSaleInputForm(inputHelper, company);
+                    houseSaleInputForm(inputHelper, company);
                     break;
                 case 2:
-                    //apartmentSaleInputForm(inputHelper, company);
+                    apartmentSaleInputForm(inputHelper, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
                     return;
             }
         }while (option <=0 );
+    }
+
+    public static void houseSaleInputForm(InputHelper input, RealEstateCompany company){
+        PropertySale curPropertySale = null;
+        double curCommission = 0;
+        
+        System.out.println("\n--- House Sale ---");
+        System.out.println(company.getAvailableHousesAsString());
+        String houseID = input.readNonBlank("Select a House ID: ");
+        try{
+            company.propertySale(houseID);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete house sale: " + e.getMessage());
+            return;
+        }
+        System.out.println(company.getHouses().get(houseID).getOwnerID());
+        String ownerID = input.readNonBlank("Owner ID: ");
+        System.out.println(company.getOwnerIDs());
+        String buyerPersonID = input.readNonBlank("Buyer person ID");
+        Integer saleDateMonth = input.readInt("Sale date month: ", 1, 12);
+        Integer saleDateDay = input.readInt("Sale date day: ", 1, 31);
+        Integer saleDateYear = input.readInt("Sale date year: ", 2026, 3000);
+        Integer agreedSalePrice = input.readInt("Agreed sale price: ", 0, 100000);
+        double companyCommissionPercentage = input.readDouble("Company commission percentage as decimal: ", 0, 1);
+        Integer deedTransferNumber = input.readInt("Deed transfer number: ", 0, 100000);
+
+        try{
+            curPropertySale = company.propertySale(houseID, ownerID, buyerPersonID, new Date(saleDateMonth, saleDateDay, saleDateYear), agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
+            curCommission = company.propertySale(curPropertySale);
+        }catch(IllegalArgumentException e){
+            System.out.print("Could not complete house sale: " + e.getMessage());
+            return;
+        }
+        System.out.println("Sales commission: " + curCommission);
+        System.out.println("Seller net proceeds: " + (agreedSalePrice - curCommission));
+
+        System.out.println("\n--- Confirm Finances? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        Integer option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+        System.out.println("\n =====> Finances confirmed");
+        System.out.println("\n--- Confirm Property Sale and Ownership Transfer?");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+        try{
+            company.propertySale(curPropertySale, false);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete house sale: " + e.getMessage());
+            return;
+        }
+        System.out.println("=====> House sold and ownership transferred successfully");
+    }
+
+    public static void apartmentSaleInputForm(InputHelper input, RealEstateCompany company){
+        PropertySale curPropertySale = null;
+        double curCommission = 0;
+        
+        System.out.println("\n--- Apartment Sale ---");
+        System.out.println(company.getAvailableApartmentsAsString());
+        String buildingName = input.readNonBlank("Select a building: ");
+        String unitNo = input.readNonBlank("Select a unit number: ");
+        try{
+            company.propertySale(buildingName, unitNo);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete apartment sale: " + e.getMessage());
+            return;
+        }
+        System.out.println(company.getBuildings().get(buildingName).getApartments().get(unitNo).getOwnerID());
+        String ownerID = input.readNonBlank("Owner ID: ");
+        System.out.println(company.getOwnerIDs());
+        String buyerPersonID = input.readNonBlank("Buyer person ID");
+        Integer saleDateMonth = input.readInt("Sale date month: ", 1, 12);
+        Integer saleDateDay = input.readInt("Sale date day: ", 1, 31);
+        Integer saleDateYear = input.readInt("Sale date year: ", 2026, 3000);
+        Integer agreedSalePrice = input.readInt("Agreed sale price: ", 0, 100000);
+        double companyCommissionPercentage = input.readDouble("Company commission percentage as decimal: ", 0, 1);
+        Integer deedTransferNumber = input.readInt("Deed transfer number: ", 0, 100000);
+
+        try{
+            curPropertySale = company.propertySale(buildingName, unitNo, ownerID, buyerPersonID, new Date(saleDateMonth, saleDateDay, saleDateYear), agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
+            curCommission = company.propertySale(curPropertySale);
+        }catch(IllegalArgumentException e){
+            System.out.print("Could not complete apartment sale: " + e.getMessage());
+            return;
+        }
+        System.out.println("Sales commission: " + curCommission);
+        System.out.println("Seller net proceeds: " + (agreedSalePrice - curCommission));
+
+        System.out.println("\n--- Confirm Finances? ---");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        Integer option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+        System.out.println("\n =====> Finances confirmed");
+        System.out.println("\n--- Confirm Property Sale and Ownership Transfer?");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        option = readInteger("Select an option: ");
+        
+        switch(option){
+            case 1:
+                break;
+            case 2:
+                return;
+        }
+        try{
+            company.propertySale(curPropertySale, true);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete apartment sale: " + e.getMessage());
+            return;
+        }
+        System.out.println("=====> Apartment sold and ownership transferred successfully");
     }
 
     public static void initializeZoneIDs(RealEstateCompany company){
@@ -593,7 +733,6 @@ public class MainMenu {
         Map<String, PropertyOwner> owners = new HashMap<>();
         owners.put("123", new PropertyOwner("123", "Diego", "Pozos", "Address", "9719901528", "diegorpozos@gmail.com","555", "111", "bank", "1000"));
         owners.put("456", new PropertyOwner("456", "Evie", "Grimm", "Address2", "1230912821", "eclairgrimm@gmail.com","222", "333", "bank", "100"));
-
         company.setOwners(owners);
     }
     public static void initializeTenants(RealEstateCompany company){
@@ -610,6 +749,23 @@ public class MainMenu {
         Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
         rentalAgreements.put("000", new RentalAgreement("000", new Date(1, 1, 2026), PropertyType.HOUSE, new Date(2,2,2027), new Date(3,3,2028), 1000, 250, PaymentFrequency.MONTHLY));
         company.setRentalAgreements(rentalAgreements);
+    }
+    public static void initializeHouses(RealEstateCompany company){
+        Map<String, House> houses = new HashMap<>();
+        House curHouse = new House("address", PropertyStatus.AVAILABLE, new CityZone("1", 100), "111", "123", 2008, 1000, 1, 1, 1, 1000);
+        houses.put("111", curHouse);
+        company.getOwners().get(curHouse.getOwnerID()).setHouses(houses);
+        company.setHouses(houses);   
+    }
+    public static void initializeBuildingsAndApartments(RealEstateCompany company){
+        Map<String, Building> buildings = new HashMap<>();
+        Map<String, Apartment> apartments = new HashMap<>();
+        Apartment curApartment = new Apartment("123", "The verve", "address", PropertyStatus.AVAILABLE, new CityZone("1", 500), "888", 3, 500, 2, 1, 1500);
+        apartments.put("888", curApartment);
+        Building curBuilding = new Building(apartments, "address", PropertyStatus.AVAILABLE, "222", new CityZone("1", 500), "The verve");
+        buildings.put("The verve", curBuilding);
+        company.getOwners().get(curApartment.getOwnerID()).setBuildings(buildings);
+        company.setBuildings(buildings);
     }
 
     private static int readInteger(String message) {

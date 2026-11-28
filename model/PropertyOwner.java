@@ -1,13 +1,14 @@
 package model;
 import java.util.Map;
+import java.util.HashMap;
 
 public class PropertyOwner extends Client{
     private String bankAccountNo;
     private String taxID;
     private String preferredPayoutMethod;
     private String commissionAgreementRate;
-    private Map<String, House> houses;
-    private Map<String, Building> buildings;
+    private Map<String, House> houses = new HashMap<>();
+    private Map<String, Building> buildings = new HashMap<>();
 
     public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
         super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress);

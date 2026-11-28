@@ -50,6 +50,7 @@ public class PropertySale{
         if(deedTransferNumber == null){
             throw new IllegalArgumentException("Deed transfer number cannot be empty");
         }
+        this.owners = owners;
         this.houses = houses;
         this.houseID = houseID;
         this.ownerID = ownerID;
@@ -82,6 +83,7 @@ public class PropertySale{
         if(deedTransferNumber == null){
             throw new IllegalArgumentException("Deed transfer number cannot be empty");
         }
+        this.owners = owners;
         this.buildings = buildings;
         this.buildingName = buildingName;
         this.unitNo = unitNo;
@@ -93,24 +95,32 @@ public class PropertySale{
         this.deedTransferNumber = deedTransferNumber; 
     }
 
-    public PropertySale(String buildingName, String unitNo){
+    public PropertySale(String buildingName, String unitNo, Map<String, Building> buildings){
         this.buildingName = buildingName;
         this.unitNo = unitNo;
+        this.buildings = buildings;
     }
-    public PropertySale(String houseID){
+    public PropertySale(String houseID, Map<String, House> houses){
         this.houseID = houseID;
+        this.houses = houses;
     }
 
     //verify apartment or house is for sale
     public void verifyPropertyForSale(boolean isApartment){
         if(isApartment){
+            if(this.buildings == null || !this.buildings.containsKey(buildingName)|| this.buildings.get(buildingName).getApartments() == null || !this.buildings.get(this.buildingName).getApartments().containsKey(this. unitNo)){
+                throw new IllegalArgumentException("The apartment information entered is not valid");
+            }
             if(this.buildings.get(this.buildingName).getApartments().get(this.unitNo).getPropertyStatus() == PropertyStatus.AVAILABLE){
                 return;
             }else{
                 throw new IllegalArgumentException("The current apartment is not available");
             }
         }else{
-             if(this.houses.get(this.houseID).getPropertyStatus() == PropertyStatus.AVAILABLE){
+            if(this.houses == null || !this.houses.containsKey(this.houseID)){
+                throw new IllegalArgumentException("There are no currently registered houses");
+            } 
+            if(this.houses.get(this.houseID).getPropertyStatus() == PropertyStatus.AVAILABLE){
                 return;
             }else{
                 throw new IllegalArgumentException("The current house is not for sale");
@@ -140,9 +150,18 @@ public class PropertySale{
         Apartment curApartment = curOwnerApartments.get(this.unitNo);
         curApartment.setPropertyStatus(PropertyStatus.SOLD);
         curOwnerApartments.remove(unitNo);
-        Map<String, Apartment> curBuyerApartments = this.owners.get(buyerPersonID).getBuildings().get(this.buildingName).getApartments();
-        curBuyerApartments.put(this.unitNo, curApartment);
-        this.owners.get(buyerPersonID).getBuildings().get(buildingName).setApartments(curBuyerApartments);
+        if(!this.owners.get(buyerPersonID).getBuildings().containsKey(this.buildingName)){
+            Map<String, Building> curBuyerBuildings = new HashMap<>();
+            curBuyerBuildings.put(this.buildingName, this.owners.get(this.ownerID).getBuildings().get(this.buildingName));
+            Map<String,Apartment> apartmentsToPut = new HashMap<>();
+            apartmentsToPut.put(this.unitNo, curApartment);
+            curBuyerBuildings.get(buildingName).setApartments(apartmentsToPut);
+        }else{
+            Map<String, Apartment> curBuyerApartments = this.owners.get(buyerPersonID).getBuildings().get(this.buildingName).getApartments();
+            curBuyerApartments.put(this.unitNo, curApartment);
+            this.owners.get(buyerPersonID).getBuildings().get(buildingName).setApartments(curBuyerApartments);
+        }
+        
     }
 
 

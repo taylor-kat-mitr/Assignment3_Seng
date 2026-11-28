@@ -212,16 +212,14 @@ public class RealEstateCompany{
 //-------calls for Property Sale begin here------
     //verify available for apartment
     public void propertySale(String buildingName, String unitNo){
-        (new PropertySale(buildingName, unitNo)).verifyPropertyForSale(true);
+        (new PropertySale(buildingName, unitNo, this.buildings)).verifyPropertyForSale(true);
     }
-    //calculate commission total for apartment
     public PropertySale propertySale(String buildingName, String unitNo, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
         PropertySale curPropertySale = new PropertySale(this.owners, this.buildings, buildingName, unitNo, ownerID, buyerPersonID, saleDate, agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
-        curPropertySale.calculateCommissionTotal();
         return curPropertySale;
     }
     //reassign apartment or house ownership
-    public void PropertySale(PropertySale curPropertySale, boolean isApartment){
+    public void propertySale(PropertySale curPropertySale, boolean isApartment){
         
         if(isApartment){
             curPropertySale.reassignApartmentOwnership();
@@ -232,13 +230,16 @@ public class RealEstateCompany{
     
     //verify available for house
     public void propertySale(String houseID){
-        (new PropertySale(houseID)).verifyPropertyForSale(false);
+        (new PropertySale(houseID, this.houses)).verifyPropertyForSale(false);
     }
-    //calculate commission total for apartment
+    //creates PropertySale for use case
     public PropertySale propertySale(String houseID, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
         PropertySale curPropertySale = new PropertySale(this.owners, this.houses, houseID, ownerID, buyerPersonID, saleDate, agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
-        curPropertySale.calculateCommissionTotal();
         return curPropertySale;
+    }
+    //calculates commisisonTotal
+    public double propertySale(PropertySale curPropertySale){
+        return curPropertySale.calculateCommissionTotal();
     }
 
 
