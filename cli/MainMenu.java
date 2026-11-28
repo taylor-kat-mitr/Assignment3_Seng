@@ -304,7 +304,7 @@ public class MainMenu {
                 return;
         }
 
-        company.registerProperty(currentRegisterProperty, ownerID, company.getOwners().get(ownerID), streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
+        company.registerProperty(currentRegisterProperty, ownerID, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
         System.out.println("=====> House registered successfully");
     }
 
@@ -365,7 +365,7 @@ public class MainMenu {
                 return;
         }
 
-        company.registerProperty(currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+        company.registerProperty(ownerID, currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
         System.out.println(company.getBuildings());
         System.out.println("=====> Apartment registered successfully");
     }
