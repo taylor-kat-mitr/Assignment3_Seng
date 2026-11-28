@@ -110,15 +110,29 @@ public class PropertySale{
         }
     }
 
+    //calculate commission total for houses and apartments
     public double calculateCommissionTotal(){
         return (this.agreedSalePrice) * companyCommissionPercentage;
     }
 
-    public void reassignPropertyOwnership(){
-        this.owners.get(ownerID).getHouses().get(this.houseID);
+    //reassign property ownership for houses
+    public void reassignHouseOwnership(){
+        Map<String, House> curOwnerHouses = this.owners.get(ownerID).getHouses()
+        House curHouse = curOwnerHouses.get(this.houseID);
+        curHouse.setPropertyStatus(PropertyStatus.SOLD);
+        curOwnerHouses.remove(curHouse.getHouseID());
+        Map<String, House> curBuyerHouses = this.owners.get(buyerPersonID).getHouses();
+        curBuyerHouses.put(this.houseID, curHouse);
+        this.owners.get(buyerPersonID).setHouses(curBuyerHouses);
+
     }
 
-    
+    //reassign property ownership for apartments
+    public void reassignApartmentOwnership(){
+        this.owners.get(this.ownerID).getBuildings().get(this.buildingName).getApartments().get(unitNo);
+    }
+
+
 
 
 
