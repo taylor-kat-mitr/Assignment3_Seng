@@ -185,8 +185,94 @@ public class ManagementFeatures{
                 client.setEmailAddress(email);
             }
             //if == owner than do the owner fileds else do the tenant fields
-        }
-        //switch(2)delete
+            if(owner != null){
+                System.out.println("New bank account number: ");
+                String bank = scanner.nextLine();
+                if(!bank.isEmpty()){
+                    client.setBankAccountNo(bank);
+                }
+
+                System.out.println("New tax ID: ");
+                String tax = scanner.nextLine();
+                if(!tax.isEmpty()){
+                    client.setTaxID(tax);
+                }
+
+                System.out.println("New preferred paying method: ");
+                String paying = scanner.nextLine();
+                if(!paying.isEmpty()){
+                    client.setPreferredPayotMethod(paying);
+                }
+
+                System.out.println("New commission agreement rate: ");
+                String commission = scanner.nextLine();
+                if(!commission.isEmpty()){
+                    client.setCommissionAgreementRate(commission);
+                }
+            }
+            if (tenant != null){
+                System.out.println("New employment status: ");
+                String employment = scanner.nextLine();
+                if(!employment.isEmpty()){
+                    try{
+                    tenant.setEmploymentStatus(EmploymentStatus.valueOf(employment.toUpperCase()));
+                    }catch(IllegalArgumentException e){
+                        System.out.println("Invalid Employment status. keeping the previous value");
+                    }
+                }
+
+                System.out.println("New credit rating score: ");
+                String credit = scanner.nextLine();
+                if(!credit.isEmpty()){
+                    try{
+                    tenant.setCreditRatingScore(Ineger.parseInt(credit));
+                    }catch(NumberFormatException e){
+                        System.out.println("Invalid number. keeping the previous value");
+                    }
+                }
+
+                System.out.println("New emergency contact: ");
+                String contact = scanner.nextLine();
+                if(!contact.isEmpty()){
+                    tenant.setEmergencyContact(contact);
+                }
+            }//end tenant
+            System.out.println("Client information updated successfully");
+        //switch(2)DELETE CLIENT
+        }else if(choice.equals("2")){
+            System.out.println("Are you sure that you want to delete this client? (Y/N) ");
+                String confirmation = scanner.nextLine();
+                if(!confirmation.equalsIgnoreCase("Y")){
+                    System.out.println("Deleting cancelled");
+                    return;
+                }
+
+                if(owner != null){
+                    boolean ownsHouses = (owner.getHouses() != null && !owner.getHouses().isEmpty());
+
+                    boolean ownsBuildings = (owner.getBuildings() != null && !owner.getBuildings().isEmpty());
+
+                    if(ownsHouses || ownsBuildings){
+                        System.out.println("Can not delete this owner. They still own properties");
+                        return;
+                    }
+                    //if owners are empty - delete
+                    company.owners.remove(clientID);
+                }//owner != null
+                if(tenant != null){
+                    //check for active agreement is needed?
+                    for(RentalAgreement agreement : company.getRentalAgreement().values()){
+                        if(agreement.getTenantID().equals(clientID) && ){
+                            System.out.println("Can not delete this tenant. they have an active rental agreement");
+                            return;
+                        }
+                    }
+                    company.tenants.remove(clientID);s
+                }
+
+        }//end choice 2
+       
+
     }
 //FR-09
     public static modifyDeleteProperty()
