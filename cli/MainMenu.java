@@ -215,7 +215,7 @@ public class MainMenu {
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
         //String employmentStatus = input.readNonBlank("Employment Status: ");
-        EmploymentStatus status;
+        //EmploymentStatus status;
         try {
             status = EmploymentStatus.valueOf(input.readNonBlank("Employment Status: ").trim().toUpperCase());
         }catch (IllegalArgumentException e){
@@ -239,7 +239,7 @@ public class MainMenu {
         //     return;
         // }
         //register client after fields verified
-        if(!comfirm(input, "\n--- Confirm Tenant Registration? ---")){
+        if(!confirm(input, "\n--- Confirm Tenant Registration? ---")){
             System.out.println("Registration cancelled");
             return;
         }
@@ -334,26 +334,33 @@ public class MainMenu {
         try{
             company.verifyPersonID(currentRegisterProperty, ownerID);
         }catch(IllegalArgumentException ex){
-            System.out.println("Could not register House: " + ex.getMessage());
+            System.out.println("Invalid owner: " + ex.getMessage());
             return;
         }
         System.out.println("=====> personID verified as unique");
         //register client after fields verified
         
-        System.out.println("\n--- Confirm House Registration? ---");
-        System.out.println("1. Yes");
-        System.out.println("2. No");
-        option = readInt("Select an option: ", 0, 2);
-        
-        switch(option){
-            case 1:
-                break;
-            case 2:
-                return;
+        if(!confirm(input, "\n--- Confirm House Registration? ---")){
+            System.out.println("Registration cancelled");
+            return;
         }
-
+        // System.out.println("\n--- Confirm House Registration? ---");
+        // System.out.println("1. Yes");
+        // System.out.println("2. No");
+        // option = readInt("Select an option: ", 0, 2);
+        
+        // switch(option){
+        //     case 1:
+        //         break;
+        //     case 2:
+        //         return;
+        // }
+        try{
         company.registerProperty(currentRegisterProperty, ownerID, streetAddress, zoneID, houseID, constructionYear, squareMetersArea, totalFloors, totalRooms,totalBathrooms, basePrice);
         System.out.println("=====> House registered successfully");
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not register house: " + e.getMessage());
+        }
     }
 
     private static void registerApartmentInputForm(InputHelper input, RealEstateCompany company){
