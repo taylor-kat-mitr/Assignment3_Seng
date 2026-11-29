@@ -12,19 +12,28 @@ public class ManagementFeatures{
         if(company.houses != null && company.houses.containsKey(propertyID)){
             return company.houses.get(propertyID);
         }
-        if(company.buildings != null){
-            for(Building building : company.buildings.values()){
-                if (building.getApartments() ==null){continue;}
+        if(company.buildings != null && propertyID.contains("#")){
+            String[] parts = propertyID.split("#", 2);
 
-                for(Apartment apartment : building.getApartments().values()){
+            if (parts.length == 2) {
+                Building building = company.buildings.get(parts[0]);
 
-                    String apartmentID = apartment.getBuildingName() + "#" + apartment.getUnitNumber();
-
-                    if(apartmentID.equalsIgnoreCase(propertyID)){
-                        return apartment;
-                    }
+                if (building != null && building.getApartments() != null) {
+                    return building.getApartments().get(parts[1]);
                 }
             }
+            // for(Building building : company.buildings.values()){
+            //     if (building.getApartments() ==null){continue;}
+
+            //     for(Apartment apartment : building.getApartments().values()){
+
+            //         String apartmentID = apartment.getBuildingName() + "#" + apartment.getUnitNumber();
+
+            //         if(apartmentID.equalsIgnoreCase(propertyID)){
+            //             return apartment;
+            //         }
+            //     }
+            // }
         }
         
         return null;   
@@ -79,7 +88,7 @@ public class ManagementFeatures{
         return !endDate.isBefore(LocalDate.now());
     } 
     private static void removeFromProperties(RealEstateCompany company, Property property){
-        if(company.properties == null){
+        if(company.properties == null || property == null){
             return;
         }
         String propertyID = null;
@@ -142,11 +151,21 @@ public class ManagementFeatures{
         }
         StringBuilder report = new StringBuilder();
 
-        return report.toString();
+        report.append("***Transaction Report***");
 
-        if (company.getRentalAgreement() == null || company.getRentalAgreement().isEmpty()) {
+        Map<String, RentalAgreement> agreements = company.getRentalAgreement();
 
-        }else{}
+        if (agreements == null || agreements.isEmpty()) {
+            report.append("No rental transactions have been recorded.\n");
+        } else {report.append("Rental transactions: ").append(agreements.size()).append("\n\n");
+            for(Map.Entry<String, RentalAgreement> entry : agreements.entrySet()){
+                RentalAgreement agreement =entry.getValue();
+
+                if(agreement == null){continue;}
+                report.append("Agreement ID: ").append(entry.getKey()).append("\n");
+                //removed a bunch because got hesistant if it supposed to be here or in main
+                return report.toString();
+            }
     }
 //FR-07
 //estimated rent = property area * zone rate
@@ -157,6 +176,10 @@ public class ManagementFeatures{
         CityZone zone = getCityZone(property);
         if(zone == null){
             throw new IllegalArgumentException("Property has no city zone");
+        }
+        int are = getArea(property);
+        if(area <= 0){
+            throw new IllegalArgumentException("Property can not less than zero");
         }
         return getArea(property) * zone.getRentRatePerSquareMeter();
     }
@@ -177,7 +200,8 @@ public class ManagementFeatures{
         if(owner == null && tenant == null){
             return "Client not found";
         }
-        Client client;
+        //it's 2 am and it;s a miracle it works. check after having sleep time
+        Client client = (owner != null) ? owner : tenant;
 
         if(owner != null){
             client = owner;
@@ -210,6 +234,9 @@ public class ManagementFeatures{
             }catch(IllegalArgumentException e){
                 return "Invalid employment status";
             }
+        }
+        if (creditRating != null && (creditRating < 0 || creditRating > 100)) {
+            return "Credit rating must be between 0 and 100.";
         }
 
         if(hasText(firstName)){
@@ -288,9 +315,31 @@ public class ManagementFeatures{
             if(ownsHouses == true || ownsBuildings == true){
                 return "Can not delete owner. They still own properties";
             }
-            company.owners.remove(clientID);
+            //company.owners.remove(clientID);
         }
+        if (company.houses != null) {
+                for (House house : company.houses.values()) {
+                    if (clientID.equals(house.getOwnerID())) {
+                        return "Cannot delete owner. They still own properties.";
+                    }
+                }
+            }
+        if (company.buildings != null) {
+                for (Building building : company.buildings.values()) {
+                    if (building.getApartments() == null) {
+                        continue;
+                    }
 
+                    for (Apartment apartment : building.getApartments().values()) {
+                        if (clientID.equals(apartment.getOwnerID())) {
+                            return "Cannot delete owner. They still own properties.";
+                        }
+                    }
+                }
+                company.owners.remove(clientID);
+            }   
+            
+        
         if (tenant != null) {
             if(company.getRenatalAgreement() != null){
                 for(RentalAgreement agreement : company.getRentalAgreement().values()){
