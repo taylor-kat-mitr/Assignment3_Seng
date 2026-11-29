@@ -1,6 +1,6 @@
 package cli;
 
-//import model.*;
+import model.*;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.Map;
@@ -81,9 +81,9 @@ public class MainMenu {
                 case 8:
                     modifyDeletePropertyInputForm(inputHelper);
                     break;
-                case 9:
-                    System.out.println("call method here");
-                    break;
+                // case 9:
+                //     System.out.println("call method here");
+                //     break;
                 case 0:
                     System.out.println("Goodbye!");
                     break;
@@ -92,9 +92,10 @@ public class MainMenu {
                     System.out.println("====== Invalid option - Please try again ======");
                     break;
             }
+            if(option !=0){
             //System.out.println("Press Enter to continue...");
-            inputHelper.readLine("Press Enter to continue...");
-
+                inputHelper.readLine("Press Enter to continue...");
+            }
         } while (option != 0);
     }
     }
@@ -125,26 +126,28 @@ public class MainMenu {
         int option = input.readInt("select an option: ", 0, 2);
         //do{
             //option = readInteger("select an option: ");
-            
-            switch (option){
-                case 1: 
-                    registerOwnerInputForm(input, company);
-                    break;
-                case 2:
-                    registerTenantInputForm(input, company);
-                    break;
-                case 0:
-                    System.out.println("Goodbye!");
-                    return;
+            if(option == 1){
+                registerOwnerInputForm(input, company);
+            }else if(option == 2){
+                registerTenantInputForm(input, company);
             }
+            // switch (option){
+            //     case 1: 
+            //         registerOwnerInputForm(input, company);
+            //         break;
+            //     case 2:
+            //         registerTenantInputForm(input, company);
+            //         break;
+            //     case 0:
+            //         System.out.println("Goodbye!");
+            //         return;
+            // }
        // }while (option <=0 );
     }
 
     private static void registerOwnerInputForm(InputHelper input, RealEstateCompany company){
         //prints out requests for values user needs to enter to be able to register owner
         //int option;
-        
-        
 
         System.out.println("\n--- Register Owner ---");
         String personID = input.readNonBlank("Person ID: ");
@@ -177,7 +180,7 @@ public class MainMenu {
         }
         try{
             company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-            System.out.println("Owner registered successfully");
+            System.out.println("=====> Owner registered successfully");
         }catch(IllegalArgumentException e){
             System.out.println("Could not complete registration: " + e.getMessage());
         }
@@ -195,8 +198,8 @@ public class MainMenu {
         //         return;
         // }
 
-        company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
-        System.out.println("=====> Owner registered successfully");
+        //company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+        //System.out.println("=====> Owner registered successfully");
     }
     private static void registerTenantInputForm(InputHelper input, RealEstateCompany EstateCompany){
         //Scanner scanner = new Scanner(System.in);
