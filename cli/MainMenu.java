@@ -984,7 +984,7 @@ public class MainMenu {
                 if(property instanceof House){
                     constructionYear = readOptionalInt(input, "New Construction Year: ", 1, 2026);
                     totalFloors = readOptionalInt(input, "New Total Floors: ", 1, 100);
-                }else if(property instaceof Apartment){
+                }else if(property instanceof Apartment){
                     floorNumber = readOptionalInt(input, "New Floor Number: ", 0, 100);
                 }
                 squareMetersArea = readOptionalInt(input, "New Square Meters Area: ", 1, 100000);
