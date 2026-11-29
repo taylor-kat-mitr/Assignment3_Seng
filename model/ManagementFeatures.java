@@ -1,26 +1,32 @@
 package model;
 
+import java.time.LocalDate;
+import java.util.Map;
+
 public class ManagementFeatures{
     //helps to search for the apartment or house in format houseID or BuildingName#UnitNumber
     private static Property findProperty(RealEstateCompany company, String propertyID){
         if(company == null || propertyID == null){
             return null;
         }
-        if(company.houses.containsKey(propertyID)){
+        if(company.houses != null && company.houses.containsKey(propertyID)){
             return company.houses.get(propertyID);
         }
-        for(Building building : company.buildings.values()){
-            if (building.getApartments() ==null){continue;}
+        if(company.buildings != null){
+            for(Building building : company.buildings.values()){
+                if (building.getApartments() ==null){continue;}
 
-            for(Apartment apartment : building.getApartments().values()){
+                for(Apartment apartment : building.getApartments().values()){
 
-                String apartmentID = apartment.getBuildingName() + "#" + apartment.getUnitNumber();
+                    String apartmentID = apartment.getBuildingName() + "#" + apartment.getUnitNumber();
 
-                if(apartmentID.equalsIgnoreCase(propertyID)){
-                    return apartment;
+                    if(apartmentID.equalsIgnoreCase(propertyID)){
+                        return apartment;
+                    }
                 }
             }
         }
+        
         return null;   
     }
 
@@ -32,15 +38,6 @@ public class ManagementFeatures{
             return apartment.getBuildingName() + "#" + apartment.getUnitNumber();
         }
         return "UNKNOWN";
-    }
-    private static String getPropertyZone(Property property){
-        if(property instanceof House house && house.getZoneID() != null){
-            return house.getZoneID().getZoneID();
-        }
-        if(property instanceof Apartment apartment && apartment.getCityZone() != null){
-            return apartment.getCityZone().getZoneID();
-        }
-        return "UNKOWN";
     }
     private static CityZone getCityZone(Property property){
         if(property instanceof House house){
@@ -64,9 +61,39 @@ public class ManagementFeatures{
         return value != null && !value.isBlank();
     }
     private static LocalDate convertDate(Date date){
+        if(date == null){
+            return null;
+        }
         return LocalDate.of(date.getYear(), date.getMonth(), date.getDay());
     }
-    private static boolean 
+
+    private static boolean isAgreementActive(RentalAgreement agreement){
+        if(agreement == null){
+            return false;
+        }
+        LocalDate endDate = convertDate(agreement.getContractEndDate());
+
+        if(endDate == null){
+            return true;
+        }
+        return !endDate.isBefore(LocalDate.now());
+    } 
+    private static void removeFromProperties(RealEstateCompany company, Property property){
+        if(company.properties == null){
+            return;
+        }
+        String propertyID = null;
+        for(Map.Entry<String, Property> entry : company.properties.entrySet()) {
+            if(entry.getValue() == property){
+                propertyID = entry.getKey();
+                break;
+            }
+        }
+        if(PropertyID != null){
+            company.properties.remove(propertyID);
+        }
+    }
+
     private static int getRooms(Property property){
         if(property instanceof House house){
             return house.getTotalRooms();
@@ -110,39 +137,20 @@ public class ManagementFeatures{
 //display info about previous rental and sale transactions
 //ex. all rental/sale transactions, transactions with particular owner X, transactions in range [a, b]
     public static String transactionReport(RealEstateCompany company){
-        System.out.println("***Transaction Report***");
-        //gets through each agreemet and prints it
-        for(RentalAgreement agreement : company.getRentalAgreement().values()){
-            System.out.println("Tenant ID: " + agreement.getTenantID());
-            System.out.println("Rent: " + agreement.getAgreedMonthlyRent());
-            System.out.println("***");
-        }
-
-
-
         if(company == null){
             return "Company information is unavailable";
         }
         StringBuilder report = new StringBuilder();
+
+        return report.toString();
+
+        if (company.getRentalAgreement() == null || company.getRentalAgreement().isEmpty()) {
+
+        }else{}
     }
 //FR-07
 //estimated rent = property area * zone rate
     public static double estimateRentAndManagementCosts(Property propperty){
-        CityZone zone = getCityZone(property);
-
-        if(zone == null){
-            System.out.println("Property has no city zone");
-            return 0;
-        }
-        double estimatedRent = getArea(property) * zone.getRentRateperSquareMeter();
-
-        System.out.println("Property ID: " + getPropertyID(property));
-        System.out.println("Estimated Monthly Rent: $" + estimatedRent);
-
-        return estimatedRent;
-
-
-
         if(property == null){
             throw new IllegalArgumentException("Property can not be null");
         }
@@ -150,21 +158,24 @@ public class ManagementFeatures{
         if(zone == null){
             throw new IllegalArgumentException("Property has no city zone");
         }
-        return getArea(property) * zone.getRentRatePerSquareMeter
+        return getArea(property) * zone.getRentRatePerSquareMeter();
     }
 
 //FR-08
-    public static modifyDeleteClient(){
-        System.out.println("***Modify/Delete Client***");
-        System.out.println("Enter client ID: ");
-        String clientID = scanner.nextLine().trim();
-        //find client
+    public static modifyClient(RealEstateCompany company, 
+    String clientID, String firstName, String lastName, String address, 
+    String phone, String email, String bankAccount, String taxID, 
+    String payoutMethod, String commissionRate, String employment, Integer creditRating, String emergencyContact){
+        
+        if(company == null || !hasText(clientID)){
+            return "Invalid company or client ID";
+        }
+
         PropertyOwner owner = company.owners.get(clientID);
         Tenant tenant = company.tenants.get(clientID);
 
         if(owner == null && tenant == null){
-            System.out.println("Client not found");
-            return;
+            return "Client not found";
         }
         Client client;
 
@@ -173,146 +184,251 @@ public class ManagementFeatures{
         }else{
             client = tenant;
         }
-        //*** */
-        //display the info of the current client
-        System.out.println("Client Information");
-        System.out.println("ID: " + client.getPersonID());
-        System.out.println("Name: " + cliemt.getFirstName() + " " + client.getLastName());
-        System.out.println("Address: " + client.getPrimaryAddress());
-        System.out.println("Phone number: " + client.getPhoneNumber());
-        System.out.println("Email: " + client.getEmailAddress());
 
-        System.out.println("Please input the number of what you want ton do with the client");
-        System.out.println("1. Modify");
-        System.out.println("2. Delete");
-        String choice = scanner.nextLine();
-        //switch(1)modify (tenant / owner separatky)
-        if(choice.equals("1")){
-            System.out.println("Leave empty field to keep its current information");
-            System.out.println("New First Name: ");
-            String firstName = scanner.nextLine().trim();
-            if(!firstName.isEmpty()){
-                client.setFirstName(firstName);
+        if(hasText(email)){
+            if(!email.contains("@") || !email.contains(".")){
+                return "Invalid email address";
             }
 
-            System.out.println("New Last Name: ");
-            String lasttName = scanner.nextLine().trim();
-            if(!lastName.isEmpty()){
-                client.setLastName(lastName);
+            for(PropertyOwner other : company.owners.values()){
+                if(!other.getPersonId().equals(clientID) && other.getEmailAddress().equalsIgnoreCase(email)){
+                    return "Email address is already in use";
+                }
             }
 
-            System.out.println("New Address: ");
-            String address = scanner.nextLine().trim();
-            if(!address.isEmpty()){
-                client.setPrimaryAddress(address);
+            for(Tenant other : company.tenants.values()){
+                if(!other.getPersonId().equals(clientID) && other.getEmailAddress().equalsIgnoreCase(email)){
+                    return "Email address is already in use";
+                }
             }
+        }
 
-            System.out.println("New phone number: ");
-            String phone = scanner.nextLine().trim();
-            if(!phone.isEmpty()){
-                client.setPhoneNumber(phone);
+        EmploymentStatus newEmployment = null;
+        if(tenant != null && hasText(employment)){
+            try{
+                newEmployment = EmploymentStatus.valueOf(employment.toUpperCase());
+            }catch(IllegalArgumentException e){
+                return "Invalid employment status";
             }
+        }
 
-            System.out.println("New email: ");
-            String email = scanner.nextLine().trim();
-            if(!email.isEmpty()){
-                client.setEmailAddress(email);
-            }
+        if(hasText(firstName)){
+            client.setFirstName(firstName);
+        }
+        if(hasText(lastName)){
+            client.setLastName(lastName);
+        }
+
+        if(hasText(address)){
+            client.setPrimaryAddress(address);
+        }
+
+        if(hasText(phone)){
+            client.setPhoneNumber(phone);
+        }
+        if(hasText(email)){
+            client.setEmailAddress(email);
+        }
             //if == owner than do the owner fileds else do the tenant fields
             if(owner != null){
-                System.out.println("New bank account number: ");
-                String bank = scanner.nextLine().trim();
-                if(!bank.isEmpty()){
-                    client.setBankAccountNo(bank);
+                if(hasText(bankAccount)){
+                    client.setBankAccountNo(bankAccount);
                 }
 
-                System.out.println("New tax ID: ");
-                String tax = scanner.nextLine().trim();
-                if(!tax.isEmpty()){
-                    client.setTaxID(tax);
+                if(hasText(taxID)){
+                    client.setTaxID(taxID);
                 }
 
-                System.out.println("New preferred paying method: ");
-                String paying = scanner.nextLine().trim();
-                if(!paying.isEmpty()){
-                    client.setPreferredPayotMethod(paying);
+                if(hasText(payoutMethod)){
+                    client.setPreferredPayoutMethod(payoutMethod);
                 }
 
-                System.out.println("New commission agreement rate: ");
-                String commission = scanner.nextLine().trim();
-                if(!commission.isEmpty()){
-                    client.setCommissionAgreementRate(commission);
+                if(hasText(commissionRate)){
+                    client.setCommissionAgreementRate(commissionRate);
                 }
             }
             if (tenant != null){
-                System.out.println("New employment status: ");
-                String employment = scanner.nextLine().trim();
-                if(!employment.isEmpty()){
-                    try{
-                    tenant.setEmploymentStatus(EmploymentStatus.valueOf(employment.toUpperCase()));
-                    }catch(IllegalArgumentException e){
-                        System.out.println("Invalid Employment status. keeping the previous value");
-                    }
+                if(newEmployment != null){
+                    tenant.setEmploymentStatus(newEmployment);
                 }
 
-                System.out.println("New credit rating score: ");
-                String credit = scanner.nextLine().trim();
-                if(!credit.isEmpty()){
-                    try{
-                    tenant.setCreditRatingScore(Ineger.parseInt(credit));
-                    }catch(NumberFormatException e){
-                        System.out.println("Invalid number. keeping the previous value");
+                if(creditRating != null){
+                    if(creditRating < 0){
+                        return "Credit rating can not be negative";
                     }
+                    tenant.setCreditRatingScore(creditRating);
                 }
 
-                System.out.println("New emergency contact: ");
-                String contact = scanner.nextLine().trim();
-                if(!contact.isEmpty()){
-                    tenant.setEmergencyContact(contact);
+                if(hasText(emergencyContact)){
+                    tenant.setEmergencyContact(emergencyContact);
                 }
             }//end tenant
-            System.out.println("Client information updated successfully");
-        //switch(2)DELETE CLIENT
-        }else if(choice.equals("2")){
-            System.out.println("Are you sure that you want to delete this client? (Y/N) ");
-                String confirmation = scanner.nextLine().trim();
-                if(!confirmation.equalsIgnoreCase("Y")){
-                    System.out.println("Deleting cancelled");
-                    return;
-                }
-
-                if(owner != null){
-                    boolean ownsHouses = (owner.getHouses() != null && !owner.getHouses().isEmpty());
-
-                    boolean ownsBuildings = (owner.getBuildings() != null && !owner.getBuildings().isEmpty());
-
-                    if(ownsHouses || ownsBuildings){
-                        System.out.println("Can not delete this owner. They still own properties");
-                        return;
-                    }
-                    //if owners are empty - delete
-                    company.owners.remove(clientID);
-                }//owner != null
-                if(tenant != null){
-                    //check for active agreement is needed?
-                    for(RentalAgreement agreement : company.getRentalAgreement().values()){
-                        if(agreement.getTenantID().equals(clientID) && ){
-                            System.out.println("Can not delete this tenant. they have an active rental agreement");
-                            return;
-                        }
-                    }
-                    company.tenants.remove(clientID);
-                }
-            System.out.println("Client deleted successfully");
-        }//end choice 2
-        else{
-            System.out.println("Invalid option");
+            return "Client information updated successfully";
+    }
+    public static String deleteClient(RealEstateCompany company, String clientID, boolean confirmed){
+        if (company == null || !hasText(clientID)) {
+            return "Invalid company or client ID.";
         }
 
-    }
-//FR-09
-    public static modifyDeleteProperty(RealEstateCompany company){
+        PropertyOwner owner = company.owners.get(clientID);
+        Tenant tenant = company.tenants.get(clientID);
 
+        if (owner == null && tenant == null) {
+            return "Client not found.";
+        }
+
+        if(!confirmed){
+            return "Client deletion cancelled";
+        }
+
+        if(owner != null){
+            boolean ownsHouses = owner.getHouses() != null && !owner.getHouses().isEmpty();
+            boolean ownsBuildings = owner.getBuildings() != null && !owner.getBuildings().isEmpty();
+
+            if(ownsHouses == true || ownsBuildings == true){
+                return "Can not delete owner. They still own properties";
+            }
+            company.owners.remove(clientID);
+        }
+
+        if (tenant != null) {
+            if(company.getRenatalAgreement() != null){
+                for(RentalAgreement agreement : company.getRentalAgreement().values()){
+                    if(clientID.equals(agreement.getTenantID()) && isAgreementActive(agreement)){
+                        return "Can not delete tenant. They still have an active rental agreement";
+                    }
+                }
+            company.tenants.remove(clientID);
+            }
+        }
+        return "Client deleted successfully"; 
+    }
+
+
+//FR-09
+    public static modifyProperty(RealEstateCompany company,
+    String propertyID, String streetAddress, String zoneID, Integer constructionYear,
+    Integer squareMetersArea, Integer totalFloors, Integer totalRooms,
+    Integer totalBathrooms, Integer baseRentPrice, Integer floorNumber){
+        if (company == null || !hasText(propertyID)) {
+            return "Invalid company or property ID.";
+        }
+
+        Property property - findProperty(company, propertyID);
+
+        if(property == null){
+            return "Property not found";
+        }
+
+        CityZone newZone = null;
+
+        if(hasText(zoneID)){
+            newZone = company.zoneIDs.get(zoneID);
+
+            if(newZone == null){
+                return "City zone not found";
+            }
+        }
+        if (squareMetersArea != null && squareMetersArea <= 0) {
+            return "Area must be greater than zero.";
+        }
+        if (totalRooms != null && totalRooms <= 0) {
+            return "Number of rooms must be greater than zero.";
+        }
+        if (totalBathrooms != null && totalBathrooms < 0) {
+            return "Number of bathrooms can not be negative.";
+        }
+         if (baseRentPrice != null && baseRentPrice < 0) {
+            return "Base rent cannot be negative.";
+        }
+
+        if(property instanceof House house){
+            if(constructionYear != null){
+                house.setConstructionYear(constructionYear);
+            }
+            if(totalFloors != null){
+                if(totalFloors <= 0){
+                    return "Number of floors must be greater than zero";
+                }
+                house.setTotalFloors(totalFloors);
+            }
+            if(newZone != null){
+                house.setZoneID(newZone);
+            }
+            if(squareMetersArea != null){
+                house.setSquareMetersArea(squareMetersArea);
+            }
+            if(totalRooms != null){
+                house.setTotalRooms(totalRooms);
+            }
+            if(totalBathrooms != null){
+                house.setTotalBathrooms(totalBathrooms);
+            }
+            if(baseRentPrice != null){
+                house.setBaseRentPrice(baseRentPrice);
+            }
+        }
+        else if(property instanceof Apartment apartment){
+            if(floorNumber != null) {
+                apartment.setFloorNumber(floorNumber);
+            }
+            if(newZone != null){
+                apartment.setCityZone(newZone);
+            }
+            if(squareMetersArea != null){
+                apartment.setSquareMetersArea(squareMetersArea);
+            }
+            if(totalRooms != null){
+                apartment.setTotalRooms(totalRooms);
+            }
+            if(totalBathrooms != null){
+                apartment.setTotalBathrooms(totalBathrooms);
+            }
+            if(baseRentPrice != null){
+                apartment.setBaseRentPrice(baseRentPrice);
+            }
+        }
+        if(hasText(streetAddress)){
+            property.setStreetAddress(streetAddress);
+        }
+        return "Property information updated successfully";
+    }
+    public static deleteProperty(RealEstateCompany company, String propertyID, boolean confirmed){
+        if (company == null || !hasText(propertyID)){
+            return "Invalid company or property ID";
+        }
+        Property property = findProperty(company, propertyID);
+
+        if(property == null){
+            return "Property not found";
+        }
+        if(!confirmed){
+            return "Property deletion cancelled";
+        }
+
+        if(property.getPropertyStatus() == PropertyStatus.RENTED || property.getPropertyStatus() == PropertyStatus.SOLD){
+            return "Can not delete a rented or sold property";
+        }
+
+        if(property instanceof House house){
+            company.houses.remove(house.getHouseID());
+
+            for(PropertyOwner owner : company.owners.values()){
+                if(owner.getHouses() != null){
+                    owner.getHouses().remove(house.getHouseID());
+                }
+            }
+        }
+        else if(property instanceof Apartment apartment){
+            for(Building building : company.buildings.values()){
+                if(building.getApartments() != null) {
+                    building.getApartments().remove(apartment.getUnitNumber());
+                }
+            }
+        }
+    company.properties.
+
+    return "Property deleted successfully";
     }
 }
 

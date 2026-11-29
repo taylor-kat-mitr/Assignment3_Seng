@@ -21,7 +21,8 @@ import model.Apartment;
 import model.Building;
 import model.PropertySale;
 import model.PropertyStatus;
-
+import model.ManagementFeatures;
+import model.Client;
 
 public class MainMenu {
 
@@ -1039,7 +1040,20 @@ public class MainMenu {
 
                 boolean confirmed = input.nextLine().trim().equalsIgnoreCase("Y");
                 boolean result = ManagementFeatures.deleteProperty(company, propertyID, confirmed);
+
+                System.out.println(result);
+            }else{
+                System.out.println("Invalid option");
             }
         }
-    }
-}   
+        private static Date readDate(InputHelper input, String description){
+            System.out.println("\n" + description);
+
+            int month = input.readInt("Month: ", 1, 12);
+            int day = input.readInt("Day: ", 1, 31);
+            int year = input.readInt("Year: ", 1, 9999);
+
+            return new Date(month, day, year);
+        }
+        private static Integer readOptionalInt()
+    }  
