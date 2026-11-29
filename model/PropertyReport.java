@@ -52,10 +52,10 @@ public class PropertyReport{
         int minBathrooms = input.readInt("Minimum amount of bathrooms: ", 0, 1000);
 
         //System.out.println("min Area (m2): ");
-        int minArea = input.readInt("Minimum area in square meters: ", 0, Double.MAX_VALUE);
+        int minArea = input.readInt("Minimum area in square meters: ", 0, 10000000);
 
         //think if isEMpty any of the variables
-        String appliedFilters = "Property type: " + type + "\n" + "Availability status: " + status + "\n"+ "CityZone" + zone + "\n" + "minPrice" + minPrice + "\n" + "maxPrice" + maxPrice + "\n"+ "min Rooms" + rooms + "\n" + "min Bathrooms" + bathrooms + "\n" + "min Area (m2): " + area + "\n";
+        String appliedFilters = "Property type: " + type + "\n" + "Availability status: " + status + "\n"+ "CityZone" + zone + "\n" + "minPrice" + minPrice + "\n" + "maxPrice" + maxPrice + "\n"+ "min Rooms" + minRooms + "\n" + "min Bathrooms" + minBathrooms + "\n" + "min Area (m2): " + minArea + "\n";
 
         System.out.println("Selected Filters: " + appliedFilters);
         //System.out.println("Confirm Search? (Y/N)");
@@ -113,7 +113,7 @@ public class PropertyReport{
             if(!zone.equalsIgnoreCase("All") && !pZone.equalsIgnoreCase(zone)) continue;
             if(pPrice < minPrice || pPrice > maxPrice) continue;
             
-            if(pRooms < MinRooms)continue;
+            if(pRooms < minRooms)continue;
             if(pBathrooms < minBathrooms) continue;
             if(pArea < minArea) continue;
 
