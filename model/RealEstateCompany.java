@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class RealEstateCompany{
     //Compartment 2: Attributes
-    private String companyName;
+    public String companyName;
     //private float standardFeePercentage;
 
     public Map<String, PropertyOwner> owners = new HashMap<>();
