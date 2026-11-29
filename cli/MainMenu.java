@@ -438,7 +438,7 @@ public class MainMenu {
         System.out.println("0. Exit");
 
         //InputHelper inputHelper = new InputHelper();
-        int option = readInt("select an option: ", 0, 2);
+        int option = input.readInt("select an option: ", 0, 2);
         //do{
             //option = readInteger("select an option: ");
             
@@ -480,7 +480,22 @@ public class MainMenu {
             System.out.println("Could not rent property" + e.getMessage());
             return;
         }
-        System.out.print("=====> House ID entered successfully\n");
+        House house = company.houses.get(houseID);
+
+        if (house.getPropertyStatus() != PropertyStatus.AVAILABLE) {
+            System.out.println("This house is not available.");
+            return;
+        }
+        PropertyRental rental = collectRentalDetails(input, company, houseID, tenantID, house.getOwnerID(), PropertyType.HOUSE);
+
+        if(rental == null){
+            return;
+        }
+        if(!confirm(input, "Confirm house rental?")){
+            System.out.println("Rental cancelled.");
+            return;
+        }
+        //System.out.print("=====> House ID entered successfully\n");
         
         Integer initialMonth = input.readInt("Month for today's date: ", 1, 12);
         Integer initialDay = input.readInt("Day for today's date: ", 1, 31);
@@ -521,7 +536,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm House Rental? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = input.readInteger("Select an option: ");
         
         switch(option){
             case 1:
@@ -604,7 +619,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Apartment Rental? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = input.readInteger("Select an option: ");
         
         switch(option){
             case 1:
@@ -628,7 +643,7 @@ public class MainMenu {
         //InputHelper inputHelper = new InputHelper();
         int option = readInt("select an option: ", 0, 2);
         //do{
-            option = readInteger("select an option: ");
+            //option = readInteger("select an option: ");
             
             switch (option){
                 case 1: 
