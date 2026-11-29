@@ -239,21 +239,27 @@ public class MainMenu {
         //     return;
         // }
         //register client after fields verified
-        
-        System.out.println("\n--- Confirm Tenant Registration? ---");
-        System.out.println("1. Yes");
-        System.out.println("2. No");
-        option = readInt("Select an option: ", 0, 2);
-        
-        switch(option){
-            case 1:
-                break;
-            case 2:
-                return;
+        if(!comfirm(input, "\n--- Confirm Tenant Registration? ---")){
+            System.out.println("Registration cancelled");
+            return;
         }
-
-        company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
-        System.out.println("=====> Tenant registered successfully");
+        // System.out.println("\n--- Confirm Tenant Registration? ---");
+        // System.out.println("1. Yes");
+        // System.out.println("2. No");
+        // option = readInt("Select an option: ", 0, 2);
+        
+        // switch(option){
+        //     case 1:
+        //         break;
+        //     case 2:
+        //         return;
+        // }
+        try {
+            company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, status, creditRatingScore, emergencyContact);
+            System.out.println("=====> Tenant registered successfully");
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete registration: " + e.getMessage());
+        }
     }
 
     public static void registerPropertyInputForm(InputHelper input, RealEstateCompany company){
@@ -268,18 +274,23 @@ public class MainMenu {
        // do{
             //option = readInteger("select an option: ");
             
-            switch (option){
-                case 1: 
-                    registerHouseInputForm(input, company);
-                    break;
-                case 2:
-                    registerApartmentInputForm(input, company);
-                    break;
-                case 0:
-                    System.out.println("Goodbye!");
-                    return;
-            }
+            // switch (option){
+            //     case 1: 
+            //         registerHouseInputForm(input, company);
+            //         break;
+            //     case 2:
+            //         registerApartmentInputForm(input, company);
+            //         break;
+            //     case 0:
+            //         System.out.println("Goodbye!");
+            //         return;
+            // }
         //}while (option <=0 );
+        if(option == 1){
+            registerHouseInputForm(input, company);
+        }else if(option == 2){
+            registerApartmentInputForm(input, company);
+        }
     }
 
     private static void registerHouseInputForm(InputHelper input, RealEstateCompany company){
