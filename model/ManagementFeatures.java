@@ -157,15 +157,25 @@ public class ManagementFeatures{
 
         if (agreements == null || agreements.isEmpty()) {
             report.append("No rental transactions have been recorded.\n");
-        } else {report.append("Rental transactions: ").append(agreements.size()).append("\n\n");
+        } else {
+            report.append("Rental transactions: ").append(agreements.size()).append("\n\n");
+
             for(Map.Entry<String, RentalAgreement> entry : agreements.entrySet()){
                 RentalAgreement agreement =entry.getValue();
 
                 if(agreement == null){continue;}
                 report.append("Agreement ID: ").append(entry.getKey()).append("\n");
+
+                report.append("Tenant ID : ").append(agreement.getTenantID()).append("\n");
+                report.append("Contract End Date : ").append(agreement.getContractEndDate()).append("\n");
+                report.append("Status : ").append(isAgreementActive() ? "Active" : "Expired").append("\n");
+                report.append("//////////////");
                 //removed a bunch because got hesistant if it supposed to be here or in main
-                return report.toString();
             }
+        }
+        report.append("\n Sales are not included cause the company does not currently store completed sales in a sales collection.\n");
+        report.append("***");
+        return report.toString();
     }
 //FR-07
 //estimated rent = property area * zone rate
@@ -203,11 +213,11 @@ public class ManagementFeatures{
         //it's 2 am and it;s a miracle it works. check after having sleep time
         Client client = (owner != null) ? owner : tenant;
 
-        if(owner != null){
-            client = owner;
-        }else{
-            client = tenant;
-        }
+        // if(owner != null){
+        //     client = owner;
+        // }else{
+        //     client = tenant;
+        // }
 
         if(hasText(email)){
             if(!email.contains("@") || !email.contains(".")){
@@ -363,7 +373,7 @@ public class ManagementFeatures{
             return "Invalid company or property ID.";
         }
 
-        Property property - findProperty(company, propertyID);
+        Property property = findProperty(company, propertyID);
 
         if(property == null){
             return "Property not found";
@@ -419,6 +429,9 @@ public class ManagementFeatures{
         }
         else if(property instanceof Apartment apartment){
             if(floorNumber != null) {
+                if(floorNumber < 0){
+                    return "Floor number can not be negative";
+                }
                 apartment.setFloorNumber(floorNumber);
             }
             if(newZone != null){
@@ -469,13 +482,28 @@ public class ManagementFeatures{
             }
         }
         else if(property instanceof Apartment apartment){
-            for(Building building : company.buildings.values()){
-                if(building.getApartments() != null) {
-                    building.getApartments().remove(apartment.getUnitNumber());
+            String buildingName = apartment.getBuildingName();
+            Building building = company.buildings.get(buildingName);
+
+            if (building != null && building.getApartments() != null) {
+                building.getApartments().remove(apartment.getUnitNumber());
+                if(building.getApartments().isEmpty()){
+                    company.buildings.remove(buildingName);
+
+                    for(PropertyOwner owner : company.owners.values()){
+                        if(owner.getBuildings() != null){
+                            owner.getBuildings().remove(buildingName);
+                        }
+                    }
                 }
             }
+            // for(Building building : company.buildings.values()){
+            //     if(building.getApartments() != null) {
+            //         building.getApartments().remove(apartment.getUnitNumber());
+            //     }
+            // }
         }
-    company.properties.
+    removeFromProperties(company, property);
 
     return "Property deleted successfully";
     }
