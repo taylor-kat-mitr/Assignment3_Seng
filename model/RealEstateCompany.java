@@ -18,7 +18,11 @@ public class RealEstateCompany{
     public Map<String, Property> properties = new HashMap<>();
     public Map<String, CityZone> zoneIDs = new HashMap<>();
     public Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
-    //public List<SaleTransaction> sales = new ArrayList<>();
+    
+    public Map<String, SaleTransaction> sales = new HashMap<>();
+    public Map<String, RentEstimate> rentEstimates = new HashMap<>();
+    public Map<String, Client> archivedClients = new HashMap<>();
+    public List<String> auditLog = new ArrayList<>();
 
     //Constructor
     public RealEstateCompany(String name){
