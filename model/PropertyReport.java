@@ -119,7 +119,8 @@ public class PropertyReport{
             if(pArea < minArea) continue;
 
             foundAny = true;
-            System.out.println(pType + " | " + id + " | " + p.getPropertyStatus() + " | " + pZone + " | " + pRooms + " | " + pBathrooms + " | " + pArea + " | " pPrice);
+            System.out.println(pType + " | " + id + " | " + p.getPropertyStatus() + " | " + pZone + " | " + pRooms + " | " + pBathrooms + " | " + pArea + " | " + pPrice);
+
         }
         if(!foundAny){
             System.out.println("No properties match your selected filters");
