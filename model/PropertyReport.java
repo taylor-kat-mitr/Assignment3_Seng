@@ -62,7 +62,7 @@ public class PropertyReport{
         String confirmation = input.readNonBlank("Confirm Search? (Y/N)");
         
         //maybe change to .equalsIgnoreCase("N")
-        if(!confirmation.trim()equalsIgnoreCase("Y")){
+        if(!confirmation.trim().equalsIgnoreCase("Y")){
             System.out.println("Search cancelled");
             return;
         }
