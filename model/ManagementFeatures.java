@@ -195,7 +195,7 @@ public class ManagementFeatures{
     }
 
 //FR-08
-    public static modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String address, String phone, String email, String bankAccount, String taxID, String payoutMethod, String commissionRate, String employment, Integer creditRating, String emergencyContact){
+    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String address, String phone, String email, String bankAccount, String taxID, String payoutMethod, String commissionRate, String employment, Integer creditRating, String emergencyContact){
         
         if(company == null || !hasText(clientID)){
             return "Invalid company or client ID";
@@ -362,7 +362,7 @@ public class ManagementFeatures{
 
 
 //FR-09
-    public static modifyProperty(RealEstateCompany company, String propertyID, String streetAddress, String zoneID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice, Integer floorNumber){
+    public static String modifyProperty(RealEstateCompany company, String propertyID, String streetAddress, String zoneID, Integer constructionYear, Integer squareMetersArea, Integer totalFloors, Integer totalRooms, Integer totalBathrooms, Integer baseRentPrice, Integer floorNumber){
         if (company == null || !hasText(propertyID)) {
             return "Invalid company or property ID.";
         }
@@ -449,7 +449,7 @@ public class ManagementFeatures{
         }
         return "Property information updated successfully";
     }
-    public static deleteProperty(RealEstateCompany company, String propertyID, boolean confirmed){
+    public static String deleteProperty(RealEstateCompany company, String propertyID, boolean confirmed){
         if (company == null || !hasText(propertyID)){
             return "Invalid company or property ID";
         }
