@@ -1002,7 +1002,7 @@ public class MainMenu {
                 baseRentPrice = readOptionalInt(input, "New Base Rent Price: ", 0, 100000000);
 
                 System.out.println("Confirm changes?");
-                boolean confirmed = input.readLine("(Y/N)": ).trim().equalsIgnoreCase("Y");
+                boolean confirmed = input.readLine("(Y/N): ").trim().equalsIgnoreCase("Y");
 
                 if(!confirmed){
                     System.out.println("Modification cancelled");
@@ -1071,7 +1071,7 @@ public class MainMenu {
                 return PaymentFrequency.valueof(value.trim().toUpperCase());
             }catch(IllegalArgumentException e){
                 System.out.println("Invalid payment frequency");
-                return
+                return;
             }
     }
         //private static Integer readOptionalInt()
