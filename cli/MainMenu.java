@@ -1,6 +1,6 @@
 package cli;
 
-import model.*;
+//import model.*;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.Map;
@@ -112,7 +112,7 @@ public class MainMenu {
         System.out.println("8. Modify/Delete Property");
         System.out.println("0. Exit");
     }
-    private static boolean confirm(IinputHelper input, String message){
+    private static boolean confirm(InputHelper input, String message){
         return input.readLine(message + " (Y/N): ").trim().equalsIgnoreCase("Y");
     }
     private static void registerClientInputForm(InputHelper input, RealEstateCompany company) {
@@ -128,10 +128,10 @@ public class MainMenu {
             
             switch (option){
                 case 1: 
-                    registerOwnerInputForm(inputHelper, company);
+                    registerOwnerInputForm(input, company);
                     break;
                 case 2:
-                    registerTenantInputForm(inputHelper, company);
+                    registerTenantInputForm(input, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
@@ -267,10 +267,10 @@ public class MainMenu {
             
             switch (option){
                 case 1: 
-                    registerHouseInputForm(inputHelper, company);
+                    registerHouseInputForm(input, company);
                     break;
                 case 2:
-                    registerApartmentInputForm(inputHelper, company);
+                    registerApartmentInputForm(input, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
@@ -416,10 +416,10 @@ public class MainMenu {
             
             switch (option){
                 case 1: 
-                    houseRentalInputForm(inputHelper, company);
+                    houseRentalInputForm(input, company);
                     break;
                 case 2:
-                    apartmentRentalInputForm(inputHelper, company);
+                    apartmentRentalInputForm(input, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
