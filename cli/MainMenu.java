@@ -1,5 +1,6 @@
 package cli;
 
+import model.*;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.Map;
@@ -31,8 +32,10 @@ public class MainMenu {
     
 
     public static void main(String[] args) {
-        InputHelper inputHelper = new InputHelper();
+        try(InputHelper inputHelper = new InputHelper()){
+
         company = new RealEstateCompany("RealEstateCompany");
+
         System.out.println("initialized");
         initializeZoneIDs(company);
         initializeOwners(company);
@@ -93,7 +96,7 @@ public class MainMenu {
             inputHelper.readLine("Press Enter to continue...");
 
         } while (option != 0);
-        input.close();
+    }
     }
 
     private static void displayMenu() {
@@ -109,17 +112,19 @@ public class MainMenu {
         System.out.println("8. Modify/Delete Property");
         System.out.println("0. Exit");
     }
-
+    private static boolean confirm(IinputHelper input, String message){
+        return input.readLine(message + " (Y/N): ").trim().equalsIgnoreCase("Y");
+    }
     private static void registerClientInputForm(InputHelper input, RealEstateCompany company) {
         System.out.println("\n--- Select Stakeholder Role ---");
         System.out.println("1. Register owner");
         System.out.println("2. Register tenant");
         System.out.println("0. Exit");
 
-        InputHelper inputHelper = new InputHelper();
-        int option = -1;
-        do{
-            option = readInteger("select an option: ");
+        //InputHelper inputHelper = new InputHelper();
+        int option = input.readInt("select an option: ", 0, 2);
+        //do{
+            //option = readInteger("select an option: ");
             
             switch (option){
                 case 1: 
@@ -132,13 +137,13 @@ public class MainMenu {
                     System.out.println("Goodbye!");
                     return;
             }
-        }while (option <=0 );
+       // }while (option <=0 );
     }
 
-    private static void registerOwnerInputForm(InputHelper input, RealEstateCompany EstateCompany){
+    private static void registerOwnerInputForm(InputHelper input, RealEstateCompany company){
         //prints out requests for values user needs to enter to be able to register owner
-        int option;
-        registerClient currentRegisterClient = null;
+        //int option;
+        
         
 
         System.out.println("\n--- Register Owner ---");
@@ -153,6 +158,8 @@ public class MainMenu {
         String preferredPayoutMethod = input.readNonBlank("Preferred Payout Method: ");
         String commissionAgreementRate = input.readNonBlank("Commission Agreement Rate: ");
 
+        registerClient currentRegisterClient = null;
+
         try {
             //calls verifyFields withing the EstateCompanyClass
             currentRegisterClient = company.registerClient(personID, firstName, lastName, primaryAddress, phoneNumber, 
@@ -161,20 +168,32 @@ public class MainMenu {
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register owner: " + ex.getMessage());
+            return;
         }
         //register client after fields verified
-        
-        System.out.println("\n--- Confirm Owner Registration? ---");
-        System.out.println("1. Yes");
-        System.out.println("2. No");
-        option = readInteger("Select an option: ");
-        
-        switch(option){
-            case 1:
-                break;
-            case 2:
-                return;
+        if (!confirm(input, "Confirm owner registration?")) {
+            System.out.println("Registration cancelled.");
+            return;
         }
+        try{
+            company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
+            System.out.println("Owner registered successfully");
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete registration: " + e.getMessage());
+        }
+    
+
+        // System.out.println("\n--- Confirm Owner Registration? ---");
+        // System.out.println("1. Yes");
+        // System.out.println("2. No");
+        // option = readInt("Select an option: ", 0, 2);
+        
+        // switch(option){
+        //     case 1:
+        //         break;
+        //     case 2:
+        //         return;
+        // }
 
         company.registerClient(currentRegisterClient, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         System.out.println("=====> Owner registered successfully");
@@ -192,16 +211,16 @@ public class MainMenu {
         String primaryAddress = input.readNonBlank("Primary Address: ");
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
-        String employmentStatus = input.readNonBlank("Employment Status: ");
+        //String employmentStatus = input.readNonBlank("Employment Status: ");
+        EmploymentStatus status;
         try {
-            status = EmploymentStatus.valueOf(employmentStatus);
+            status = EmploymentStatus.valueOf(input.readNonBlank("Employment Status: ").trim().toUpperCase());
         }catch (IllegalArgumentException e){
             System.out.println("Invalid entry for Employment Status - Could not register successfully");
             return;
         }
         Integer creditRatingScore = input.readInt("Credit Rating Score: ", 0, 100);
         String emergencyContact = input.readNonBlank("Emergency Contact: ");
-        
        
         try {
             //calls verifyFields withing the EstateCompanyClass
@@ -210,13 +229,18 @@ public class MainMenu {
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register tenant: " + ex.getMessage());
+            return;
         }
+        // if (!confirm(input, "Confirm tenant registration?")) {
+        //     System.out.println("Registration cancelled.");
+        //     return;
+        // }
         //register client after fields verified
         
         System.out.println("\n--- Confirm Tenant Registration? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -236,10 +260,10 @@ public class MainMenu {
         System.out.println("2. Register Apartment");
         System.out.println("0. Exit");
 
-        InputHelper inputHelper = new InputHelper();
-        int option = -1;
-        do{
-            option = readInteger("select an option: ");
+        //InputHelper inputHelper = new InputHelper();
+        int option = input.readInt("select an option: ", 0, 2);
+       // do{
+            //option = readInteger("select an option: ");
             
             switch (option){
                 case 1: 
@@ -252,7 +276,7 @@ public class MainMenu {
                     System.out.println("Goodbye!");
                     return;
             }
-        }while (option <=0 );
+        //}while (option <=0 );
     }
 
     private static void registerHouseInputForm(InputHelper input, RealEstateCompany company){
@@ -305,7 +329,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm House Registration? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -366,7 +390,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Apartment Registration? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -385,10 +409,10 @@ public class MainMenu {
         System.out.println("2. Rent Apartment");
         System.out.println("0. Exit");
 
-        InputHelper inputHelper = new InputHelper();
-        int option = -1;
-        do{
-            option = readInteger("select an option: ");
+        //InputHelper inputHelper = new InputHelper();
+        int option = readInt("select an option: ", 0, 2);
+        //do{
+            //option = readInteger("select an option: ");
             
             switch (option){
                 case 1: 
@@ -401,7 +425,7 @@ public class MainMenu {
                     System.out.println("Goodbye!");
                     return;
             }
-        }while (option <=0 );
+        //}while (option <=0 );
     }
     public static void houseRentalInputForm(InputHelper input, RealEstateCompany company){
         //Scanner scanner = new Scanner(System.in);
@@ -573,9 +597,9 @@ public class MainMenu {
         System.out.println("2. Buy Apartment");
         System.out.println("0. Exit");
 
-        InputHelper inputHelper = new InputHelper();
-        int option = -1;
-        do{
+        //InputHelper inputHelper = new InputHelper();
+        int option = readInt("select an option: ", 0, 2);
+        //do{
             option = readInteger("select an option: ");
             
             switch (option){
@@ -589,7 +613,7 @@ public class MainMenu {
                     System.out.println("Goodbye!");
                     return;
             }
-        }while (option <=0 );
+        //}while (option <=0 );
     }
 
     public static void houseSaleInputForm(InputHelper input, RealEstateCompany company){
@@ -629,7 +653,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Finances? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        Integer option = readInteger("Select an option: ");
+        Integer option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -641,7 +665,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Property Sale and Ownership Transfer?");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -696,7 +720,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Finances? ---");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        Integer option = readInteger("Select an option: ");
+        Integer option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -708,7 +732,7 @@ public class MainMenu {
         System.out.println("\n--- Confirm Property Sale and Ownership Transfer?");
         System.out.println("1. Yes");
         System.out.println("2. No");
-        option = readInteger("Select an option: ");
+        option = readInt("Select an option: ", 0, 2);
         
         switch(option){
             case 1:
@@ -773,15 +797,17 @@ public class MainMenu {
         company.setBuildings(buildings);
     }
 
-    private static int readInteger(String message) {
-        while (true) {
-            try {
-                System.out.print(message);
-                return Integer.parseInt(input.nextLine());
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid integer.");
-            }
-        }
+    private static int readInteger(InputHelper input, String message) {
+        // while (true) {
+        //     try {
+        //         System.out.print(message);
+        //         return Integer.parseInt(input.nextLine());
+        //     } catch (NumberFormatException e) {
+        //         System.out.println("Please enter a valid integer.");
+        //     }
+        // }
+
+        return input.readInt(message, 0, Integer.MAX_VALUE);
     }
 
     private static double readDouble() {
