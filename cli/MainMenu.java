@@ -402,27 +402,34 @@ public class MainMenu {
         try{
             company.verifyPersonID(currentRegisterProperty, ownerID);
         }catch(IllegalArgumentException ex){
-            System.out.println("Could not register apartment: " + ex.getMessage());
+            System.out.println("Invalid owner: " + ex.getMessage());
             return;
         }
-        System.out.println("=====> personID verified as unique");
-        //register client after fields verified
+        // System.out.println("=====> personID verified as unique");
+        // //register client after fields verified
         
-        System.out.println("\n--- Confirm Apartment Registration? ---");
-        System.out.println("1. Yes");
-        System.out.println("2. No");
-        option = readInt("Select an option: ", 0, 2);
+        // System.out.println("\n--- Confirm Apartment Registration? ---");
+        // System.out.println("1. Yes");
+        // System.out.println("2. No");
+        // option = readInt("Select an option: ", 0, 2);
         
-        switch(option){
-            case 1:
-                break;
-            case 2:
-                return;
+        // switch(option){
+        //     case 1:
+        //         break;
+        //     case 2:
+        //         return;
+        // }
+        if (!confirm(input, "Confirm apartment registration?")) {
+            System.out.println("Registration cancelled.");
+            return;
         }
-
-        company.registerProperty(ownerID, currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
-        System.out.println(company.getBuildings());
-        System.out.println("=====> Apartment registered successfully");
+        try{
+            company.registerProperty(ownerID, currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
+            System.out.println(company.getBuildings());
+            System.out.println("=====> Apartment registered successfully");
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not register apartment: " + e.getMessage());
+        }
     }
     public static void propertyRentalInputForm(InputHelper input, RealEstateCompany company){
         System.out.println("\n--- Select Property Type to Rent ---");
