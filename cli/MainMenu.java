@@ -810,7 +810,7 @@ public class MainMenu {
     }
 }
 
-    private static void estimateRentInputForm(){
+    private static void estimateRentInputForm(InputHelper input){
         System.out.println("***Estimate Rent***");
         System.out.println("1. House");
         System.out.println("2. Apartment");
@@ -821,29 +821,28 @@ public class MainMenu {
 
         if(choice = 1){
             System.out.println("Enter House ID: ");
-            String houseID = input.nextLine().trim();
+            //String houseID = input.nextLine().trim();
 
             property = company.houses.get(houseID);
         }else if(choice == 2){
-            System.out.println("Enter Building Name: ");
-            String buildingName = input.nextLine().trim();
-
-            System.out.println("Enter Unit Number: ");
-            String unitNumber = input.nextLine().trim();
-
+            //System.out.println("Enter Building Name: ");
+            //String buildingName = input.nextLine().trim();
+            input.readNonBlank("Building Name: ");
+            //System.out.println("Enter Unit Number: ");
+            //String unitNumber = input.nextLine().trim();
+            input.readNonBlank("Unit Number: ");
             if(company.buildings.containsKey(buildingName)){
 
                 property = company.buildings.get(buildingName).getApartments().get(unitNumber);
             }
+        }if(property == null){
+            System.out.println("Property not found.");
+            return;
         }else{
             System.out.println("Invalid option");
             return;
         }
 
-        if(property == null){
-            System.out.println("Property not found.");
-            return;
-        }
         try{
             double estimatedRent = ManagementFeatures.estimateRentAndManagementCosts(property);
 
@@ -853,107 +852,28 @@ public class MainMenu {
         }
     }
 
-    private static void modeifyDeleteClientInputForm(){
+    private static void modifyDeleteClientInputForm(InputHelper input){
         System.out.println("***Modify/Delete Client***");
         
         System.out.println("Enter client ID: ");
-        String clientID = scanner.nextLine().trim();
+        //String clientID = scanner.nextLine().trim();
         //find client
-        System.out.println("1. Modify Client");
-        System.out.println("2. Delte Client");
-        
         PropertyOwner owner = company.owners.get(clientID);
         Tenant tenant = company.tenants.get(clientID);
 
-        int choice = readInteger("Select an option: ");
+        if(owner == null && tenant == null){
+            System.out.println("Client not found");
+            return;
+        }
+
+        System.out.println("1. Modify Client");
+        System.out.println("2. Delte Client");
+
+        int choice = input.readInt("Select an option: ", 1, 2);
 
         if(choice = 1){
-            System.out.println("Enter new information");
-            System.out.println("Leave a field empty to keep its current value");
-
-            System.out.println("First Name: ");
-            String firstName = scanner.nextLine().trim();
-            if(!firstName.isEmpty()){
-                client.setFirstName(firstName);
-            }
-
-            System.out.println("New Last Name: ");
-            String lasttName = scanner.nextLine().trim();
-            if(!lastName.isEmpty()){
-                client.setLastName(lastName);
-            }
-
-            System.out.println("New Address: ");
-            String address = scanner.nextLine().trim();
-            if(!address.isEmpty()){
-                client.setPrimaryAddress(address);
-            }
-
-            System.out.println("New phone number: ");
-            String phone = scanner.nextLine().trim();
-            if(!phone.isEmpty()){
-                client.setPhoneNumber(phone);
-            }
-
-            System.out.println("New email: ");
-            String email = scanner.nextLine().trim();
-            if(!email.isEmpty()){
-                client.setEmailAddress(email);
-            }
-            //if == owner than do the owner fileds else do the tenant fields
-            if(owner != null){
-                System.out.println("New bank account number: ");
-                String bank = scanner.nextLine().trim();
-                if(!bank.isEmpty()){
-                    client.setBankAccountNo(bank);
-                }
-
-                System.out.println("New tax ID: ");
-                String tax = scanner.nextLine().trim();
-                if(!tax.isEmpty()){
-                    client.setTaxID(tax);
-                }
-
-                System.out.println("New preferred paying method: ");
-                String paying = scanner.nextLine().trim();
-                if(!paying.isEmpty()){
-                    client.setPreferredPayotMethod(paying);
-                }
-
-                System.out.println("New commission agreement rate: ");
-                String commission = scanner.nextLine().trim();
-                if(!commission.isEmpty()){
-                    client.setCommissionAgreementRate(commission);
-                }
-            }
-            if (tenant != null){
-                System.out.println("New employment status: ");
-                String employment = scanner.nextLine().trim();
-                if(!employment.isEmpty()){
-                    try{
-                    tenant.setEmploymentStatus(EmploymentStatus.valueOf(employment.toUpperCase()));
-                    }catch(IllegalArgumentException e){
-                        System.out.println("Invalid Employment status. keeping the previous value");
-                    }
-                }
-
-                System.out.println("New credit rating score: ");
-                String credit = scanner.nextLine().trim();
-                if(!credit.isEmpty()){
-                    try{
-                    tenant.setCreditRatingScore(Ineger.parseInt(credit));
-                    }catch(NumberFormatException e){
-                        System.out.println("Invalid number. keeping the previous value");
-                    }
-                }
-
-                System.out.println("New emergency contact: ");
-                String contact = scanner.nextLine().trim();
-                if(!contact.isEmpty()){
-                    tenant.setEmergencyContact(contact);
-                }
-            }//end tenant
-            System.out.println("Client information updated successfully");
+            modifyClientForm(input, clientID, owner, tenant);
+            
         //switch(2)DELETE CLIENT
         }else if(choice.equals("2")){
             System.out.println("Are you sure that you want to delete this client? (Y/N) ");
@@ -963,69 +883,126 @@ public class MainMenu {
                     return;
                 }
 
-                String result = ManagementFeatures.modifyClient(company, clientID, firstName, lastName, address, phone, email, bankAccount, taxID, payoutMethod, commissionRate, employment, creditRating, emergencyContact);
+                String result = ManagementFeatures.deleteClient(company, clientID, confirmed);
                 System.out.println(result);
 
-
-                if(owner != null){
-                    boolean ownsHouses = (owner.getHouses() != null && !owner.getHouses().isEmpty());
-
-                    boolean ownsBuildings = (owner.getBuildings() != null && !owner.getBuildings().isEmpty());
-
-                    if(ownsHouses || ownsBuildings){
-                        System.out.println("Can not delete this owner. They still own properties");
-                        return;
-                    }
-                    //if owners are empty - delete
-                    company.owners.remove(clientID);
-                }//owner != null
-                if(tenant != null){
-                    //check for active agreement is needed?
-                    for(RentalAgreement agreement : company.getRentalAgreement().values()){
-                        if(agreement.getTenantID().equals(clientID) && ){
-                            System.out.println("Can not delete this tenant. they have an active rental agreement");
-                            return;
-                        }
-                    }
-                    company.tenants.remove(clientID);
-                }
-            System.out.println("Client deleted successfully");
-        }//end choice 2
-        else{
-            System.out.println("Invalid option");
         }
+    }
 
-        }
+    private static void modifyClientForm(InputHelper input, String clientID, PropertyOwner owner, Tenant tenant){
+         System.out.println("Leave a field empty to keep its current value");
 
-        private static void mmodifyDeletePropertyInputForm(){
+            String firstName = input.readLine("New First Name: ").trim();
+
+            String lastName = input.readLine("New Last Name: ").trim();
+
+            String address = input.readLine("New Address: ").trim();
+
+            String phone = input.readLine("New phone number: ").trim();
+
+            String email = input.readLine("New email: ").trim();
+
+            String bankAccount = null;
+            String taxID = null;
+            String payoutMethod = null;
+            String commissionRate = null;
+
+            String employment = null;
+            Integer creditRating = null;
+            String emergencyContact = null;
+
+             //if == owner than do the owner fileds else do the tenant fields
+            if(owner != null){
+                String bankAccount = input.readLine("New bank account number: ").trim();
+
+                String taxID = input.readLine("New tax ID: ").trim();
+
+                String payoutMethod = input.readLine("New preferred paying method: ").trim();
+
+                String commissionRate = input.readLine("New commission agreement rate: ").trim();
+            }
+            if (tenant != null){
+                String employment = input.readLine("New employment status: ").trim();
+
+                String creditRating = input.readOptionalInt(input, "New credit rating score: ", 0, 100).trim();
+
+                String emergencyContact = input.readLine("New emergency contact: ").trim();
+            }//end tenant
+            System.out.println("Confirm Changes?");
+            boolean confirmed = input.readLine("(Y/N): ").trim().equalsIgnoreCase("Y");
+
+            if(!confirmed){
+                System.out.println("Modification cancelled");
+                return;
+            }
+            String result = ManagementFeatures.modifyClient(company, clientID, firstName, lastName, address, phone, email, bankAccount, taxID, payoutMethod, commissionRate, employment, creditRating, emergencyContact);
+
+            System.out.println(result);
+    }
+
+    private static void modifyDeletePropertyInputForm(InputHelper input){
 
             System.out.println("***Modify/Delete Property***");
 
             System.out.println("For a house, enter its House ID;");
             System.out.println("For an apartment, enter BuildingName#UnitNumber");
 
-            System.out.println("Enter Property ID: ");
-            String propertyID = input.nextLine().trim();
+            String propertyID = input.readNonBlank("Enter Property ID: ");
 
             System.out.println("1. Modify Client");
             System.out.println("2. Delte Client");
 
-            int choice = readInteger("Select an option: ");
+            int choice = input.readInt("Select an option: ", 1, 2);
 
             if(choice == 1){
+                
+                modifyPropertyForm(input, propertyID);
+
+            }else{
+                //System.out.println("Are you sure you want to delete this property? (Y/N)");
+
+                boolean confirmed = input.readLine("Are you sure you want to delete this property? (Y/N)").trim().equalsIgnoreCase("Y");
+                boolean result = ManagementFeatures.deleteProperty(company, propertyID, confirmed);
+
+                System.out.println(result);
+            }
+    }
+
+    private static void modifyPropertyForm(InputHelper input, String propertyID){
                 System.out.println("Enter new property information");
                 System.out.println("Leave a field empty to keep its current value");
 
-                System.out.print("Street Address: ");
-                String streetAddress = input.nextLine().trim();
+                String streetAddress = input.readLine("Street Address: ").trim();
 
-                System.out.print("Zone ID: ");
-                String zoneID = input.nextLine().trim();
+                String zoneID = input.readLine("Zone ID: ").trim();
 
-                Integer constructionYear = 
+                Integer constructionYear = null;
+                Integer squareMetersArea = null;
+                Integer totalFloors = null;
+                Integer totalRooms = null;
+                Integer totalBathrooms = null;
+                Integer baseRentPrice = null;
+                Integer floorNumber = null;
 
-                System.out.println("Confirm changes? (Y/N)");
-                boolean confirmed = input.nextLine().trim().equalsIgnoreCase("Y");
+                Property property = findPropertyForMenu(propertyID);
+
+                if(property == null){
+                    System.out.println("Property not found");
+                    return;
+                }
+                if(property instanceof House){
+                    constructionYear = readOptionalInt(input, "New Construction Year: ", 1, 2026);
+                    totalFloors = readOptionalInt(input, "New Total Floors: ", 1, 100);
+                }else if(property instaceof Apartment){
+                    floorNumber = readOptionalInt(input, "New Floor Number: ", 0, 100);
+                }
+                squareMetersArea = readOptionalInt(input, "New Square Meters Area: ", 1, 100000);
+                totalRooms = readOptionalInt(input, "New Total Rooms: ", 1, 100);
+                totalBathrooms = readOptionalInt(input, "New Total Bathrooms: ", 1, 100);
+                baseRentPrice = readOptionalInt(input, "New Base Rent Price: ", 0, 100000000);
+
+                System.out.println("Confirm changes?");
+                boolean confirmed = input.readLine("(Y/N)": ).trim().equalsIgnoreCase("Y");
 
                 if(!confirmed){
                     System.out.println("Modification cancelled");
@@ -1034,19 +1011,51 @@ public class MainMenu {
 
                 String result = ManagementFeatures.modifyProperty(company, propertyID, streetAddress, zoneID, constructionYear, squareMetersArea, totalFloors, totalRooms, totalBathrooms, baseRentPrice, floorNumber);
                 System.out.println(result);
+    }
 
-            }else if(choice == 2){
-                System.out.println("Are you sure you want to delete this property? (Y/N)");
+    private static Property findPropertyForMenu(String propertyID){
+        if(company.houses.containsKey(propertyID)){
+            return ompany.houses.get(propertyID);
+        }
+        //because it was previously defined that property ID is building name + # + unit number = if propertyID will be split at # we can get both
+        if(propertyID.contains("#")){
+            String[] parts = propertyID.split("#", 2);
 
-                boolean confirmed = input.nextLine().trim().equalsIgnoreCase("Y");
-                boolean result = ManagementFeatures.deleteProperty(company, propertyID, confirmed);
+            if(parts.length == 2){
+                String buildingName = parts[0];
+                String unitNumber = parts[1];
 
-                System.out.println(result);
-            }else{
-                System.out.println("Invalid option");
+                Building building = company.buildings.get(buildingName);
+
+                if(building != null){
+                    return building.getApartments().get(unitNumber);
+                }
             }
         }
-        private static Date readDate(InputHelper input, String description){
+        return null;
+    }
+
+    private static Integer readOptionalInt(InputHelper input, String prompt, int min, int max){
+        while(true){
+            String value = input.readLine(prompt).trim();
+
+            if(value.isEmpty()){
+                return null;
+            }
+            try{
+                int number = Integer.parseInt(value);
+
+                if(number >= min && number <= max){
+                    return number;
+                }
+                System.out.println("Enter a number between "+ min + " and " + max);
+            }catch(NumberFormatException e){
+                System.out.println("Please enter a whole number");
+            }
+        }
+    }
+
+    private static Date readDate(InputHelper input, String description){
             System.out.println("\n" + description);
 
             int month = input.readInt("Month: ", 1, 12);
@@ -1054,6 +1063,16 @@ public class MainMenu {
             int year = input.readInt("Year: ", 1, 9999);
 
             return new Date(month, day, year);
-        }
-        private static Integer readOptionalInt()
+    }
+
+    private static PaymentFrequency readPaymentFrequency(InputHelper input){
+            String value = input.readNonBlank("Payment Frequency (MONTHLY, etc.): ");
+            try{
+                return PaymentFrequency.valueof(value.trim().toUpperCase());
+            }catch(IllegalArgumentException e){
+                System.out.println("Invalid payment frequency");
+                return
+            }
+    }
+        //private static Integer readOptionalInt()
     }  
