@@ -27,7 +27,7 @@ import model.Client;
 public class MainMenu {
 
     public static RealEstateCompany company;
-    private static Scanner input = new Scanner(System.in);
+    //private static Scanner input = new Scanner(System.in);
     
 
     public static void main(String[] args) {
@@ -48,7 +48,7 @@ public class MainMenu {
         do {
             displayMenu();
 
-            option = readInteger("Select an option: ");
+            option = inputHelper.readInt("Select an option: ", 0, 8);
 
             switch (option) {
                 case 1:
@@ -70,13 +70,13 @@ public class MainMenu {
                     System.out.println(ManagementFeatures.transactionReport(company));
                     break;
                 case 6:
-                    estimateRentInputForm();
+                    estimateRentInputForm(inputHelper);
                     break;
                 case 7:
-                    modifyDeleteClientInputForm();
+                    modifyDeleteClientInputForm(inputHelper);
                     break;
                 case 8:
-                    modifyDeletePropertyInputForm();
+                    modifyDeletePropertyInputForm(inputHelper);
                     break;
                 case 9:
                     System.out.println("call method here");
@@ -89,8 +89,8 @@ public class MainMenu {
                     System.out.println("====== Invalid option - Please try again ======");
                     break;
             }
-            System.out.println("Press Enter to continue...");
-            input.nextLine();
+            //System.out.println("Press Enter to continue...");
+            inputHelper.readLine("Press Enter to continue...");
 
         } while (option != 0);
         input.close();
@@ -815,7 +815,7 @@ public class MainMenu {
         System.out.println("1. House");
         System.out.println("2. Apartment");
 
-        int choice = readInteger("Select property type: ");
+        int choice = input.readInt("Select property type: ", 1, 2);
 
         Property property = null;
 
@@ -827,22 +827,18 @@ public class MainMenu {
         }else if(choice == 2){
             //System.out.println("Enter Building Name: ");
             //String buildingName = input.nextLine().trim();
-            input.readNonBlank("Building Name: ");
+            String buildingName = input.readNonBlank("Building Name: ");
             //System.out.println("Enter Unit Number: ");
             //String unitNumber = input.nextLine().trim();
-            input.readNonBlank("Unit Number: ");
-            if(company.buildings.containsKey(buildingName)){
+            String unitNumber = input.readNonBlank("Unit Number: ");
 
+            if(company.buildings.containsKey(buildingName)){
                 property = company.buildings.get(buildingName).getApartments().get(unitNumber);
             }
         }if(property == null){
             System.out.println("Property not found.");
             return;
-        }else{
-            System.out.println("Invalid option");
-            return;
         }
-
         try{
             double estimatedRent = ManagementFeatures.estimateRentAndManagementCosts(property);
 
@@ -875,13 +871,8 @@ public class MainMenu {
             modifyClientForm(input, clientID, owner, tenant);
             
         //switch(2)DELETE CLIENT
-        }else if(choice.equals("2")){
-            System.out.println("Are you sure that you want to delete this client? (Y/N) ");
-                String confirmation = scanner.nextLine().trim();
-                if(!confirmation.equalsIgnoreCase("Y")){
-                    System.out.println("Deleting cancelled");
-                    return;
-                }
+        }else{
+            boolean confirmed = input.readLine("Are you sure that you want to delete this client? (Y/N) ").trim().equalsIgnoreCase("Y");
 
                 String result = ManagementFeatures.deleteClient(company, clientID, confirmed);
                 System.out.println(result);
@@ -913,20 +904,20 @@ public class MainMenu {
 
              //if == owner than do the owner fileds else do the tenant fields
             if(owner != null){
-                String bankAccount = input.readLine("New bank account number: ").trim();
+                bankAccount = input.readLine("New bank account number: ").trim();
 
-                String taxID = input.readLine("New tax ID: ").trim();
+                taxID = input.readLine("New tax ID: ").trim();
 
-                String payoutMethod = input.readLine("New preferred paying method: ").trim();
+                payoutMethod = input.readLine("New preferred paying method: ").trim();
 
-                String commissionRate = input.readLine("New commission agreement rate: ").trim();
+                commissionRate = input.readLine("New commission agreement rate: ").trim();
             }
             if (tenant != null){
-                String employment = input.readLine("New employment status: ").trim();
+                employment = input.readLine("New employment status: ").trim();
 
-                String creditRating = input.readOptionalInt(input, "New credit rating score: ", 0, 100).trim();
+                creditRating = input.readOptionalInt(input, "New credit rating score: ", 0, 100).trim();
 
-                String emergencyContact = input.readLine("New emergency contact: ").trim();
+                emergencyContact = input.readLine("New emergency contact: ").trim();
             }//end tenant
             System.out.println("Confirm Changes?");
             boolean confirmed = input.readLine("(Y/N): ").trim().equalsIgnoreCase("Y");
@@ -949,8 +940,8 @@ public class MainMenu {
 
             String propertyID = input.readNonBlank("Enter Property ID: ");
 
-            System.out.println("1. Modify Client");
-            System.out.println("2. Delte Client");
+            System.out.println("1. Modify Property");
+            System.out.println("2. Delte Property");
 
             int choice = input.readInt("Select an option: ", 1, 2);
 
@@ -1015,7 +1006,7 @@ public class MainMenu {
 
     private static Property findPropertyForMenu(String propertyID){
         if(company.houses.containsKey(propertyID)){
-            return ompany.houses.get(propertyID);
+            return company.houses.get(propertyID);
         }
         //because it was previously defined that property ID is building name + # + unit number = if propertyID will be split at # we can get both
         if(propertyID.contains("#")){
@@ -1068,10 +1059,10 @@ public class MainMenu {
     private static PaymentFrequency readPaymentFrequency(InputHelper input){
             String value = input.readNonBlank("Payment Frequency (MONTHLY, etc.): ");
             try{
-                return PaymentFrequency.valueof(value.trim().toUpperCase());
+                return PaymentFrequency.valueOf(value.trim().toUpperCase());
             }catch(IllegalArgumentException e){
                 System.out.println("Invalid payment frequency");
-                return;
+                return null;
             }
     }
         //private static Integer readOptionalInt()
