@@ -265,7 +265,7 @@ public class PropertyManagement {
         }
     }
 
-    private statis void removeApartmentFromBuilding(RealEstateCompany company, Apartment apartment){
+    private static void removeApartmentFromBuilding(RealEstateCompany company, Apartment apartment){
         if (company.buildings == null) {
             return;
         }
