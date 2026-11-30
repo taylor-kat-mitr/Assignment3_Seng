@@ -35,7 +35,7 @@ public class PropertyManagement {
         }
 
         //Apartment ID must use buildingName#unitNumber
-        int separator = id.kastIndexOf('#');
+        int separator = id.lastIndexOf('#');
 
         if(separator <= 0 || separator == id.length() -1){return null;}
         //splits String into two; couldn't think how to do that differently
@@ -228,7 +228,7 @@ public class PropertyManagement {
             if (company.properties != null) {
                 java.util.Iterator<Map.Entry<String, Property>> iterator = company.properties.entrySet().iterator();
                 while(iterator.hasNext()){
-                    Map.Entry<tring, Property> entry = iterator.next();
+                    Map.Entry<String, Property> entry = iterator.next();
                     if(entry.getValue() == property){
                         iterator.remove();
                     }
