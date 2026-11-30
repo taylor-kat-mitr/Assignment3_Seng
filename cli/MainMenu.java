@@ -58,10 +58,10 @@ public class MainMenu {
                     System.out.println("call method here");
                     break;
                 case 8:
-                    FR8(InputHelper input, RealEstateCompany company);
+                    FR8(input, company);
                     break;
                 case 9:
-                    FR9(InputHelper input, RealEstateCompany company);
+                    FR9(input, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");

@@ -224,20 +224,17 @@ public class PropertyManagement {
         if (property instanceof Apartment apartment) {
             removeApartmentFromBuilding(company, apartment);
         }   
-            List<KeyType> keysToRemove = newArrayList<>();
-
             // Remove the house from its owner's records.
-            if (company.owners != null) {
+            if (company.properties != null) {
                 java.util.Iterator<Map.Entry<String, Property>> iterator = company.properties.entrySet().iterator();
                 while(iterator.hasNext()){
                     Map.Entry<tring, Property> entry = iterator.next();
-
                     if(entry.getValue() == property){
                         iterator.remove();
                     }
                 }
             }
-        removeFromProperties(company, property);
+        //removeFromProperties(company, property);
 
         return "Property deleted successfully.";
     }
