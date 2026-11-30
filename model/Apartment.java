@@ -3,6 +3,7 @@ package model;
 public class Apartment extends Building{
     private String ownerID;
     private String unitNumber;
+    private CityZone cityZone;
     private Integer floorNumber;
     private Integer squareMetersArea;
     private Integer totalRooms;
@@ -38,6 +39,7 @@ public class Apartment extends Building{
             throw new IllegalArgumentException("Base rent price cannot be empty");
         }
         this.ownerID = ownerID;
+        this.cityZone = cityZone;
         this.unitNumber = unitNumber;
         this.floorNumber = floorNumber;
         this.squareMetersArea = squareMetersArea;
@@ -49,6 +51,9 @@ public class Apartment extends Building{
     //getters
     public String getOwnerID(){
         return this.ownerID;
+    }
+    public CityZone getCityZone(){
+        return this.cityZone;
     }
     public String getBuildingName(){
         return this.buildingName;

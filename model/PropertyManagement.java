@@ -1,5 +1,5 @@
 //FR-09
-
+package model;
 import java.util.Map;
 
 public class PropertyManagement {

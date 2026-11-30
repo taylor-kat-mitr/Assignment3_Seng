@@ -98,7 +98,7 @@ public class ManagementFeatures{
                 break;
             }
         }
-        if(PropertyID != null){
+        if(propertyID != null){
             company.properties.remove(propertyID);
         }
     }
@@ -165,10 +165,13 @@ public class ManagementFeatures{
 
                 if(agreement == null){continue;}
                 report.append("Agreement ID: ").append(entry.getKey()).append("\n");
-
+                
+                //note from diego
+                //instead of seeing if the agreement status is active you need to get the property from the agreement and check its status
+                //update I think I fixed it it just needs agreement passed as an argument
                 report.append("Tenant ID : ").append(agreement.getTenantID()).append("\n");
                 report.append("Contract End Date : ").append(agreement.getContractEndDate()).append("\n");
-                report.append("Status : ").append(isAgreementActive() ? "Active" : "Expired").append("\n");
+                report.append("Status : ").append(isAgreementActive(agreement) ? "Active" : "Expired").append("\n");
                 report.append("//////////////");
                 //removed a bunch because got hesistant if it supposed to be here or in main
             }
@@ -179,7 +182,7 @@ public class ManagementFeatures{
     }
 //FR-07
 //estimated rent = property area * zone rate
-    public static double estimateRentAndManagementCosts(Property propperty){
+    public static double estimateRentAndManagementCosts(Property property){
         if(property == null){
             throw new IllegalArgumentException("Property can not be null");
         }
@@ -187,7 +190,7 @@ public class ManagementFeatures{
         if(zone == null){
             throw new IllegalArgumentException("Property has no city zone");
         }
-        int are = getArea(property);
+        int area = getArea(property);
         if(area <= 0){
             throw new IllegalArgumentException("Property can not less than zero");
         }
@@ -265,20 +268,21 @@ public class ManagementFeatures{
         }
             //if == owner than do the owner fileds else do the tenant fields
             if(owner != null){
+                // Clients do not have bankAccountNo, taxID, or payoutMethod only PropertyOwners do
                 if(hasText(bankAccount)){
-                    client.setBankAccountNo(bankAccount);
+                    owner.setBankAccountNo(bankAccount);
                 }
 
                 if(hasText(taxID)){
-                    client.setTaxID(taxID);
+                    owner.setTaxID(taxID);
                 }
 
                 if(hasText(payoutMethod)){
-                    client.setPreferredPayoutMethod(payoutMethod);
+                    owner.setPreferredPayoutMethod(payoutMethod);
                 }
 
                 if(hasText(commissionRate)){
-                    client.setCommissionAgreementRate(commissionRate);
+                    owner.setCommissionAgreementRate(commissionRate);
                 }
             }
             if (tenant != null){
@@ -348,7 +352,7 @@ public class ManagementFeatures{
             
         
         if (tenant != null) {
-            if(company.getRenatalAgreement() != null){
+            if(company.getRentalAgreement() != null){
                 for(RentalAgreement agreement : company.getRentalAgreement().values()){
                     if(clientID.equals(agreement.getTenantID()) && isAgreementActive(agreement)){
                         return "Can not delete tenant. They still have an active rental agreement";

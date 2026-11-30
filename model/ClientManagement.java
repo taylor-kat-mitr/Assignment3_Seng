@@ -5,6 +5,7 @@ package model;
 import java.time.LocalDate;
 import java.util.Map;
 
+// the name of this file is wrong that's why this class definition does not work
 public class ClientManagement{
 
     private static boolean hasText(String value) {
