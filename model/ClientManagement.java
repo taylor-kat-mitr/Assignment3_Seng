@@ -1,5 +1,3 @@
-ClientManagement
-
 //FR-08
 package model;
 
@@ -14,8 +12,7 @@ public class ClientManagement {
     }
 
     // Finds an owner or tenant using their person ID.
-    public static Client findClient(
-            RealEstateCompany company, String personID) {
+    public static Client findClient(RealEstateCompany company, String personID) {
 
         if (company == null || !hasText(personID)) {
             return null;
