@@ -127,6 +127,23 @@ public class PropertySale{
             }
         }
     }
+    //verify owner and buyerPerson ids for house
+    public void verifyOwnerAndBuyerPersonIDs(Map<String, PropertyOwner> owners, Map<String, House> houses, String ownerID, String buyerPersonID){
+        PropertyOwner curOwner = owners.get(houses.get(houseID).getOwnerID());
+        if(!curOwner.getPersonId().equals(ownerID)){
+            throw new IllegalArgumentException("Owner ID does not match houses owner");
+        }
+        owners.get(buyerPersonID);
+    }
+
+    //verify owner and buyerPerson ids for house
+    public void verifyOwnerAndBuyerPersonIDs(Map<String, PropertyOwner> owners, Map<String, Building> buildings, String buildingName, String unitNo, String ownerID, String buyerPersonID){
+        String curOwnerID = buildings.get(buildingName).getApartments().get(unitNo).getOwnerID();
+        if(!curOwnerID.equals(ownerID)){
+            throw new IllegalArgumentException("Owner ID does not match apartment owner");
+        }
+        owners.get(buyerPersonID);
+    }
 
     //calculate commission total for houses and apartments
     public double calculateCommissionTotal(){
@@ -150,7 +167,7 @@ public class PropertySale{
         Apartment curApartment = curOwnerApartments.get(this.unitNo);
         curApartment.setPropertyStatus(PropertyStatus.SOLD);
         curOwnerApartments.remove(unitNo);
-        if(!this.owners.get(buyerPersonID).getBuildings().containsKey(this.buildingName)){
+        if(this.owners.get(buyerPersonID).getBuildings() == null || !this.owners.get(buyerPersonID).getBuildings().containsKey(this.buildingName)){
             Map<String, Building> curBuyerBuildings = new HashMap<>();
             curBuyerBuildings.put(this.buildingName, this.owners.get(this.ownerID).getBuildings().get(this.buildingName));
             Map<String,Apartment> apartmentsToPut = new HashMap<>();

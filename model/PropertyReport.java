@@ -99,7 +99,7 @@ public class PropertyReport{
                     continue;
                 }
 
-                pZone = a.getCityZone().getCityZone();
+                pZone = a.getCityZone().getZoneID();
                 pRooms = a.getTotalRooms();
                 pBathrooms = a.getTotalBathrooms();
                 pArea = a.getSquareMetersArea();

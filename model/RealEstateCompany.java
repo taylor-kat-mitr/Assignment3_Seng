@@ -19,7 +19,7 @@ public class RealEstateCompany{
     public Map<String, CityZone> zoneIDs = new HashMap<>();
     public Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
     
-    public Map<String, SaleTransaction> sales = new HashMap<>();
+    //public Map<String, SaleTransaction> sales = new HashMap<>();
     public Map<String, RentEstimator> rentEstimates = new HashMap<>();
     public Map<String, Client> archivedClients = new HashMap<>();
     public List<String> auditLog = new ArrayList<>();
@@ -132,7 +132,7 @@ public class RealEstateCompany{
     }
 
      //registerClient for owner -first part before confirmation from user
-    public registerClient registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public registerClient registerClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         registerClient currentRegisterClient = new registerClient(owners, personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         currentRegisterClient.verifyFields(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         currentRegisterClient.verifyPersonID(personID, true, false);
@@ -140,7 +140,7 @@ public class RealEstateCompany{
         return currentRegisterClient;
     }
     //registerClient for owner -second part after confirmation from user
-    public void registerClient(registerClient currentRegisterClient, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public void registerClient(registerClient currentRegisterClient, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         this.owners = currentRegisterClient.registerTheClient(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
     }
 
@@ -216,8 +216,16 @@ public class RealEstateCompany{
 //-------calls for Property Sale begin here------
     //verify available for apartment
     public void propertySale(String buildingName, String unitNo){
-        (new PropertySale(buildingName, unitNo, this.buildings)).verifyPropertyForSale(true);
+        PropertySale curPropertySale = new PropertySale(buildingName, unitNo, this.buildings);
+        curPropertySale.verifyPropertyForSale(true);
+        
     }
+    //verify ownerID nad buyerPersonID
+    public void propertySale(String buildingName, String unitNo, String ownerID, String buyerPersonID){
+        PropertySale curPropertySale = new PropertySale(buildingName, unitNo, this.buildings);
+        curPropertySale.verifyOwnerAndBuyerPersonIDs(this.owners, this.buildings, buildingName, unitNo, ownerID, buyerPersonID);
+    }
+    //creates PropertySale for current use case for apartments
     public PropertySale propertySale(String buildingName, String unitNo, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
         PropertySale curPropertySale = new PropertySale(this.owners, this.buildings, buildingName, unitNo, ownerID, buyerPersonID, saleDate, agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
         return curPropertySale;
@@ -234,9 +242,15 @@ public class RealEstateCompany{
     
     //verify available for house
     public void propertySale(String houseID){
-        (new PropertySale(houseID, this.houses)).verifyPropertyForSale(false);
+        PropertySale curPropertySale = new PropertySale(houseID, this.houses);
+        curPropertySale.verifyPropertyForSale(false);
     }
-    //creates PropertySale for use case
+    //verify property and ownerID for house
+    public void propertySale(String houseID, String ownerID, String buyerPersonID){
+        PropertySale curPropertySale = new PropertySale(houseID, this.houses);
+        curPropertySale.verifyOwnerAndBuyerPersonIDs(this.owners, this.houses, ownerID, buyerPersonID);
+    }
+    //creates PropertySale for use case for house
     public PropertySale propertySale(String houseID, String ownerID, String buyerPersonID, Date saleDate, Integer agreedSalePrice, double companyCommissionPercentage, Integer deedTransferNumber){
         PropertySale curPropertySale = new PropertySale(this.owners, this.houses, houseID, ownerID, buyerPersonID, saleDate, agreedSalePrice, companyCommissionPercentage, deedTransferNumber);
         return curPropertySale;

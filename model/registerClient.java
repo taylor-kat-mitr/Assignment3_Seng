@@ -14,14 +14,14 @@ public class registerClient{
     private String bankAccountNo;
     private String taxID;
     private String preferredPayoutMethod;
-    private String commissionAgreementRate;
+    private double commissionAgreementRate;
     private EmploymentStatus employmentStatus;
     private int creditRatingScore;
     private String emergencyContact;
     private Map<String, PropertyOwner> owners;
     private Map<String, Tenant> tenants;
 
-    public registerClient(Map<String, PropertyOwner> owners, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public registerClient(Map<String, PropertyOwner> owners, String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         this.personID = personID;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -54,14 +54,14 @@ public class registerClient{
     }
 
     //this is register client for the owner
-    public Map<String, PropertyOwner> registerTheClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public Map<String, PropertyOwner> registerTheClient(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         PropertyOwner curClient = new PropertyOwner(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         this.owners.put(personID, curClient);
         return this.owners;
     }
 
     //verifys fields for owner registration
-    public boolean verifyFields(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public boolean verifyFields(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         PropertyOwner curClient = new PropertyOwner(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress, bankAccountNo, taxID, preferredPayoutMethod, commissionAgreementRate);
         return true;
     }

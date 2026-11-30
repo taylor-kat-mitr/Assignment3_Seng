@@ -134,7 +134,7 @@ public class MainMenu {
         String bankAccountNo = input.readNonBlank("Bank Account No.: ");
         String taxID = input.readNonBlank("Tax ID: ");
         String preferredPayoutMethod = input.readNonBlank("Preferred Payout Method: ");
-        String commissionAgreementRate = input.readNonBlank("Commission Agreement Rate: ");
+        double commissionAgreementRate = input.readDouble("Commission Agreement Rate: ", 0, 1);
 
         try {
             //calls verifyFields withing the EstateCompanyClass
@@ -175,7 +175,7 @@ public class MainMenu {
         String primaryAddress = input.readNonBlank("Primary Address: ");
         String phoneNumber = input.readNonBlank("Phone Number: ");
         String emailAddress = input.readNonBlank("Email Address: ");
-        String employmentStatus = input.readNonBlank("Employment Status: ");
+        String employmentStatus = input.readNonBlank("Employment Status: ").toUpperCase();
         try {
             status = EmploymentStatus.valueOf(employmentStatus);
         }catch (IllegalArgumentException e){
@@ -359,7 +359,6 @@ public class MainMenu {
         }
 
         company.registerProperty(ownerID, currentRegisterProperty, company.buildings, ownerID, buildingName, streetAddress, zoneID, unitNumber, floorNumber, squareMetersArea, totalRooms, totalBathrooms, baseRentPrice);
-        System.out.println(company.getBuildings());
         System.out.println("=====> Apartment registered successfully");
     }
     public static void propertyRentalInputForm(InputHelper input, RealEstateCompany company){
@@ -427,7 +426,7 @@ public class MainMenu {
         Date endDate = new Date(endMonth, endDay, endYear);
         Integer agreedMonthlyRent = input.readInt("Agreed monthly rent: ", 1, 100000);
         Integer securityDepositAmount = input.readInt("Security deposit amount: ", 1, 100000);
-        String tempPaymentFrequency = input.readNonBlank("Payment Frequency:");
+        String tempPaymentFrequency = input.readNonBlank("Payment Frequency:").toUpperCase();
         try {
             paymentFrequency = PaymentFrequency.valueOf(tempPaymentFrequency);
         }catch (IllegalArgumentException e){
@@ -510,7 +509,7 @@ public class MainMenu {
         Date endDate = new Date(endMonth, endDay, endYear);
         Integer agreedMonthlyRent = input.readInt("Agreed monthly rent: ", 1, 100000);
         Integer securityDepositAmount = input.readInt("Security deposit amount: ", 1, 100000);
-        String tempPaymentFrequency = input.readNonBlank("Payment Frequency:");
+        String tempPaymentFrequency = input.readNonBlank("Payment Frequency:").toUpperCase();
         try {
             paymentFrequency = PaymentFrequency.valueOf(tempPaymentFrequency);
         }catch (IllegalArgumentException e){
@@ -592,6 +591,12 @@ public class MainMenu {
         String ownerID = input.readNonBlank("Owner ID: ");
         System.out.println(company.getOwnerIDs());
         String buyerPersonID = input.readNonBlank("Buyer person ID: ");
+        try{
+            company.propertySale(houseID, ownerID, buyerPersonID);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete house sale: " + e.getMessage());
+            return;
+        }
         Integer saleDateMonth = input.readInt("Sale date month: ", 1, 12);
         Integer saleDateDay = input.readInt("Sale date day: ", 1, 31);
         Integer saleDateYear = input.readInt("Sale date year: ", 2026, 3000);
@@ -659,6 +664,12 @@ public class MainMenu {
         String ownerID = input.readNonBlank("Owner ID: ");
         System.out.println(company.getOwnerIDs());
         String buyerPersonID = input.readNonBlank("Buyer person ID");
+        try{
+            company.propertySale(buildingName, unitNo, ownerID, buyerPersonID);
+        }catch(IllegalArgumentException e){
+            System.out.println("Could not complete apartment sale: " + e.getMessage());
+            return;
+        }
         Integer saleDateMonth = input.readInt("Sale date month: ", 1, 12);
         Integer saleDateDay = input.readInt("Sale date day: ", 1, 31);
         Integer saleDateYear = input.readInt("Sale date year: ", 2026, 3000);
@@ -974,8 +985,8 @@ public class MainMenu {
     }
     public static void initializeOwners(RealEstateCompany company){
         Map<String, PropertyOwner> owners = new HashMap<>();
-        owners.put("123", new PropertyOwner("123", "Diego", "Pozos", "Address", "9719901528", "diegorpozos@gmail.com","555", "111", "bank", "1000"));
-        owners.put("456", new PropertyOwner("456", "Evie", "Grimm", "Address2", "1230912821", "eclairgrimm@gmail.com","222", "333", "bank", "100"));
+        owners.put("123", new PropertyOwner("123", "Diego", "Pozos", "Address", "9719901528", "diegorpozos@gmail.com","555", "111", "bank", 0.3));
+        owners.put("456", new PropertyOwner("456", "Evie", "Grimm", "Address2", "1230912821", "eclairgrimm@gmail.com","222", "333", "bank", 0.4));
         company.setOwners(owners);
     }
     public static void initializeTenants(RealEstateCompany company){

@@ -6,11 +6,11 @@ public class PropertyOwner extends Client{
     private String bankAccountNo;
     private String taxID;
     private String preferredPayoutMethod;
-    private String commissionAgreementRate;
+    private double commissionAgreementRate;
     private Map<String, House> houses = new HashMap<>();
     private Map<String, Building> buildings = new HashMap<>();
 
-    public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate){
+    public PropertyOwner(String personID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate){
         super(personID, firstName, lastName, primaryAddress, phoneNumber, emailAddress);
         if(bankAccountNo == null || bankAccountNo.isBlank()){
             throw new IllegalArgumentException("Bank Account Number cannot be empty");
@@ -20,9 +20,6 @@ public class PropertyOwner extends Client{
         }
         if(preferredPayoutMethod == null || preferredPayoutMethod.isEmpty()){
             throw new IllegalArgumentException("Preferred Payout Method cannot be empty");
-        }
-        if(commissionAgreementRate == null || commissionAgreementRate.isEmpty()){
-            throw new IllegalArgumentException("Commission Agreement Rate cannot be empty");
         }
         this.bankAccountNo = bankAccountNo;
         this.taxID = taxID;
@@ -40,7 +37,7 @@ public class PropertyOwner extends Client{
     public String getPreferredPayoutMethod(){
         return this.preferredPayoutMethod;
     }
-    public String getCommissionAgreementRate(){
+    public double getCommissionAgreementRate(){
         return this.commissionAgreementRate;
     }
     public Map<String, House> getHouses(){
@@ -60,7 +57,7 @@ public class PropertyOwner extends Client{
     public void setPreferredPayoutMethod(String preferredPayoutMethod){
         this.preferredPayoutMethod = preferredPayoutMethod;
     }
-    public void setCommissionAgreementRate(String commissionAgreementRate){
+    public void setCommissionAgreementRate(double commissionAgreementRate){
         this.commissionAgreementRate = commissionAgreementRate;
     }
     public void setHouses(Map<String, House> houses){
