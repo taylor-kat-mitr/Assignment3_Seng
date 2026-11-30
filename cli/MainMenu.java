@@ -143,6 +143,7 @@ public class MainMenu {
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register owner: " + ex.getMessage());
+            return;
         }
         //register client after fields verified
         
@@ -192,6 +193,7 @@ public class MainMenu {
             System.out.println("=====> personID verified as unique");
         } catch (IllegalArgumentException ex) {
             System.out.println("Could not register tenant: " + ex.getMessage());
+            return;
         }
         //register client after fields verified
         
