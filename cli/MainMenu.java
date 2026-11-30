@@ -58,10 +58,10 @@ public class MainMenu {
                     System.out.println("call method here");
                     break;
                 case 8:
-                    FR8(inputHelper, company);
+                    System.out.println("call method here");
                     break;
                 case 9:
-                    FR9(inputHelper, company);
+                    System.out.println("call method here");
                     break;
                 case 0:
                     System.out.println("Goodbye!");
@@ -1022,152 +1022,6 @@ public class MainMenu {
         company.setBuildings(buildings);
     }
 
-    public static void FR9(InputHelper input, RealEstateCompany company){
-        System.out.println("\n===== MODIFY/DELETE PROPERTY =====");
-
-        String propertyID = input.readNonBlank("Enter house ID or BuildingName#UnitNumber:");
-
-        Property property = PropertyManagement.findProperty(company, propertyID);
-
-        if (property == null) {
-            System.out.println("Property not found.");
-            return;
-        }
-        System.out.println(PropertyManagement.displayProperty(company, propertyID));
-
-        System.out.println("1. Modify property");
-        System.out.println("2. Delete property");
-        System.out.println("0. Cancel");
-
-        int choice = input.readInt();
-
-        if (choice == 1) {
-            System.out.println("Enter new street address (blank to keep current):");
-            String address = input.readLine();
-
-            System.out.println("Enter new zone ID (blank to keep current):");
-            String zone = input.readLine();
-
-            String result = PropertyManagement.modifyProperty(company, propertyID, blankToNull(address), blankToNull(zone), null, null, null, null, null, null, null);
-
-            System.out.println(result);
-        } else if (choice == 2) {
-            System.out.println("Confirm property deletion? (yes/no)");
-            String answer = input.readLine();
-
-            boolean confirmed = answer.equalsIgnoreCase("yes");
-
-            System.out.println(PropertyManagement.deleteProperty(company, propertyID, confirmed));
-        }
-    }
-
-    public static void FR8(InputHelper input, RealEstateCompany company) {
-        System.out.println("***Modify/Delete Client***");
-        String personID = input.readNonBlank("Enter Client ID");
-
-        Client client = ClientManagement.findClient(company, personID);
-
-        if(client == null){
-            System.out.println("Client not found");
-            return;
-        }
-        String details = ClientManagement.displayClient(company, personID);
-
-        System.out.println(details);
-
-        if (ClientManagement.findClient(company, personID) == null) {
-            return;
-        }
-        System.out.println("1. Modify client");
-        System.out.println("2. Delete client");
-        System.out.println("0. Cancel");
-
-        int choice = input.readInt("Select option", 0, 2);
-
-        if(choice == 0){
-            return;
-        }
-
-        if (choice == 1) {
-            String firstName = input.readLine("Enter new first name (blank to keep current):");
-
-            String lastName = input.readLine("Enter new last name (blank to keep current):");
-
-            String address = input.readLine("Enter new address (blank to keep current):");
-
-            String phone = input.readLine("Enter new phone (blank to keep current):");
-
-            String email = input.readLine("Enter new email (blank to keep current):");
-
-            String bankAccount = null;
-            String taxID = null;
-            String payoutMethod = null;
-            Double commissionRate = null;
-
-            String employment = null;
-            Integer creditRating = null;
-            String emergencyContact = null;
-            
-            if (client instanceof PropertyOwner) {
-                bankAccount = input.readLine("New bank account number: ");
-                taxID = input.readLine("New tax ID: ");
-                payoutMethod = input.readLine("New preferred payout method: ");
-
-                String rate = input.readLine("New commission rate (blank to keep current): ");
-
-                if (!rate.trim().isEmpty()) {
-                    try {
-                        commissionRate = Double.parseDouble(rate.trim());
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid commission rate.");
-                        return;
-                    }
-                }
-            }
-
-            if (client instanceof Tenant) {
-                employment = input.readLine("New employment status: ");
-
-                String credit = input.readLine("New credit rating score (blank to keep current): ");
-
-                if (!credit.trim().isEmpty()) {
-                    try {
-                       creditRating = Integer.parseInt(credit.trim());
-                    } catch (NumberFormatException e) {
-                        System.out.println("Invalid credit rating.");
-                        return;
-                    }
-                }
-
-                emergencyContact = input.readLine("New emergency contact: ");
-            }
-
-            String confirmation =
-                    input.readLine("Confirm changes? (Y/N): ");
-
-            if (!confirmation.equalsIgnoreCase("Y")) {
-                System.out.println("Modification cancelled.");
-                return;
-            }
-
-            String result = ClientManagement.modifyClient(company, personID, blankToNull(firstName), blankToNull(lastName), blankToNull(address), blankToNull(phone), blankToNull(email), null, null, null, null, null, null, null);
-            
-            System.out.println(result);
-        }else if (choice == 2) {
-            String answer = input.readNonEmpty("Confirm deletion? (Y/N)");
-
-            boolean confirmed = answer.equalsIgnoreCase("Y");
-
-            System.out.println(ClientManagement.deleteClient(company, personID, confirmed));
-        }
-    }
-    private static String blankToNull(String value) {
-        if (value == null || value.trim().isEmpty()) {
-            return null;
-        }
-
-        return value.trim();
-    }
     private static int readInteger(String message) {
         while (true) {
             try {

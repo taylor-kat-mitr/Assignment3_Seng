@@ -20,7 +20,7 @@ public class RealEstateCompany{
     public Map<String, RentalAgreement> rentalAgreements = new HashMap<>();
     
     //public Map<String, SaleTransaction> sales = new HashMap<>();
-    //public Map<String, RentEstimator> rentEstimates = new HashMap<>();
+    public Map<String, RentEstimator> rentEstimates = new HashMap<>();
     public Map<String, Client> archivedClients = new HashMap<>();
     public List<String> auditLog = new ArrayList<>();
 
