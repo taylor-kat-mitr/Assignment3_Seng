@@ -11,7 +11,36 @@ public class ClientManagement{
     private static boolean hasText(String value) {
         return value != null && !value.isBlank();
     }
-    
+    public static Client findClient(RealEstateCompany company, String personID){
+        if(company == null || personID == null || personID.trim().isEmpty()){return null;}
+
+        String id = personID.trim();
+
+        if (company.owners != null && company.owners.containsKey(id)) {
+            return company.owners.get(id);
+        }
+        if (company.tenants != null && company.tenants.containsKey(id)) {
+            return company.tenants.get(id);
+        }
+        return null;
+    }
+    public static String displayClient(RealEstateCompany company, String personID){
+        Client client = findClient(company, personID);
+
+        if(client == null){
+            return "Client was not found in the active registry";
+        }
+
+        String result ="";
+        result += "Personn ID: " + client.getPersonId() + "\n" +  "First Name: " + client.getFirstName() + "\n" + "Last Name: " + client.getLastName() + "\n" + "Address: " + client.getPrimaryAddress() + "\n" + "Phone: " + client.getPhoneNumber()+ "\n" + "Email: " + client.getEmailAddress() + "\n";
+
+        if (client instanceof PropertyOwner owner) {
+            result += "Client Type: Property Owner\n" + "Bank Account: " + owner.getBankAccountNo() + "\n" + "Tax ID: " + owner.getTaxID() + "\n" + "Payout Method: "+ owner.getPreferredPayoutMethod() + "\n"+ "Commission Rate: " + owner.getCommissionAgreementRate() +"\n";
+        }else if (client instanceof Tenant tenant) {
+            result += "Client Type: Tenant\n" + "Employment Status: " + tenant.getEmploymentStatus() + "\n" + "Credit Rating: " + tenant.getCreditRatingScore() + "\n" + "Emergency Contact: " + tenant.getEmergencyContact() + "\n";
+        }
+        return result;
+    }
     private static LocalDate convertDate(Date date) {
         if (date == null) {
             return null;
@@ -42,91 +71,119 @@ public class ClientManagement{
         return !endDate.isBefore(LocalDate.now());
     }
 
-    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String address, String phone, String email, String bankAccount, String taxID, String payoutMethod, String commissionRate, String employment, Integer creditRating, String emergencyContact) {
-        if (company == null || !hasText(clientID)) {
-            return "Invalid company or client ID.";
+    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate, String employment, Integer creditRating, String emergencyContact) {
+        Client client = findClient(company, personID);
+
+        if (company == null){
+            return "Invalid company.";
+        } 
+        if(client == null) {
+            return "Invalid client ID.";
         }
 
         if (company.owners == null || company.tenants == null) {
             return "Client records are unavailable.";
         }
 
-        PropertyOwner owner = company.owners.get(clientID);
-        Tenant tenant = company.tenants.get(clientID);
-
-        if (owner == null && tenant == null) {
-            return "Client not found.";
+        if (isBlankIfProvided(firstName)) {
+            return "First name cannot be empty.";
         }
 
-        Client client = (owner != null) ? owner : tenant;
-
-        for (PropertyOwner other : company.owners.values()) {
-
-            if (other != null && !clientID.equals(other.getPersonId()) && other.getEmailAddress() != null && other.getEmailAddress().equalsIgnoreCase(email)) {
-                return "Email address is already in use.";
-            }
+        if (isBlankIfProvided(lastName)) {
+            return "Last name cannot be empty.";
         }
 
-        for (Tenant other : company.tenants.values()) {
-
-                if (other != null && !clientID.equals(other.getPersonId()) && other.getEmailAddress() != null && other.getEmailAddress().equalsIgnoreCase(email)) {
-                    return "Email address is already in use.";
-                }
+        if (isBlankIfProvided(primaryAddress)) {
+            return "Address cannot be empty.";
         }
 
-        EmploymentStatus newEmployment = null;
-
-        if (tenant != null && hasText(employment)) {
-
-            try {
-                newEmployment = EmploymentStatus.valueOf(employment.trim().toUpperCase());
-            } catch (IllegalArgumentException e) {
-                return "Invalid employment status.";
-            }
+        if (isBlankIfProvided(phoneNumber)) {
+            return "Phone number cannot be empty.";
         }
 
-        if (creditRating != null&& (creditRating < 0 || creditRating > 100)) {
-
-            return "Credit rating must be between 0 and 100.";
+        if (isBlankIfProvided(emailAddress)) {
+            return "Email address cannot be empty.";
         }
 
-        if (hasText(firstName)) {
-            client.setFirstName(firstName);
+        if (emailAddress != null) {
+            String email = emailAddress.trim();
         }
 
-        if (hasText(lastName)) {
-            client.setLastName(lastName);
-        }
-
-        if (hasText(address)) {
-            client.setPrimaryAddress(address);
-        }
-
-        if (hasText(phone)) {
-            client.setPhoneNumber(phone);
-        }
-
-        if (hasText(email)) {
-            client.setEmailAddress(email);
-        }
-
-        if (owner != null) {
-
-            if (hasText(bankAccount)) {
-                owner.setBankAccountNo(bankAccount);
+        if(client instanceof PropertyOwner){
+            if (isBlankIfProvided(bankAccountNo)) {
+                return "Bank account number cannot be empty.";
             }
 
-            if (hasText(taxID)) {
-                owner.setTaxID(taxID);
+            if (isBlankIfProvided(taxID)) {
+                return "Tax ID cannot be empty.";
+            }
+            if (isBlankIfProvided(preferredPayoutMethod)) {
+                return "Preferred payout method cannot be empty.";
             }
 
-            if (hasText(payoutMethod)) {
-                owner.setPreferredPayoutMethod(payoutMethod);
+            if (commissionAgreementRate != null && (commissionAgreementRate < 0 || commissionAgreementRate > 100)) {
+                return "Commission rate must be between 0 and 100.";
+            }
+            if(employmentStatus != null || creditRatingScore != null || emergencyContact != null) {
+                return "Tenant-specific fields cannot be applied to a property owner";
+            }
+        }else if(client instanceof Tenant){
+            if (isBlankIfProvided(emergencyContact)) {
+                return "Emergency contact cannot be empty.";
             }
 
-            if (hasText(commissionRate)) {
+            if (creditRatingScore != null && creditRatingScore < 0) {
+                return "Credit rating cannot be negative";
+            }
+            if (employmentStatus != null) {
                 try {
-                    double rate = Double.parseDouble(commissionRate);
+                    EmploymentStatus.valueOf(employmentStatus.trim().toUpperCase());
+                }catch(IllegalArgumentException e){
+                    return "Invalid employment status";
+                }
+            }
+        if (bankAccountNo != null || taxID != null || preferredPayoutMethod != null || commissionAgreementRate != null) {
+            return "Owner-specific fields cannot be applied to a tenant";
+        }
+    }else{
+        return "Wrong client type";
+    }
+        if (firstName != null) {
+            client.setFirstName(firstName.trim());
+        }
+
+        if (lastName != null) {
+            client.setLastName(lastName.trim());
+        }
+
+        if (primaryAddress != null) {
+            client.setPrimaryAddress(primaryAddress.trim());
+        }
+
+        if (phoneNumber != null) {
+            client.setPhoneNumber(phoneNumber.trim());
+        }
+
+        if (emailAddress != null) {
+            client.setEmailAddress(emailAddress.trim());
+        }
+
+        if (client instanceof PropertyOwner owner) {
+            if (bankAccountNo != null) {
+                owner.setBankAccountNo(bankAccountNo.trim());
+            }
+
+            if (taxID != null) {
+                owner.setTaxID(taxID.trim());
+            }
+
+            if (preferredPayoutMethod != null) {
+                owner.setPreferredPayoutMethod(preferredPayoutMethod.trim());
+            }
+
+            if (commissionAgreementRate != null) {
+                try {
+                    double rate = Double.parseDouble(commissionAgreementRate);
 
                     if (!Double.isFinite(rate)|| rate < 0 || rate > 100) {
                         return "Commission rate must be between 0 and 100.";
@@ -134,27 +191,23 @@ public class ClientManagement{
                 }catch(NumberFormatException e){
                     return "Invalid commission rate.";
                 }
-
-                owner.setCommissionAgreementRate(commissionRate);
+                owner.setCommissionAgreementRate(commissionAgreementRate);
             }
-        }
-
-        if (tenant != null) {
-
-            if (newEmployment != null) {
-                tenant.setEmploymentStatus(newEmployment);
+        }else if(client instanceof Tenant tenant) {
+            if (employmentStatus != null) {
+                tenant.setEmploymentStatus(EmploymentStatus.valueOf(employmentStatus.trim().toUpperCase()));
             }
 
             if (creditRating != null) {
                 tenant.setCreditRatingScore(creditRating);
             }
 
-            if (hasText(emergencyContact)) {
-                tenant.setEmergencyContact(emergencyContact);
+            if (emergencyContact != null) {
+                tenant.setEmergencyContact(emergencyContact.trim());
             }
         }
 
-        return "Client information updated successfully";
+        return "Client " + client.getPersonId() + " information updated successfully";
     
     }
 
@@ -227,4 +280,87 @@ public class ClientManagement{
         return "Client deleted successfully.";
     }
 
+    private static boolean isBlankIfProvided(String value) {
+        return value != null && value.trim().isEmpty();
+    }
+
+    private static boolean tenantHasActiveRental(RealEstateCompany company, Tenant tenant){
+        if (company.rentalAgreements == null) {
+            return false;
+        }
+
+        LocalDate today = LocalDate.now();
+
+        for(RentalAgreement agreement : company.rentalAgreements.values()) {
+            if (agreement == null || !tenant.getPersonId().equals(agreement.getTenantID())){
+                continue;
+            }
+
+            Date endDate = agreement.getContractEndDate();
+
+            if(endDate == null){
+                return true;
+            }
+
+            LocalDate end = LocalDate.of(endDate.getYear(), endDate.getMonth(), endDate.getDay());
+
+            if(!end.isBefore(today)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean ownerStillOwnsProperty(RealEstateCompany company, PropertyOwner owner){
+        if (owner.getHouses() != null && !owner.getHouses().isEmpty()) {
+            return true;
+        }
+        if (owner.getBuildings() != null) {
+            for (Building building : owner.getBuildings().values()) {
+                if (building != null
+                        && building.getApartments() != null
+                        && !building.getApartments().isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        if (company.properties != null) {
+            for (Property property : company.properties.values()) {
+                if (property instanceof House house
+                        && owner.getPersonId().equals(house.getOwnerID())) {
+                    return true;
+                }
+
+                if (property instanceof Apartment apartment
+                        && owner.getPersonId().equals(
+                                apartment.getOwnerID())) {
+                    return true;
+                }
+            }
+        }
+        if (company.houses != null) {
+            for (House house : company.houses.values()) {
+                if (owner.getPersonId().equals(house.getOwnerID())) {
+                    return true;
+                }
+            }
+        }
+
+        if (company.buildings != null) {
+            for (Building building : company.buildings.values()) {
+                if (building == null || building.getApartments() == null) {
+                    continue;
+                }
+                for (Apartment apartment
+                        : building.getApartments().values()) {
+                    if (owner.getPersonId().equals(
+                            apartment.getOwnerID())) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
 }

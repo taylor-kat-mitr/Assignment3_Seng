@@ -58,10 +58,10 @@ public class MainMenu {
                     System.out.println("call method here");
                     break;
                 case 8:
-                    System.out.println("call method here");
+                    FR8(InputHelper input, RealEstateCompany company);
                     break;
                 case 9:
-                    System.out.println("call method here");
+                    FR9(InputHelper input, RealEstateCompany company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
@@ -1022,6 +1022,99 @@ public class MainMenu {
         company.setBuildings(buildings);
     }
 
+    public static void FR9(InputHelper input, RealEstateCompany company){
+        System.out.println("\n===== MODIFY/DELETE PROPERTY =====");
+        System.out.println("Enter house ID or BuildingName#UnitNumber:");
+
+        String propertyID = input.readLine();
+
+        Property property = PropertyManagement.findProperty(company, propertyID);
+
+        if (property == null) {
+            System.out.println("Property not found.");
+            return;
+        }
+        System.out.println(PropertyManagement.displayProperty(company, propertyID));
+
+        System.out.println("1. Modify property");
+        System.out.println("2. Delete property");
+        System.out.println("0. Cancel");
+
+        int choice = input.readInt();
+
+        if (choice == 1) {
+            System.out.println("Enter new street address (blank to keep current):");
+            String address = input.readLine();
+
+            System.out.println("Enter new zone ID (blank to keep current):");
+            String zone = input.readLine();
+
+            String result = PropertyManagement.modifyProperty(company, propertyID, blankToNull(address), blankToNull(zone), null, null, null, null, null, null, null);
+
+            System.out.println(result);
+        } else if (choice == 2) {
+            System.out.println("Confirm property deletion? (yes/no)");
+            String answer = input.readLine();
+
+            boolean confirmed = answer.equalsIgnoreCase("yes");
+
+            System.out.println(PropertyManagement.deleteProperty(company, propertyID, confirmed));
+        }
+    }
+
+    public static void FR8(InputHelper input, RealEstateCompany company) {
+        System.out.println("***Modify/Delete Client***");
+        System.out.println("Enter Client ID: ");
+
+        String personId = input.readLine();
+        String details = ClientManagement.displayClient(company, personID);
+
+        System.out.println(details);
+
+        if (ClientManagement.findClient(company, personID) == null) {
+            return;
+        }
+        System.out.println("1. Modify client");
+        System.out.println("2. Delete client");
+        System.out.println("0. Cancel");
+
+        int choice = input.readInt();
+
+        if (choice == 1) {
+            System.out.println("Enter new first name (blank to keep current):");
+            String firstName = input.readLine();
+
+            System.out.println("Enter new last name (blank to keep current):");
+            String lastName = input.readLine();
+
+            System.out.println("Enter new address (blank to keep current):");
+            String address = input.readLine();
+
+            System.out.println("Enter new phone (blank to keep current):");
+            String phone = input.readLine();
+
+            System.out.println("Enter new email (blank to keep current):");
+            String email = input.readLine();
+
+            String result = ClientManagement.modifyClient(company, personID, blankToNull(firstName), blankToNull(lastName), blankToNull(address), blankToNull(phone), blankToNull(email), null, null, null, null, null, null, null);
+            
+            System.out.println(result);
+        }else if (choice == 2) {
+            System.out.println("Confirm deletion? (yes/no)");
+            String answer = input.readLine();
+
+            boolean confirmed = answer.equalsIgnoreCase("yes");
+
+            System.out.println(ClientManagement.deleteClient(company, personID, confirmed));
+        }
+    }
+    private static String blankToNull(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return null;
+        }
+
+        return value.trim();
+    }
     private static int readInteger(String message) {
         while (true) {
             try {
