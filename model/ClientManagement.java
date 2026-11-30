@@ -1,3 +1,5 @@
+ClientManagement
+
 //FR-08
 package model;
 
@@ -102,7 +104,6 @@ public class ClientManagement {
         return !endDate.isBefore(LocalDate.now());
     }
 
-<<<<<<< HEAD
     // Modifies an existing client's information.
     // Null parameters mean that the existing value should remain unchanged.
     public static String modifyClient(
@@ -120,10 +121,6 @@ public class ClientManagement {
             String employmentStatus,
             Integer creditRating,
             String emergencyContact) {
-=======
-    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate, String employmentStatus, Integer creditRating, String emergencyContact) {
-        Client client = findClient(company, clientID);
->>>>>>> 3615912bf2b49feb23390f948a813bab4416ba8d
 
         if (company == null) {
             return "Invalid company.";
@@ -179,11 +176,17 @@ public class ClientManagement {
                 return "Preferred payout method cannot be empty.";
             }
 
-            if (((!Double.isFinite(commissionAgreementRate)) || commissionAgreementRate < 0 || commissionAgreementRate > 1)) {
+            if (commissionAgreementRate != null
+                    && (!Double.isFinite(commissionAgreementRate)
+                    || commissionAgreementRate < 0
+                    || commissionAgreementRate > 1)) {
                 return "Commission rate must be between 0 and 1.";
             }
-            if(employmentStatus != null || emergencyContact != null) {
-                return "Tenant-specific fields cannot be applied to a property owner";
+
+            if (employmentStatus != null
+                    || creditRating != null
+                    || emergencyContact != null) {
+                return "Tenant-specific fields cannot be applied to a property owner.";
             }
 
         // Validate tenant-specific fields.
@@ -194,7 +197,7 @@ public class ClientManagement {
             }
 
             if (creditRating != null && creditRating < 0) {
-                return "Credit rating cannot be negative";
+                return "Credit rating cannot be negative.";
             }
 
             if (employmentStatus != null) {
@@ -210,8 +213,16 @@ public class ClientManagement {
                     return "Invalid employment status.";
                 }
             }
-        if (bankAccountNo != null || taxID != null || preferredPayoutMethod != null) {
-            return "Owner-specific fields cannot be applied to a tenant";
+
+            if (bankAccountNo != null
+                    || taxID != null
+                    || preferredPayoutMethod != null
+                    || commissionAgreementRate != null) {
+                return "Owner-specific fields cannot be applied to a tenant.";
+            }
+
+        } else {
+            return "Unsupported client type.";
         }
 
         // All validation has passed. Apply the changes now.
@@ -249,20 +260,7 @@ public class ClientManagement {
                 owner.setPreferredPayoutMethod(preferredPayoutMethod.trim());
             }
 
-<<<<<<< HEAD
             if (commissionAgreementRate != null) {
-=======
-            if (Double.isFinite(commissionAgreementRate)) {
-                try {
-                    double rate = commissionAgreementRate;
-
-                    if (!Double.isFinite(rate)|| rate < 0 || rate > 100) {
-                        return "Commission rate must be between 0 and 100.";
-                    }
-                }catch(NumberFormatException e){
-                    return "Invalid commission rate.";
-                }
->>>>>>> 3615912bf2b49feb23390f948a813bab4416ba8d
                 owner.setCommissionAgreementRate(commissionAgreementRate);
             }
 
@@ -442,3 +440,4 @@ public class ClientManagement {
         return false;
     }
 }
+
