@@ -40,13 +40,16 @@ public class ClientManagement{
         result +="Email: " + client.getEmailAddress() + "\n";
 
         if (client instanceof PropertyOwner owner) {
-            result += "Client Type: Property Owner\n"
+            result += "Client Type: Property Owner\n";
             result +="Bank Account: " + owner.getBankAccountNo() + "\n";
             result += "Tax ID: " + owner.getTaxID() + "\n";
             result += "Payout Method: "+ owner.getPreferredPayoutMethod() + "\n";
             result += "Commission Rate: " + owner.getCommissionAgreementRate() +"\n";
         }else if (client instanceof Tenant tenant) {
-            result += "Client Type: Tenant\n" + "Employment Status: " + tenant.getEmploymentStatus() + "\n" + "Credit Rating: " + tenant.getCreditRatingScore() + "\n" + "Emergency Contact: " + tenant.getEmergencyContact() + "\n";
+            result += "Client Type: Tenant\n";
+            result += "Employment Status: " + tenant.getEmploymentStatus() + "\n";
+            result += "Credit Rating: " + tenant.getCreditRatingScore() + "\n";
+            result += "Emergency Contact: " + tenant.getEmergencyContact() + "\n";
         }
         return result;
     }
@@ -80,7 +83,7 @@ public class ClientManagement{
         return !endDate.isBefore(LocalDate.now());
     }
 
-    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate, String employment, Integer creditRating, String emergencyContact) {
+    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate, String employmentStatus, Integer creditRating, String emergencyContact) {
         Client client = findClient(company, personID);
 
         if (company == null){
@@ -130,8 +133,8 @@ public class ClientManagement{
                 return "Preferred payout method cannot be empty.";
             }
 
-            if (commissionAgreementRate != null && (commissionAgreementRate < 0 || commissionAgreementRate > 100)) {
-                return "Commission rate must be between 0 and 100.";
+            if (commissionAgreementRate != null && ((!Double.isFinite(commissionAgreementRate)) || commissionAgreementRate < 0 || commissionAgreementRate > 1)) {
+                return "Commission rate must be between 0 and 1.";
             }
             if(employmentStatus != null || creditRatingScore != null || emergencyContact != null) {
                 return "Tenant-specific fields cannot be applied to a property owner";
