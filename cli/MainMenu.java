@@ -717,9 +717,8 @@ public class MainMenu {
 
         Property property = null;
 
-        if(choice = 1){
-            System.out.println("Enter House ID: ");
-            //String houseID = input.nextLine().trim();
+        if(choice == 1){
+            String houseID = input.readNonBlank("House ID: ");
 
             property = company.houses.get(houseID);
         }else if(choice == 2){
@@ -749,9 +748,8 @@ public class MainMenu {
     private static void modifyDeleteClientInputForm(InputHelper input, RealEstateCompany company){
         System.out.println("***Modify/Delete Client***");
         
-        System.out.println("Enter client ID: ");
-        //String clientID = scanner.nextLine().trim();
-        //find client
+        // you need to ask if they are an owner or tenant first you can't just try to grab the key from both you'll get an error
+        String clientID = input.readNonBlank("Client ID: "); 
         PropertyOwner owner = company.owners.get(clientID);
         Tenant tenant = company.tenants.get(clientID);
 
@@ -765,8 +763,8 @@ public class MainMenu {
 
         int choice = input.readInt("Select an option: ", 1, 2);
 
-        if(choice = 1){
-            modifyClientForm(input, clientID, owner, tenant);
+        if(choice == 1){
+            modifyClientForm(input, company, clientID, owner, tenant);
             
         //switch(2)DELETE CLIENT
         }else{
@@ -778,7 +776,7 @@ public class MainMenu {
         }
     }
 
-    private static void modifyClientForm(InputHelper input, RealEstateCompany company){
+    private static void modifyClientForm(InputHelper input, RealEstateCompany company, String clientID, PropertyOwner owner, Tenant tenant){
          System.out.println("Leave a field empty to keep its current value");
 
             String firstName = input.readLine("New First Name: ").trim();
@@ -813,7 +811,7 @@ public class MainMenu {
             if (tenant != null){
                 employment = input.readLine("New employment status: ").trim();
 
-                creditRating = input.readOptionalInt(input, "New credit rating score: ", 0, 100).trim();
+                creditRating = input.readInt("New credit rating score: ", 0, 100);
 
                 emergencyContact = input.readLine("New emergency contact: ").trim();
             }//end tenant
@@ -845,19 +843,19 @@ public class MainMenu {
 
             if(choice == 1){
                 
-                modifyPropertyForm(input, propertyID);
+                modifyPropertyForm(input, company, propertyID);
 
             }else{
                 //System.out.println("Are you sure you want to delete this property? (Y/N)");
 
                 boolean confirmed = input.readLine("Are you sure you want to delete this property? (Y/N)").trim().equalsIgnoreCase("Y");
-                boolean result = ManagementFeatures.deleteProperty(company, propertyID, confirmed);
+                String result = ManagementFeatures.deleteProperty(company, propertyID, confirmed);
 
                 System.out.println(result);
             }
     }
 
-    private static void modifyPropertyForm(InputHelper input, RealEstateCompany company){
+    private static void modifyPropertyForm(InputHelper input, RealEstateCompany company, String propertyID){
                 System.out.println("Enter new property information");
                 System.out.println("Leave a field empty to keep its current value");
 
