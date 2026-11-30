@@ -11,7 +11,7 @@ public class PropertyManagement {
         return value != null && !value.isBlank();
     }
 
-    private static Property findProperty(RealEstateCompany company, String propertyID) {
+    public static Property findProperty(RealEstateCompany company, String propertyID) {
 
         if (company == null || propertyID == null || propertyID.trim().isEmpty()) {
             return null;
