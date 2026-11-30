@@ -69,8 +69,7 @@ public class PropertyManagement {
 
         if (property instanceof House house) {
             System.out.println("Owner ID: " + house.getOwnerID());
-            System.out.println("Zone: " + getZoneID(house.getZoneID()));
-            System.out.println("Construction Year: "
+                        System.out.println("Construction Year: "
                     + house.getConstructionYear());
             System.out.println("Area: "
                     + house.getSquareMetersArea() + " m2");
@@ -85,8 +84,6 @@ public class PropertyManagement {
             System.out.println("Owner ID: " + apartment.getOwnerID());
             System.out.println("Building: " + apartment.getBuildingName());
             System.out.println("Unit Number: " + apartment.getUnitNumber());
-            System.out.println("Zone: "
-                    + getZoneID(apartment.getCityZone()));
             System.out.println("Floor Number: "
                     + apartment.getFloorNumber());
             System.out.println("Area: "
@@ -126,7 +123,7 @@ public class PropertyManagement {
         Property property = findProperty(company, propertyID);
 
         if(property == null){
-            return "Property does not exist, it is in the active property registry";;
+            return "Property does not exist, it is in the active property registry";
         }
 
         if(streetAddress != null && streetAddress.trim().isEmpty()){
@@ -140,7 +137,7 @@ public class PropertyManagement {
         CityZone newZone = null;
 
         if (zoneID !=null) {
-            if (zoneID.trim().isEmpty() || company.zoneIDs == null || !company.zoneIDs.containsKey(zoneID,trim())){
+            if (zoneID.trim().isEmpty() || company.zoneIDs == null || !company.zoneIDs.containsKey(zoneID)){
                 return "The specified city zone does not exist";
             }
             newZone = company.zoneIDs.get(zoneID.trim());
@@ -204,7 +201,7 @@ public class PropertyManagement {
             if (totalRooms != null) {
                 house.setTotalRooms(totalRooms);
             }
-            if (totalFlors != null) {
+            if (totalFloors != null) {
                 house.setTotalFloors(totalFloors);
             }
 

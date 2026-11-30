@@ -83,8 +83,8 @@ public class ClientManagement{
         return !endDate.isBefore(LocalDate.now());
     }
 
-    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, String commissionAgreementRate, String employmentStatus, Integer creditRating, String emergencyContact) {
-        Client client = findClient(company, personID);
+    public static String modifyClient(RealEstateCompany company, String clientID, String firstName, String lastName, String primaryAddress, String phoneNumber, String emailAddress, String bankAccountNo, String taxID, String preferredPayoutMethod, double commissionAgreementRate, String employmentStatus, Integer creditRating, String emergencyContact) {
+        Client client = findClient(company, clientID);
 
         if (company == null){
             return "Invalid company.";
@@ -133,10 +133,10 @@ public class ClientManagement{
                 return "Preferred payout method cannot be empty.";
             }
 
-            if (commissionAgreementRate != null && ((!Double.isFinite(commissionAgreementRate)) || commissionAgreementRate < 0 || commissionAgreementRate > 1)) {
+            if (((!Double.isFinite(commissionAgreementRate)) || commissionAgreementRate < 0 || commissionAgreementRate > 1)) {
                 return "Commission rate must be between 0 and 1.";
             }
-            if(employmentStatus != null || creditRatingScore != null || emergencyContact != null) {
+            if(employmentStatus != null || emergencyContact != null) {
                 return "Tenant-specific fields cannot be applied to a property owner";
             }
         }else if(client instanceof Tenant){
@@ -144,7 +144,7 @@ public class ClientManagement{
                 return "Emergency contact cannot be empty.";
             }
 
-            if (creditRatingScore != null && creditRatingScore < 0) {
+            if (creditRating != null && creditRating < 0) {
                 return "Credit rating cannot be negative";
             }
             if (employmentStatus != null) {
@@ -154,7 +154,7 @@ public class ClientManagement{
                     return "Invalid employment status";
                 }
             }
-        if (bankAccountNo != null || taxID != null || preferredPayoutMethod != null || commissionAgreementRate != null) {
+        if (bankAccountNo != null || taxID != null || preferredPayoutMethod != null) {
             return "Owner-specific fields cannot be applied to a tenant";
         }
     }else{
@@ -193,9 +193,9 @@ public class ClientManagement{
                 owner.setPreferredPayoutMethod(preferredPayoutMethod.trim());
             }
 
-            if (commissionAgreementRate != null) {
+            if (Double.isFinite(commissionAgreementRate)) {
                 try {
-                    double rate = Double.parseDouble(commissionAgreementRate);
+                    double rate = commissionAgreementRate;
 
                     if (!Double.isFinite(rate)|| rate < 0 || rate > 100) {
                         return "Commission rate must be between 0 and 100.";

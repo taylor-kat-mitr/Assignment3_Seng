@@ -1024,9 +1024,8 @@ public class MainMenu {
 
     public static void FR9(InputHelper input, RealEstateCompany company){
         System.out.println("\n===== MODIFY/DELETE PROPERTY =====");
-        System.out.println("Enter house ID or BuildingName#UnitNumber:");
 
-        String propertyID = input.readLine();
+        String propertyID = input.readNonBlank("Enter house ID or BuildingName#UnitNumber:");
 
         Property property = PropertyManagement.findProperty(company, propertyID);
 
@@ -1064,9 +1063,9 @@ public class MainMenu {
 
     public static void FR8(InputHelper input, RealEstateCompany company) {
         System.out.println("***Modify/Delete Client***");
-        System.out.println("Enter Client ID: ");
+        String personID = input.readNonBlank("Enter Client ID");
 
-        Client client = ClientManagement.findClient(company, personId);
+        Client client = ClientManagement.findClient(company, personID);
 
         if(client == null){
             System.out.println("Client not found");
@@ -1155,8 +1154,7 @@ public class MainMenu {
             
             System.out.println(result);
         }else if (choice == 2) {
-            System.out.println("Confirm deletion? (Y/N)");
-            String answer = input.readLine();
+            String answer = input.readNonEmpty("Confirm deletion? (Y/N)");
 
             boolean confirmed = answer.equalsIgnoreCase("Y");
 
