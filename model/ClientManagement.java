@@ -32,10 +32,19 @@ public class ClientManagement{
         }
 
         String result ="";
-        result += "Personn ID: " + client.getPersonId() + "\n" +  "First Name: " + client.getFirstName() + "\n" + "Last Name: " + client.getLastName() + "\n" + "Address: " + client.getPrimaryAddress() + "\n" + "Phone: " + client.getPhoneNumber()+ "\n" + "Email: " + client.getEmailAddress() + "\n";
+        result += "Personn ID: " + client.getPersonId() + "\n";  
+        result +="First Name: " + client.getFirstName() + "\n";
+        result +="Last Name: " + client.getLastName() + "\n";
+        result +="Address: " + client.getPrimaryAddress() + "\n";
+        result += "Phone: " + client.getPhoneNumber()+ "\n";
+        result +="Email: " + client.getEmailAddress() + "\n";
 
         if (client instanceof PropertyOwner owner) {
-            result += "Client Type: Property Owner\n" + "Bank Account: " + owner.getBankAccountNo() + "\n" + "Tax ID: " + owner.getTaxID() + "\n" + "Payout Method: "+ owner.getPreferredPayoutMethod() + "\n"+ "Commission Rate: " + owner.getCommissionAgreementRate() +"\n";
+            result += "Client Type: Property Owner\n"
+            result +="Bank Account: " + owner.getBankAccountNo() + "\n";
+            result += "Tax ID: " + owner.getTaxID() + "\n";
+            result += "Payout Method: "+ owner.getPreferredPayoutMethod() + "\n";
+            result += "Commission Rate: " + owner.getCommissionAgreementRate() +"\n";
         }else if (client instanceof Tenant tenant) {
             result += "Client Type: Tenant\n" + "Employment Status: " + tenant.getEmploymentStatus() + "\n" + "Credit Rating: " + tenant.getCreditRatingScore() + "\n" + "Emergency Contact: " + tenant.getEmergencyContact() + "\n";
         }
