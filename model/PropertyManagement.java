@@ -54,7 +54,52 @@ public class PropertyManagement {
 
         return building.getApartments().get(unitNumber);
     }
+    public static void displayProperty(Property property) {
 
+        if (property == null) {
+            System.out.println("Property not found.");
+            return;
+        }
+
+        System.out.println("\n========== PROPERTY DETAILS ==========");
+        System.out.println("Property ID: " + getPropertyID(property));
+        System.out.println("Address: " + property.getStreetAddress());
+        System.out.println("Type: " + property.getPropertyType());
+        System.out.println("Status: " + property.getPropertyStatus());
+
+        if (property instanceof House house) {
+            System.out.println("Owner ID: " + house.getOwnerID());
+            System.out.println("Zone: " + getZoneID(house.getZoneID()));
+            System.out.println("Construction Year: "
+                    + house.getConstructionYear());
+            System.out.println("Area: "
+                    + house.getSquareMetersArea() + " m2");
+            System.out.println("Total Floors: " + house.getTotalFloors());
+            System.out.println("Total Rooms: " + house.getTotalRooms());
+            System.out.println("Total Bathrooms: "
+                    + house.getTotalBathrooms());
+            System.out.println("Base Rent Price: "
+                    + house.getBaseRentPrice());
+
+        } else if (property instanceof Apartment apartment) {
+            System.out.println("Owner ID: " + apartment.getOwnerID());
+            System.out.println("Building: " + apartment.getBuildingName());
+            System.out.println("Unit Number: " + apartment.getUnitNumber());
+            System.out.println("Zone: "
+                    + getZoneID(apartment.getCityZone()));
+            System.out.println("Floor Number: "
+                    + apartment.getFloorNumber());
+            System.out.println("Area: "
+                    + apartment.getSquareMetersArea() + " m2");
+            System.out.println("Total Rooms: " + apartment.getTotalRooms());
+            System.out.println("Total Bathrooms: "
+                    + apartment.getTotalBathrooms());
+            System.out.println("Base Rent Price: "
+                    + apartment.getBaseRentPrice());
+        }
+
+        System.out.println("======================================");
+    }
     private static void removeFromProperties(RealEstateCompany company, Property property) {
         if (company == null
                 || company.properties == null
