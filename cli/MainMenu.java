@@ -58,10 +58,10 @@ public class MainMenu {
                     System.out.println("call method here");
                     break;
                 case 8:
-                    FR8(input, company);
+                    FR8(inputHelper, company);
                     break;
                 case 9:
-                    FR9(input, company);
+                    FR9(inputHelper, company);
                     break;
                 case 0:
                     System.out.println("Goodbye!");
@@ -1066,7 +1066,12 @@ public class MainMenu {
         System.out.println("***Modify/Delete Client***");
         System.out.println("Enter Client ID: ");
 
-        String personId = input.readLine();
+        Client client = ClientManagement.findClient(company, personId);
+
+        if(client == null){
+            System.out.println("Client not found");
+            return;
+        }
         String details = ClientManagement.displayClient(company, personID);
 
         System.out.println(details);
@@ -1078,32 +1083,82 @@ public class MainMenu {
         System.out.println("2. Delete client");
         System.out.println("0. Cancel");
 
-        int choice = input.readInt();
+        int choice = input.readInt("Select option", 0, 2);
+
+        if(choice == 0){
+            return;
+        }
 
         if (choice == 1) {
-            System.out.println("Enter new first name (blank to keep current):");
-            String firstName = input.readLine();
+            String firstName = input.readLine("Enter new first name (blank to keep current):");
 
-            System.out.println("Enter new last name (blank to keep current):");
-            String lastName = input.readLine();
+            String lastName = input.readLine("Enter new last name (blank to keep current):");
 
-            System.out.println("Enter new address (blank to keep current):");
-            String address = input.readLine();
+            String address = input.readLine("Enter new address (blank to keep current):");
 
-            System.out.println("Enter new phone (blank to keep current):");
-            String phone = input.readLine();
+            String phone = input.readLine("Enter new phone (blank to keep current):");
 
-            System.out.println("Enter new email (blank to keep current):");
-            String email = input.readLine();
+            String email = input.readLine("Enter new email (blank to keep current):");
+
+            String bankAccount = null;
+            String taxID = null;
+            String payoutMethod = null;
+            Double commissionRate = null;
+
+            String employment = null;
+            Integer creditRating = null;
+            String emergencyContact = null;
+            
+            if (client instanceof PropertyOwner) {
+                bankAccount = input.readLine("New bank account number: ");
+                taxID = input.readLine("New tax ID: ");
+                payoutMethod = input.readLine("New preferred payout method: ");
+
+                String rate = input.readLine("New commission rate (blank to keep current): ");
+
+                if (!rate.trim().isEmpty()) {
+                    try {
+                        commissionRate = Double.parseDouble(rate.trim());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid commission rate.");
+                        return;
+                    }
+                }
+            }
+
+            if (client instanceof Tenant) {
+                employment = input.readLine("New employment status: ");
+
+                String credit = input.readLine("New credit rating score (blank to keep current): ");
+
+                if (!credit.trim().isEmpty()) {
+                    try {
+                       creditRating = Integer.parseInt(credit.trim());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid credit rating.");
+                        return;
+                    }
+                }
+
+                emergencyContact = input.readLine("New emergency contact: ");
+            }
+
+            String confirmation =
+                    input.readLine("Confirm changes? (Y/N): ");
+
+            if (!confirmation.equalsIgnoreCase("Y")) {
+                System.out.println("Modification cancelled.");
+                return;
+            }
 
             String result = ClientManagement.modifyClient(company, personID, blankToNull(firstName), blankToNull(lastName), blankToNull(address), blankToNull(phone), blankToNull(email), null, null, null, null, null, null, null);
             
             System.out.println(result);
         }else if (choice == 2) {
-            System.out.println("Confirm deletion? (yes/no)");
+            System.out.println("Confirm deletion? (Y/N)");
             String answer = input.readLine();
 
-            boolean confirmed = answer.equalsIgnoreCase("yes");
+            boolean confirmed = answer.equalsIgnoreCase("Y");
 
             System.out.println(ClientManagement.deleteClient(company, personID, confirmed));
         }
